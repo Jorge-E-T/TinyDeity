@@ -69,7 +69,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .panel{top:50%;transform:translate(-50%,-50%);padding:22px 22px 18px;max-height:calc(var(--H)*.88);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .panel h1{font-size:34px;line-height:1.05;margin:0 0 6px;color:var(--gold)}
 .panel p{margin:0 0 10px}.panel ul{margin:0 0 12px;padding-left:18px;display:grid;gap:4px;font-size:15px}
-.panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.panel .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.panel .row>p{grid-column:1/-1}
+#playB,#setDone,#xDone{grid-column:1/-1}
+.btn{white-space:normal;line-height:1.15;overflow-wrap:anywhere}
 .btn{min-height:46px;border:0;border-radius:14px;padding:0 18px;font:700 16px "Baloo 2",system-ui;cursor:pointer;background:var(--gold);color:#2a1d00;flex:1}
 .btn.alt{background:rgba(255,255,255,.1);color:#fff}.btn.bad{background:#e0564a;color:#fff}
 .note{font-size:13px;opacity:.65}
@@ -130,7 +133,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .r1 .meter{font-size:11px;grid-template-columns:4.5em 1fr}
 .r1 .panel{left:0;top:0;transform:none;width:100vw;height:var(--H);max-height:var(--H);border-radius:0;padding:8px 10px;border:0}
 .r1 .panel h1{font-size:20px}.r1 .panel p,.r1 .panel ul{font-size:11px}.r1 .panel ul{gap:2px;padding-left:14px}
-.r1 .btn{min-height:32px;font-size:12px;padding:0 10px;border-radius:10px}
+.r1 .btn{min-height:34px;font-size:11px;line-height:1.1;padding:4px 6px;border-radius:10px;white-space:normal;overflow-wrap:anywhere}
+.r1 .panel .row{gap:5px}
+.r1 #setP .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.r1 .vbar span{font-size:10px;line-height:1.15}.r1 .vbar .btn{flex:none;max-width:42%}
 .r1 .modes button{padding:6px 8px;border-radius:10px}.r1 .modes button b{font-size:13px}.r1 .modes button span{font-size:10px}
 .r1 .srow{min-height:34px;font-size:12px;gap:6px}.r1 .sw{width:38px;height:22px}.r1 .sw::after{width:16px;height:16px}.r1 .sw:checked::after{left:19px}.r1 .prev{width:28px;height:28px}.r1 .srow input[type=range]{width:70px}
 .r1 .coach{font-size:11px;padding:5px 8px;border-radius:10px;gap:2px}.r1 .coach button{min-height:26px;font-size:11px;padding:0 8px}
@@ -175,7 +181,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <button data-tool="civ" id="civB" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8h18zM5 8v9M9.5 8v9M14.5 8v9M19 8v9M3 20h18"/></svg>Civ</button>
   <button data-tool="visit" id="visB" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-20 12 12)"/></svg>Space</button>
  </nav>
- <div id="sbar" class="vbar" hidden><span>Tap a planet to visit or colonise it. Tap your planet to go back.</span><button class="btn" id="backB">Back home</button></div>
+ <div id="sbar" class="vbar" hidden><span id="sbarT">Tap a planet to visit or colonise it. Tap your planet to go back.</span><button class="btn" id="backB">Back home</button></div>
  <div id="vbar" class="vbar" hidden><span id="vname"></span><button class="btn" id="homeB">Return home</button></div>
 </div>
 <div class="zoomc" id="zoomc"><button id="muteB" aria-label="Mute all sound"></button><button id="zinB" aria-label="Zoom in"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="zoutB" aria-label="Zoom out"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button id="zfitB" aria-label="Reset zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
@@ -1071,23 +1077,33 @@ function drawSpace(){
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060818');g.addColorStop(1,'#171c44');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const nbg=ctx.createRadialGradient(W*.3,H*.35,0,W*.3,H*.35,W*.7);nbg.addColorStop(0,'rgba(140,90,220,.18)');nbg.addColorStop(1,'rgba(140,90,220,0)');ctx.fillStyle=nbg;ctx.fillRect(0,0,W,H);
  ctx.fillStyle='#fff';for(const[x,y,r]of stars){ctx.globalAlpha=.4+.6*Math.abs(Math.sin(time*.8+x*40));ctx.fillRect(x*W,y*H,r,r)}ctx.globalAlpha=1;
- const ccx=W/2,ccy=H*.54,hr=Math.min(W,H)*.11,rx=Math.min(W*.27,H*.3),ry=Math.min(H*.16,W*.5),rx2=Math.min(W*.39,H*.42),ry2=Math.min(H*.26,W*.8),sa=-Math.PI/2+(H0.t-.5)*TAU;
+ measureUI();const top=uiTop?uiTop+4:H*.2,bot=uiBot?uiBot-4:H*.86,ah=Math.max(120,bot-top),ccx=W/2,ccy=top+ah*(COMPACT?.5:.52),
+  hr=Math.min(W*.11,ah*.11),rx=Math.min(W*.27,ah*.3),ry=ah*(COMPACT?.2:.19),rx2=Math.min(W*(COMPACT?.38:.39),ah*.42),ry2=ah*(COMPACT?.37:.33),sa=-Math.PI/2+(H0.t-.5)*TAU;
  glow(ccx+Math.cos(sa)*Math.max(W,H)*.6,ccy+Math.sin(sa)*Math.max(W,H)*.6,30,'#ffd75e',50);
  ctx.save();ctx.translate(ccx,ccy);ctx.scale(zoom,zoom);ctx.translate(-ccx,-ccy);
  ctx.strokeStyle='rgba(255,255,255,.1)';ctx.setLineDash([4,8]);ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(ccx,ccy,rx,ry,0,0,TAU);ctx.stroke();ctx.beginPath();ctx.ellipse(ccx,ccy,rx2,ry2,0,0,TAU);ctx.stroke();ctx.setLineDash([]);
  spaceBodies=[];
- const label=(x,y,a,b,col)=>{ctx.font='700 13px "Baloo 2",sans-serif';const tw=Math.max(ctx.measureText(a).width,ctx.measureText(b).width*.9)/2+6;x=Math.max(tw,Math.min(W-tw,x));ctx.textAlign='center';ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillText(a,x+1,y+1);ctx.fillStyle='#fff';ctx.fillText(a,x,y);ctx.font='600 11px "Baloo 2",sans-serif';ctx.fillStyle=col;ctx.fillText(b,x,y+14)};
- NEIGH.forEach((nb,i)=>{const an=-Math.PI/2+i/NEIGH.length*TAU+Math.PI/NEIGH.length,x=ccx+Math.cos(an)*rx,y=ccy+Math.sin(an)*ry,r=hr*.55,w=nbWorld(nb);
-  miniWorld('n_'+nb.id,w,x,y,r,sa,1.2);const ok=visitReady(nb);label(x,y+r+24,nb.name,ok?'Ready to visit':`Again in ${minsLeft(nb)} min`,ok?'#ffd75e':'#9aa3c7');spaceBodies.push({x,y,r:r+22,nb})});
+ const labels=[],label=(x,y,a,b,col)=>labels.push({x,y,a,b,col});
+ const drawLabels=()=>{const f1=COMPACT?9:13,f2=COMPACT?8:11,lh=COMPACT?0:f2+3,placed=[];
+  for(const l of labels){ctx.font=`700 ${f1}px "Baloo 2",sans-serif`;let w=ctx.measureText(l.a).width;if(!COMPACT){ctx.font=`600 ${f2}px "Baloo 2",sans-serif`;w=Math.max(w,ctx.measureText(l.b).width)}
+   const bw=w+(COMPACT?8:14),bh=f1+lh+(COMPACT?4:8);let x=Math.max(bw/2+2,Math.min(W-bw/2-2,l.x)),y=l.y;
+   for(let k=0;k<8;k++){const hit=placed.find(p=>Math.abs(p.x-x)<(p.w+bw)/2+2&&Math.abs(p.y-y)<(p.h+bh)/2+1);if(!hit)break;y=hit.y+(hit.h+bh)/2+2}
+   placed.push({x,y,w:bw,h:bh});
+   ctx.fillStyle='rgba(10,14,40,.72)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-bw/2,y-bh/2,bw,bh,bh/2.4):ctx.rect(x-bw/2,y-bh/2,bw,bh);ctx.fill();
+   ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`700 ${f1}px "Baloo 2",sans-serif`;ctx.fillStyle='#fff';ctx.fillText(l.a,x,y-(lh?lh/2:0)+.5);
+   if(lh){ctx.font=`600 ${f2}px "Baloo 2",sans-serif`;ctx.fillStyle=l.col;ctx.fillText(l.b,x,y+f1/2+1.5)}}ctx.textBaseline='alphabetic'};
+ NEIGH.forEach((nb,i)=>{const an=-Math.PI/2+i/NEIGH.length*TAU+Math.PI/NEIGH.length,x=ccx+Math.cos(an)*rx,y=ccy+Math.sin(an)*ry,r=hr*(COMPACT?.6:.55),w=nbWorld(nb);
+  miniWorld('n_'+nb.id,w,x,y,r,sa,1.2);const ok=visitReady(nb);label(x,y+r+(COMPACT?8:20),nb.name,ok?'Ready to visit':`Again in ${minsLeft(nb)} min`,ok?'#ffd75e':'#9aa3c7');spaceBodies.push({x,y,r:r+(COMPACT?10:22),nb})});
  if(isCiv())UNCH.forEach((u,i)=>{const an=-Math.PI/2+i/UNCH.length*TAU,x=ccx+Math.cos(an)*rx2,y=ccy+Math.sin(an)*ry2,r=hr*.48,c=H0.colonies.find(q=>q.id===u.id);
   const key=c?`col_${u.id}_${c.lv}_${Math.min(24,c.pop)}`:'bar_'+u.id;if(!nbWorlds[key])nbWorlds[key]=c?genColony(c):genBarren(u);const w=nbWorlds[key];w.t=H0.t;w.rot+=.0005;
   miniWorld(key,w,x,y,r,sa,1.5);
   if(!c&&H0.rocket&&H0.rocket.t<=0){ctx.strokeStyle=`rgba(255,215,94,${.5+.5*Math.sin(time*4)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+8,0,TAU);ctx.stroke()}
-  label(x,y+r+22,c?`${u.name} colony`:u.name,c?`Level ${c.lv} · ${c.pop} colonists`:H0.era<6?'Uncharted: Space Age':H0.rocket&&H0.rocket.t<=0?'Tap to colonise':'Uncharted world',c?'#9be06a':'#9aa3c7');
-  spaceBodies.push({x,y,r:r+22,un:u,col:c})});
- miniWorld('home',H0,ccx,ccy,hr,sa,.35);label(ccx,ccy+hr+28,'Your planet',`${ERAS[H0.era]} · ${H0.pips.length} followers`,'#ffd75e');spaceBodies.push({x:ccx,y:ccy,r:hr+22,nb:null,home:true});
+  label(x,y+r+(COMPACT?8:20),c?(COMPACT?u.name:`${u.name} colony`):u.name,c?`Level ${c.lv} · ${c.pop} colonists`:H0.era<6?'Uncharted: Space Age':H0.rocket&&H0.rocket.t<=0?'Tap to colonise':'Uncharted world',c?'#9be06a':'#9aa3c7');
+  spaceBodies.push({x,y,r:r+(COMPACT?10:22),un:u,col:c})});
+ miniWorld('home',H0,ccx,ccy,hr,sa,.35);label(ccx,ccy+hr+(COMPACT?9:22),COMPACT?'You':'Your planet',`${ERAS[H0.era]} · ${H0.pips.length} followers`,'#ffd75e');spaceBodies.push({x:ccx,y:ccy,r:hr+(COMPACT?10:22),nb:null,home:true});
  if(rocketFx){const t=Math.min(1,rocketFx.t/2.2),e=t*t*(3-2*t),x=ccx+(rocketFx.x-ccx)*e,y=ccy-hr+(rocketFx.y-ccy+hr)*e-Math.sin(t*Math.PI)*60;
   for(let k=0;k<6;k++)ell(x-(rocketFx.x-ccx)*.02*k,y+6+k*3,3-k*.4,3-k*.4,k<2?'#ffd75e':'rgba(255,140,60,.6)');ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(rocketFx.y-ccy,rocketFx.x-ccx)+Math.PI/2);rc(-2.5,-9,5,12,'#f3f3f3');tri(-2.5,-9,0,-14,2.5,-9,'#e0564a');ctx.restore()}
+ drawLabels();
  ctx.restore();drawParts();
 }
 function foundColony(u){if(H0.colonies.find(c=>c.id===u.id))return;H0.colonies.push({id:u.id,name:u.name,pal:u.pal,seed:u.seed,pop:4,lv:1});sfx('grow');sfx('levelup');addXP(200);
@@ -1294,7 +1310,7 @@ function coach(){const c=$('coach');let txt=null,ok=false,el=null,lab='';
  if(H0.tut<TUT.length&&lab.startsWith('Tutorial')){const sk=document.createElement('button');sk.className='alt';sk.textContent='Skip tutorial';sk.onclick=()=>{H0.tut=TUT.length;H0.tutManual=false;lastCoach='';coach()};row.append(sk)}
  if(ok){const b=document.createElement('button');b.textContent=H0.tut===TUT.length-1&&lab.startsWith('Tutorial')?'Start playing':lab.startsWith('Tutorial')?'Next':'Got it';
   b.onclick=()=>{if(lab.startsWith('Tutorial')){H0.tut++;if(H0.tut>=TUT.length)H0.tutManual=false}else tipQ.shift();lastCoach='';coach()};row.append(b)}}
-function enterSpace(){sfx('space');camZT=1;$('zoomc').hidden=true;if(visiting)endVisit();setTool('hand');space=true;zoom=2.4;ptr=null;$('bar').hidden=true;$('vbar').hidden=true;$('sbar').hidden=false;H0.flags.space=1;hudT=0}
+function enterSpace(){sfx('space');$('sbarT').textContent=COMPACT?'Tap a planet to visit it.':'Tap a planet to visit or colonise it. Tap your planet to go back.';camZT=1;$('zoomc').hidden=true;if(visiting)endVisit();setTool('hand');space=true;zoom=2.4;ptr=null;$('bar').hidden=true;$('vbar').hidden=true;$('sbar').hidden=false;H0.flags.space=1;hudT=0}
 function exitSpace(){if(!space)return;sfx('space');$('zoomc').hidden=false;space=false;zoom=.5;ptr=null;$('bar').hidden=false;$('sbar').hidden=true;setTool('hand')}
 function spaceTap(x,y){for(const b of spaceBodies.slice().reverse()){if(Math.hypot(b.x-x,b.y-y)<b.r){if(b.home){exitSpace();return}if(b.un){if(b.col){space=false;$('sbar').hidden=true;startVisit(colonyNb(b.col));zoom=.3}else colonize(b.un);return}space=false;$('sbar').hidden=true;startVisit(b.nb);zoom=.3;return}}}
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
