@@ -60,16 +60,26 @@ Each device has its own world. Clearing the browser's site data erases it.
 - `manifest.json` — lets phones install it as an app
 - `icons/` — app icons: `icon-192/512.png` (standard), `icon-maskable-*.png` (Android adaptive shapes), `apple-touch-icon.png` (iPhone/iPad), `favicon.svg` and `favicon-32.png` (browser tab), `icon.svg` (editable source)
 
+## Performance
+
+The game keeps its look on every device by reusing drawings that haven't changed (the planet's ground is redrawn only a few times a second, and planets in space are cached) and by skipping anything off screen.
+
+**Settings → Graphics** has four choices:
+- **Auto** (default) picks for you. It uses Fast on small screens like the r1, and on other devices it starts at Beautiful and steps down if the frame rate drops.
+- **Beautiful:** full resolution and every effect.
+- **Balanced:** slightly lower resolution on very sharp screens.
+- **Fast:** standard resolution, 30 frames a second, simpler glows and no background blur behind buttons. The game and its look stay the same.
+
 ## Moving your worlds to another device
 
 Open the menu (☰) → **Transfer worlds**. Tap **Copy save code** (or **Download save file**). On the other device, open the game, go to the same screen, paste the code (or open the file), then tap **Load save code** and **Replace my worlds**. The code holds both your Classic and Civilisation worlds plus your settings.
 
 ## rabbit r1
 
-The game switches to a compact layout automatically on small screens such as the r1's 240×282 display (or add `?r1` to the URL to force it). It also lowers the graphics load: no blur glows, fewer particles, about 30 frames a second.
+The game switches to a compact layout automatically on small screens such as the r1's 240×282 display (or add `?r1` to the URL to force it), and uses Fast graphics there.
 
 Controls on the r1:
-- **Touchscreen:** everything works as usual (drag to spin, tap to act).
+- **Touchscreen:** drag left and right to spin the world. When zoomed in, drag up and down to move the view. The small + / − buttons on the right zoom, and the square button resets the view. Drag menus up and down to scroll them.
 - **Scroll wheel:** zoom in and out (keep zooming out to fly to space). When a menu is open, it scrolls the menu.
 - **Side button (click):** close the open menu. With nothing open, switch between Tend and your current power.
 - **Side button (long press):** fly to space and back.
