@@ -7,11 +7,11 @@ A small god game for phones and tablets. Tend a tiny planet, bring sun and rain,
 Choose in the menu (☰). Each mode keeps its own saved world, so you can switch any time.
 
 - **Classic:** the original cosy god game on a 32-plot planet that grows to 64: powers, followers, buildings, decorations, visits.
-- **Civilisation:** a 64-plot world that grows to over 200 plots, with knowledge, research, 7 eras, building improvements, pollution and space colonies. The planet also grows each time you enter a new era.
+- **Civilisation:** a 64-plot world that grows to over 200 plots, with knowledge, research, 11 eras, building improvements, pollution and space colonies. The planet also grows each time you enter a new era.
 
 ## What's in it
 
-- **Civilisation:** followers who Study at a Story circle, Library or Research lab make knowledge. Spend it in the **Civ** menu on 22 technologies across 7 eras (Tribal, Bronze Age, Classical, Medieval, Industrial, Modern, Space Age). To advance to the next era, research every technology of your era and grow your population.
+- **Civilisation:** followers who Study at a Story circle, Library or Research lab make knowledge. Spend it in the **Civ** menu on 22 technologies across 11 eras (Tribal, Bronze Age, Classical, Medieval, Industrial, Modern, Space Age). To advance to the next era, research every technology of your era and grow your population.
 - **Roads:** lay them plot by plot in Build → Roads (tap or drag). Followers walk faster and tire less on roads, buildings on or next to a road work 20–40% better, and homes by a road make followers happier. Roads upgrade from dirt to stone to paved (with street lights) as your eras advance.
 - **Building improvements:** almost every building has add-ons unlocked by research (gardens, pumps, irrigation, banks, printing presses, assembly lines, solar roofs and more). Tap a building to add them.
 - **New buildings:** Story circle/Library/University, Workshop, Observatory, Factory, Power plant, Hospital, Research lab, Solar farm and Launch pad. Factories and power plants pollute; filters, scrubbers and solar farms clean up.
@@ -25,6 +25,23 @@ Choose in the menu (☰). Each mode keeps its own saved world, so you can switch
 - **Families:** adults fall in love and have children, who follow their parents, grow up in 3 days and usually inherit a parent's personality. Followers grow old (elders walk slower but pray better) and pass away peacefully, leaving a tombstone.
 - **Exhaustion:** exhausted followers who aren't sent to rest keep draining energy, then collapse (red ring). If they stay collapsed for about 45 seconds they die. Revive brings them back.
 - **Automation Age (Civilisation):** an eighth era after the Space Age (38 followers). Research Artificial intelligence (AI data center: runs by itself and speeds up every lab and workplace), Robotics (Robot depot: drones fly out and harvest ripe crops), Vertical cities (High-rise: homes for up to 20 and offices for 6) and AI caretakers (exhausted and feverish followers are sent to rest automatically). Small drones fly around the sky.
+- **Star map and probes:** in Space, the arrows switch between your home system and three distant ones (Nearby stars, Violet Nebula, Far galaxy), unlocked by era in Civilisation or by level in Classic. Unknown worlds show a ?, so send a probe to reveal them: alien gods, ancient ruins, gas giants or ice worlds. Explore each non-alien world once for gold, knowledge or relics.
+- **Relics and the Museum:** eight relics, each with a small permanent bonus that only works while a Museum displays it.
+- **Expeditions:** send 3 rested followers to any world for 1 to 4 real hours. They come back with treasure, a relic, an alien friend (a new follower of another species) or new traits, and occasionally one of them stays behind.
+- **Comets and wishes:** rare comets cross the sky (tap to catch stardust); at night, tap a shooting star to make a wish.
+- **Alien raids and defences:** rarely, a flying saucer tries to beam up a follower or your food; strike it twice with Bolt. Watchtowers give you more warning, Shield domes protect nearby land from raids, meteors and lightning, and a Force field protects the whole planet.
+- **Diplomacy:** every alien god has a relationship with you (Hostile to Allied). Gifts, quests and cheering their followers improve it; zapping their world hurts it. Friendly gods sign daily trade deals, allies sometimes stop disasters for you, and hostile rivals occasionally meddle.
+- **Three new eras (Civilisation):** the Cyber Age, Star Age and Cosmic Age, each with new research, outfits (neon visors, star cloaks, cosmic halos) and sky traffic (flying cars, starships, space whales).
+- **A wonder for every era:** Standing Stones, Great Ziggurat, Colossus, Great Cathedral, Iron Tower, Grand Exchange, Star Gate, Mind Core, Neon Spire, Dyson Mirror and the Cosmic Eye (by level in Classic).
+- **New buildings:** fun (theatre, stadium, amusement park, zoo, aquarium, star telescope, lighthouse) and nature (orchard, bee farm, greenhouse, fish farm, vineyard). They run by themselves. The Build menu now has category filters.
+- **Megastructures:** Weather controller (no storms, heatwaves, blizzards or tornadoes), Space elevator, Orbital ring (a glittering ring city) and Terraforming engine.
+- **Your realm (tap the level badge):** choose a path (Nature, Technology or Faith), see your great people and neighbourhoods, and track daily and weekly challenges. Tap the followers counter for the full roster.
+- **Great people:** now and then a follower becomes a Great Farmer, Merchant, Scholar, Prophet or Artist, giving a bonus while they live (shown with a star).
+- **Neighbourhoods:** 3 or more matching buildings side by side form a quarter (homes, traders, holy, scholars, fun, farms) with its own bonus and a coloured band.
+- **Daily and weekly challenges** with gold, XP and rare gifts.
+- **Rebirth:** from the Automation Age (level 30 in Classic), restart a world for stardust: +2% to gold, faith, knowledge and growth in every world per stardust, and your relics are kept.
+- **Earthquakes and tornadoes:** very rare. Quakes shift land and can damage buildings; tornadoes tear across the surface until you strike them 3 times with Bolt or they hit a mountain.
+- **Mountain ranges:** 2 or more Mountains or Great mountains side by side merge into one natural range, with a main summit, lower shoulders, high saddles and snow that thins toward the saddles. Followers walk along the ridgeline.
 - **Bridges (Civilisation):** lay road onto a pond or lake to bridge the whole body of water: a small wooden bridge for small water, a big stone bridge with lamps for wide or deep water. Bridges work like roads, followers fish from them, and nobody swims in bridged water.
 - **Unique sounds:** every event has its own sound, each with its own on/off switch in Settings.
 - **Abysses:** Terraform tier 3 can now dig deep lakes and even bottomless abysses. Followers diving in tire very fast.
