@@ -223,7 +223,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <div id="pMain" class="row"><button class="btn" id="playB">Play</button><button class="btn alt" id="setB">Settings</button><button class="btn alt" id="xferB">Transfer worlds</button><button class="btn alt" id="tutB">Replay tutorial</button><button class="btn alt" id="newB">New world</button></div>
  <div id="pConf" class="row" hidden><p style="width:100%;margin:0">This erases your current world. Are you sure?</p><button class="btn bad" id="yesB">Erase and restart</button><button class="btn alt" id="noB">Keep playing</button></div>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 2.7.2 · 4 Dec 2026 (Automation Age, abysses)</p>
+ <p class="note" style="margin-top:4px">Version 2.8 · 4 Dec 2026 (bridges, busy drones, unique sounds)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -364,7 +364,7 @@ const GOALS=[
  ['study','Send a follower to Study',()=>H0.flags.study,15,10],['tech1','Research your first technology (Civ menu)',()=>Object.keys(H0.techs).length>0,20,20],
  ['shrine','Build a shrine',()=>has('shrine'),20,15],['pray','Send a follower to pray',()=>H0.flags.pray,15,10],['gold150','Earn 150 gold in total',()=>H0.stats.gold>=150,20,0],
  ['rest','Rest a tired follower',()=>H0.flags.rest,15,15],['visit','Visit a neighbour planet',()=>H0.flags.visit,20,20],['deco','Place a decoration',()=>H0.flags.deco,15,10],
- ['era1','Enter the Bronze Age',()=>H0.era>=1,40,40],['terra','Terraform a plot',()=>H0.flags.terra,20,15],['raise','Raise a hill (Terraform → Raise)',()=>H0.flags.raised,20,15],['lake','Dig a pond (Terraform → Lower)',()=>H0.flags.lowered,20,15],['fish','Catch a fish (dig a pond and wait for the fish to jump)',()=>(H0.stats.fish||0)>0,20,20],['mine','Send a follower to mine a mountain',()=>H0.flags.mine,30,30],['imp','Add an improvement to a building',()=>H0.flags.imp,25,25],
+ ['era1','Enter the Bronze Age',()=>H0.era>=1,40,40],['bridge','Build a bridge across a pond or lake (Build → Roads)',()=>H0.flags.bridge,30,30],['terra','Terraform a plot',()=>H0.flags.terra,20,15],['raise','Raise a hill (Terraform → Raise)',()=>H0.flags.raised,20,15],['lake','Dig a pond (Terraform → Lower)',()=>H0.flags.lowered,20,15],['fish','Catch a fish (dig a pond and wait for the fish to jump)',()=>(H0.stats.fish||0)>0,20,20],['mine','Send a follower to mine a mountain',()=>H0.flags.mine,30,30],['imp','Add an improvement to a building',()=>H0.flags.imp,25,25],
  ['workshop','Build a Workshop',()=>has('workshop'),30,30],['expand','Expand your planet',()=>H0.size>=1,40,0],['pop12','Grow to 12 followers',()=>H0.pips.length>=12,40,30],['family','Welcome a baby born to a couple',()=>H0.flags.baby,20,20],['quest','Help a neighbour planet that asks for it',()=>(H0.stats.quests||0)>0,40,40],
  ['up2','Upgrade a building to level 2',()=>H0.seg.some(s=>s.lv>=2),30,20],['era2','Enter the Classical era',()=>H0.era>=2,60,60],['flood','Unleash a flood',()=>H0.flags.flood,30,20],
  ['lv8','Reach level 8',()=>H0.level>=8,0,80],['era3','Enter the Medieval era',()=>H0.era>=3,80,80],['up3','Upgrade a building to level 3',()=>H0.seg.some(s=>s.lv>=3),50,40],
@@ -431,9 +431,9 @@ function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(see
 const SKEY='tiny-heaven-settings';
 const SOUNDS=[
  ['Powers',[['sun','Sun'],['rain','Rain'],['bolt','Bolt'],['terra','Terraform'],['raise','Raising land'],['lower','Lowering land'],['flood','Flood'],['fire','Fire'],['revive','Revive']]],
- ['Followers',[['harvest','Harvest'],['coin','Gold coins'],['voice','Happy voices'],['bless','Blessing'],['birth','New followers'],['marry','Falling in love'],['grownup','Growing up'],['tired','Tired sighs'],['collapse','Collapsing'],['splash','Falling in and drowning'],['sick','Fever'],['cure','Recovering'],['zap','Struck by lightning'],['death','A follower dies']]],
- ['Building and shop',[['build','Building'],['upgrade','Upgrades'],['demolish','Demolish'],['deco','Decorations'],['wonder','Wonder complete'],['chime','Wind chimes'],['stage','Bandstand music']]],
- ['Events',[['levelup','Level up'],['goal','Goals'],['blessing','Daily blessing'],['grow','Planet grows'],['festival','Seasons and festivals'],['quest','Neighbour asks for help'],['locust','Locusts'],['storm','Thunderstorms'],['heat','Heatwaves'],['blizzard','Blizzards'],['meteorWarn','Meteor warning'],['meteor','Meteor impact'],['rumble','Deep rumbles'],['shatter','Shattered meteor'],['stranger','Strangers'],['rainbow','Rainbows']]],
+ ['Followers',[['harvest','Harvest'],['fishcatch','Catching a fish'],['treasure','Finding lost treasure'],['gem','Finding a gem'],['voice','Happy voices'],['awe','Followers in awe'],['cheer','Cheering a neighbour'],['bless','Blessing'],['birth','New followers'],['marry','Falling in love'],['grownup','Growing up'],['tired','Tired sighs'],['collapse','Collapsing'],['dive','Diving in'],['gulp','Struggling in water'],['drowned','Drowning'],['rescued','Rescued from water'],['sick','Fever'],['contagion','Fever spreading'],['cure','Cured by a blessing'],['recover','Getting better'],['zap','Struck by lightning'],['stormzap','Hit by a storm'],['startle','Startled neighbours'],['death','A follower dies'],['farewell','Dying of old age'],['layrest','Laying a tombstone to rest']]],
+ ['Building and shop',[['build','Building'],['upgrade','Upgrades'],['improve','Improvements'],['demolish','Demolish'],['road','Laying road'],['unroad','Removing road'],['bridge','Building a bridge'],['droneharvest','Drone harvests'],['tendwater','Drones watering'],['research','Research done'],['rocketbuild','Building a rocket'],['rocketready','Rocket ready'],['launch','Rocket launch'],['colony','New colony'],['colonyup','Colony upgrade'],['deco','Decorations'],['wonder','Wonder complete'],['chime','Wind chimes'],['stage','Bandstand music']]],
+ ['Events',[['levelup','Level up'],['era','New era'],['goal','Goals'],['questdone','Helping a neighbour'],['miracle','Last miracle'],['gameover','World ends'],['blessing','Daily blessing'],['grow','Planet grows'],['festival','Seasons and festivals'],['quest','Neighbour asks for help'],['locust','Locusts'],['storm','Thunderstorms'],['strike','Lightning strikes'],['heat','Heatwaves'],['blizzard','Blizzards'],['meteorWarn','Meteor warning'],['meteor','Meteor impact'],['rumble','Deep rumbles'],['eruptbig','Huge booms'],['steam','Steam'],['shatter','Shattered meteor'],['stranger','Strangers'],['rainbow','Rainbows']]],
  ['Interface',[['ui','Buttons and menus'],['space','Space travel']]],
  ['Ambience',[['birds','Birdsong'],['crickets','Crickets'],['cicada','Summer cicadas'],['water','Lapping water'],['machine','Machines'],['wind','Wind'],['showers','Passing rain']]]];
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -509,6 +509,40 @@ const SFX={
  boom(){nz(1.8,{f:900,to:60,v:.8,a:.01});tone(42,1.6,{type:'sawtooth',v:.16,to:26});vib([150,60,150])},
  rockhit(){nz(.3,{f:600,to:120,v:.5,a:.005});tone(90,.25,{v:.08,to:50})},
  hiss(){nz(.9,{ft:'highpass',f:2500,to:4500,v:.25,a:.05})},
+ dive(){nz(.35,{ft:'bandpass',f:2200,to:500,q:1,v:.22});nz(.5,{f:600,to:120,v:.35,when:.3});tone(160,.3,{v:.1,to:60,when:.3})},
+ gulp(){for(let k=0;k<6;k++){const f=260+Math.random()*420;tone(f,.07,{v:.07,to:f*1.7,when:k*.09})}tone(140,.5,{type:'triangle',v:.06,to:90})},
+ drowned(){[64,61,57].forEach((n,i)=>tone(NOTE(n),.6,{type:'triangle',v:.07,when:i*.28}));for(let k=0;k<4;k++)tone(300+k*90,.05,{v:.04,to:700,when:.9+k*.12})},
+ fishcatch(){for(let k=0;k<8;k++)nz(.015,{ft:'highpass',f:5200,v:.22,when:k*.035});tone(700,.1,{v:.09,to:260,when:.32});tone(NOTE(88),.35,{type:'triangle',v:.08,when:.46});tone(NOTE(93),.35,{type:'triangle',v:.06,when:.56})},
+ farewell(){[72,76,79,84].forEach((n,i)=>tone(NOTE(n),1.4,{v:.05,a:.1,when:i*.35}))},
+ gameover(){[48,51,55].forEach(n=>tone(NOTE(n),2.6,{type:'triangle',v:.07,a:.2}));tone(NOTE(43),3,{v:.08,a:.4,when:.4})},
+ miracle(){[60,64,67,72,76,79,84,88].forEach((n,i)=>tone(NOTE(n),.9,{v:.05,when:i*.08}));nz(1.4,{ft:'highpass',f:6000,v:.08,a:.4})},
+ stormzap(){nz(.25,{ft:'highpass',f:2500,v:.5,a:.003});tone(220,.4,{type:'square',v:.05,to:110})},
+ startle(){tone(420,.15,{type:'triangle',v:.09,to:880})},
+ gem(){[96,100,103,108].forEach((n,i)=>tone(NOTE(n),.25,{v:.05,when:i*.05}))},
+ steam(){nz(.45,{ft:'highpass',f:1400,to:2400,v:.12,a:.05})},
+ questdone(){[67,72,76].forEach((n,i)=>tone(NOTE(n),.14,{type:'square',v:.05,when:i*.12}));tone(NOTE(84),.7,{type:'square',v:.05,when:.38});tone(NOTE(79),.7,{type:'triangle',v:.05,when:.38})},
+ contagion(){nz(.09,{ft:'bandpass',f:420,q:3,v:.25});nz(.09,{ft:'bandpass',f:380,q:3,v:.2,when:.16})},
+ droneharvest(){tone(300,.45,{type:'sawtooth',v:.025,to:460});tone(1250,.05,{type:'square',v:.04,when:.42});tone(1650,.06,{type:'square',v:.04,when:.48})},
+ tendwater(){nz(.45,{ft:'highpass',f:4200,v:.07,a:.1});tone(340,.3,{type:'sawtooth',v:.015,to:300})},
+ eruptbig(){nz(3,{f:700,to:40,v:.9,a:.02});tone(32,2.6,{type:'sawtooth',v:.18,to:22});nz(1.5,{ft:'bandpass',f:300,q:.7,v:.4,when:.4});vib([200,80,200,80,300])},
+ strike(){nz(.12,{ft:'highpass',f:3200,v:.6,a:.002});nz(.25,{ft:'bandpass',f:1500,q:2,v:.3,when:.04})},
+ launch(){nz(3.4,{f:150,to:1600,v:.55,a:.4});tone(55,3.2,{type:'sawtooth',v:.09,to:140})},
+ rocketready(){tone(880,.1,{type:'square',v:.06});tone(880,.1,{type:'square',v:.06,when:.18});tone(1320,.35,{type:'square',v:.06,when:.36})},
+ research(){[79,83,86,91].forEach((n,i)=>tone(NOTE(n),.3,{v:.06,when:i*.07}));tone(NOTE(67),1,{type:'triangle',v:.04,a:.2})},
+ colonyup(){[60,67,72].forEach((n,i)=>tone(NOTE(n),.35,{type:'sawtooth',v:.035,when:i*.1}))},
+ improve(){nz(.03,{ft:'highpass',f:3000,v:.3});tone(1500,.06,{type:'triangle',v:.06,when:.06});nz(.03,{ft:'highpass',f:3000,v:.3,when:.18});tone(2000,.12,{type:'triangle',v:.06,when:.22})},
+ awe(){tone(523,.8,{v:.04,a:.2});tone(659,.8,{v:.035,a:.2});tone(784,.8,{v:.03,a:.25})},
+ cheer(){[76,79,84].forEach((n,i)=>tone(NOTE(n),.12,{type:'square',v:.045,when:i*.07}));nz(.25,{ft:'bandpass',f:2500,q:.8,v:.12,when:.05})},
+ colony(){[60,64,67,72,76].forEach((n,i)=>tone(NOTE(n),.6,{type:'triangle',v:.06,when:i*.1}));nz(1.2,{ft:'highpass',f:5000,v:.06,a:.3,when:.4})},
+ era(){[48,55,60,64,67,72].forEach((n,i)=>tone(NOTE(n),1.4,{type:'sawtooth',v:.03,when:i*.12}));nz(2,{ft:'bandpass',f:220,q:.5,v:.25,a:.01})},
+ rocketbuild(){for(let k=0;k<4;k++)nz(.06,{ft:'bandpass',f:800+k*150,q:3,v:.3,when:k*.16})},
+ road(){nz(.16,{ft:'bandpass',f:900,q:.7,v:.22});nz(.12,{ft:'bandpass',f:700,q:.7,v:.18,when:.12})},
+ unroad(){nz(.3,{ft:'bandpass',f:1700,to:700,q:1,v:.18})},
+ bridge(){[0,.12,.24,.5].forEach((w,k)=>tone(k<3?200+k*30:150,.09,{type:'triangle',v:.1,when:w}));nz(.2,{ft:'bandpass',f:500,q:1,v:.15,when:.5})},
+ layrest(){tone(NOTE(69),1.4,{v:.06,a:.05});tone(NOTE(76),1.4,{v:.04,a:.05,when:.3})},
+ treasure(){tone(NOTE(84),.08,{type:'square',v:.05});tone(NOTE(91),.25,{type:'square',v:.05,when:.08});nz(.12,{ft:'highpass',f:6000,v:.12,when:.08})},
+ rescued(){[72,79,76,84].forEach((n,i)=>tone(NOTE(n),.4,{v:.06,when:i*.1}))},
+ recover(){[67,72,76].forEach((n,i)=>tone(NOTE(n+12),.35,{type:'triangle',v:.05,when:i*.09}))},
  splash(){nz(.5,{ft:'bandpass',f:1200,to:300,q:.8,v:.4,a:.01});nz(.9,{f:700,to:200,v:.2,when:.15});for(let k=0;k<4;k++)tone(500+Math.random()*700,.08,{v:.03,when:.2+k*.12,to:900})},
  cure(){[72,76,79].forEach((n,i)=>tone(NOTE(n+12),.4,{v:.07,when:i*.07}))},
  collapse(){tone(400,.7,{type:'triangle',v:.08,to:120,slide:.7});nz(.2,{f:300,v:.2,when:.6})},
@@ -738,6 +772,7 @@ const TIPS={
  raise:'You raised the land! Keep tapping to go from hill to big hill (tier 1 and 2), then mountain (tier 2) and great mountain (tier 3). Hills and big hills are fine for farming and building: a windmill on one works 50% better, a shrine 25% better. Mountains can be mined: tap a follower and choose Work (Mine in Classic) to dig for gold and gems. They also catch rain for their neighbours, stop fires and locusts, and attract lightning. Great mountains pay miners more and make faith.',
  lower:'You dug a pond! Fish will soon live in it: when they are jumping, farmers walk to the shore and catch them for a little food and gold, just like harvesting. Keep tapping for a lake (tier 2) and a deep lake or even a bottomless abyss (tier 3). Water feeds the land around it, cheers followers and stops fires. Followers wade through ponds and swim across lakes (tired ones and children go around). Deep lakes are dangerous: followers love diving in from the mountains, but deep water tires swimmers fast and tired ones drown unless you quickly raise the land under them. Make them narrower or shallower to keep followers safe. In winter lakes freeze and everyone walks on the ice.',
  mine:'A follower is mining! Mountains take 2 miners and great mountains 3, who dig out a small trickle of gold (great mountains a little more) and now and then a small gem. Mining tires followers like any work.',
+ bridge:'You built a bridge! It works like a road. Followers walk across instead of swimming, and fishers can cast from the deck. Wide or deep water gets a big stone bridge with lamps.',
  drown:'A follower is drowning! Choose Terraform → Raise and tap the water under them right away. Followers love diving into deep lakes from the mountains, but deep water wears swimmers out fast, and anyone tired drowns within a few seconds. Make deep lakes narrower or shallower to keep them safe.',
  lv12:'Level 12: the Great Tree wonder is unlocked in Build. Wonders take a day to build and give big, lasting bonuses.',
  lv16:'Level 16: the Moon Shrine wonder is unlocked: +50% faith limit and cheaper revivals.',
@@ -771,10 +806,11 @@ function levelUp(){const L=H0.level,u=[];
  if(!quiet){flash=.6;shake=.2;float(H0.pips.length?H0.pips[0].a:0,`Level ${L}!`,'#ffd75e')}
  tip('lv'+L);if(L===6){tip('lv6b');tip('lv6r')}if(L===3&&isCiv())tip('roads');toast(`Level ${L}! Faith limit ${maxF()}.`+(u.length?` Unlocked: ${u.join(', ')}.`:''),5000)}
 function arrive(a,msg){const p=mkPip(a+(Math.random()-.5)*.2);p.wor=1.5;H0.pips.push(p);sfx('birth');burstAt(a,14,14,['#ff9eb5','#ffffff']);if(msg){float(a,msg.replace(/!$/,''),'#ff9eb5')}}
-function awe(a,range,amt){let n=0;for(const p of S.pips){if(p.wcd>0||p.st==='sleep'||p.flee>0)continue;if(Math.abs(adiff(p.a,a))<range){p.wor=1.5;p.wcd=4;addFaith(amt);n++}}if(n)sfx('voice',400);if(n)float(a+.18,`+${+(n*amt).toFixed(2)} faith`,'#ffe37a')}
+function awe(a,range,amt){let n=0;for(const p of S.pips){if(p.wcd>0||p.st==='sleep'||p.flee>0)continue;if(Math.abs(adiff(p.a,a))<range){p.wor=1.5;p.wcd=4;addFaith(amt);n++}}if(n)sfx('awe',400);if(n)float(a+.18,`+${+(n*amt).toFixed(2)} faith`,'#ffe37a')}
 function nearestB(a,t,ok){let best=null,bd=9;S.seg.forEach((s,i)=>{if(s.b===t&&(!ok||ok(i,s))){const d=Math.abs(adiff(a,segA(i)));if(d<bd){bd=d;best=i}}});return best}
 function findFish(p,cl){let best=null,bd=1.6,spot=0;const chk=WATER.deep.length||WATER.lake.length;
  for(let i=0;i<N;i++){const q=S.seg[i];if(hOf(q)>=0||(q.fish||0)<1||cl.has(i))continue;
+  if(q.bridge){const sa=segA(i)+(i%2?.22:-.22)*TAU/N,d=Math.abs(adiff(p.a,sa));if(d<bd&&(!chk||reachDir(p,sa))){bd=d;best=i;spot=sa}}
   for(const dir of[-1,1]){let j=i,k=0;while(hOf(S.seg[(j+dir+N*4)%N])<0&&k<N){j+=dir;k++}const sa=segA((j+N*4)%N)+dir*TAU/N*.68,d=Math.abs(adiff(p.a,sa));
    if(d<bd&&!isMine(S.seg[segOf(sa)])&&(!chk||reachDir(p,sa))){bd=d;best=i;spot=sa}}}
  return best==null?null:[best,spot]}
@@ -785,10 +821,10 @@ function findRipe(a,cl,range,p){const chk=p&&(WATER.deep.length||WATER.lake.leng
 function blockedFor(p){return p.kid||p.e<.3?WATER.deep.concat(WATER.lake):WATER.deep}
 function reachDir(p,t){const pref=Math.sign(adiff(p.a,t))||1,bl=blockedFor(p);if(!bl.length)return pref;const i0=segOf(p.a),it=segOf(t),df=(it-i0+N)%N,db=(i0-it+N)%N;
  const blk=dir=>bl.some(j=>{const k=dir>0?(j-i0+N)%N:(i0-j+N)%N;return k>0&&k<=(dir>0?df:db)});return!blk(pref)?pref:!blk(-pref)?-pref:0}
-function wetAhead(p,lakeToo){const j=segOf(p.a+(p.dir||1)*.035);if(j===segOf(p.a))return false;{const q=S.seg[j];if(q.lava>0||q.vol)return true}if(iceNow())return false;const h=hOf(S.seg[j]);
+function wetAhead(p,lakeToo){const j=segOf(p.a+(p.dir||1)*.035);if(j===segOf(p.a))return false;{const q=S.seg[j];if(q.lava>0||q.vol)return true;if(q.bridge)return false;if(hOf(q)<0&&!iceNow()&&WATER.deep.includes(j))return true}if(iceNow())return false;const h=hOf(S.seg[j]);
  if(!(h<=-3||(h===-2&&(lakeToo||p.kid||p.e<.3))))return false;
  if(lakeToo&&!p.kid&&S===H0){if(p.wdj!==j){p.wdj=j;const steep=terrH(p.a)>12;p.wgo=steep?Math.random()<.55:h===-2?(p.e>=.3&&Math.random()<.3):Math.random()<.03;
-  if(p.wgo&&!quiet&&(steep||h<=-3)){float(p.a,steep?`${p.name} dives in!`:`${p.name} jumps in!`,'#bfe6ff');sfx('splash',800)}}return!p.wgo}
+  if(p.wgo&&!quiet&&(steep||h<=-3)){float(p.a,steep?`${p.name} dives in!`:`${p.name} jumps in!`,'#bfe6ff');sfx('dive',800)}}return!p.wgo}
  return true}
 function shoreA(p){const i0=segOf(p.a);for(let d=1;d<N;d++)for(const j of[i0+(p.dir||1)*d,i0-(p.dir||1)*d]){const q=S.seg[(j+N)%N];if(hOf(q)>-2)return segA((j+N)%N)}return p.a}
 function walk(p,t,sp,dt){const d=adiff(p.a,t);if(Math.abs(d)<.015)return true;let dir=Math.sign(d);if(WATER.deep.length||WATER.lake.length){dir=reachDir(p,t);if(!dir)return 2}
@@ -833,7 +869,7 @@ function killPip(p,cause,old){const idx=H0.pips.indexOf(p);if(idx<0)return;H0.pi
  const[gi,rim]=gravePlot(p),g=H0.seg[gi];g.grave={n:p.name,h:p.hue,d:H0.day,tr:p.tr,age:p.age,span:p.span,old:old?1:0,kid:p.kid?1:0,rim};g.c=0;
  for(const q of H0.pips)if(Math.abs(adiff(q.a,p.a))<.8)q.h=Math.max(0,q.h-(old?.1:.2));
  const ptn=H0.pips.find(q=>q.id===p.pt);if(ptn){ptn.h=Math.max(0,ptn.h-.25);ptn.pt=0}
- if(old){H0.stats.elders=(H0.stats.elders||0)+1;sfx('death');burstAt(segA(gi),6,16,['#cfd3da','#ffffff','#ffe9a8'],{sp:40,up:60,g:-20});float(segA(gi),`Farewell, ${p.name}`,'#e8e2d0');tip('grave');
+ if(old){H0.stats.elders=(H0.stats.elders||0)+1;sfx('farewell');burstAt(segA(gi),6,16,['#cfd3da','#ffffff','#ffe9a8'],{sp:40,up:60,g:-20});float(segA(gi),`Farewell, ${p.name}`,'#e8e2d0');tip('grave');
   toast(`${p.name} passed away peacefully at the age of ${p.age} days, surrounded by family.`,4500,()=>{H0.rotTarget=-Math.PI/2-segA(gi)});return}
  H0.stats.deaths=(H0.stats.deaths||0)+1;sfx('death');vib([120]);burstAt(segA(gi),6,16,['#cfd3da','#9aa0aa','#ffffff'],{sp:40,up:60,g:-20});
  float(segA(gi),`R.I.P. ${p.name}`,'#cfd3da');tip('grave');
@@ -873,6 +909,7 @@ function usePower(k,a,x,y){
 
 function terraShape(i,d,t){const q=S.seg[i],h=hOf(q),nh=h+d,lim=[1,3,4][t-1],low=t>2?-4:-t;
  if(q.vol||q.lava>0){toast('The ground here is far too hot to shape.');return false}
+ if(q.bridge){toast('A bridge is in the way. Remove it with the road tool first.');return false}
  if(q.b){toast('A building is in the way. Pick open land.');return false}
  if(q.grave){toast('A tombstone is there. Revive them or lay them to rest first.');return false}
  if(nh>4){toast('This is already a great mountain, as high as land can go.');return false}
@@ -902,7 +939,7 @@ function newQuest(){const nb=NEIGH[Math.floor(Math.random()*NEIGH.length)],L=H0.
  if(!quiet){sfx('quest');toast(`${nb.name} asks for help: ${why}. Fly there and give ${H0.quest.n} ${u}.`,5500,()=>enterSpace())}tip('quest')}
 function questDone(){const q=H0.quest;if(!q||!visiting||visiting.nb.id!==q.id)return;const have={food:H0.food,gold:H0.gold,faith:H0.faith,know:H0.know}[q.k];if(have<q.n){toast(`You need ${q.n} ${q.u} (you have ${Math.floor(have)}).`);return}
  if(q.k==='food')H0.food-=q.n;else if(q.k==='gold')H0.gold-=q.n;else if(q.k==='faith')H0.faith-=q.n;else H0.know-=q.n;
- H0.quest=null;H0.inv[q.d]=(H0.inv[q.d]||0)+1;H0.stats.quests=(H0.stats.quests||0)+1;H0.gold+=q.g;H0.stats.gold+=q.g;addXP(q.xp);sfx('goal');sfx('rainbow');
+ H0.quest=null;H0.inv[q.d]=(H0.inv[q.d]||0)+1;H0.stats.quests=(H0.stats.quests||0)+1;H0.gold+=q.g;H0.stats.gold+=q.g;addXP(q.xp);sfx('questdone');
  for(const p of S.pips){p.wor=2;p.emo=2;p.ek='heart'}burst(W/2,H*.4,60,['#ffd75e','#ff9eb5','#8fd3ff','#ffffff'],{sp:240,up:160,life:1.6,size:3,sq:true});
  toast(`${q.nm} is grateful! +${q.g} gold, +${q.xp} XP and a rare gift: ${D[q.d].name}. Place it for free from Build → Decor.`,6500);setVbar()}
 function setVbar(){$('vpB').textContent=P[tool]?(tool==='terra'&&H0.tmode!=='enrich'?(H0.tmode==='raise'?'Raise':'Lower'):P[tool].name):'Powers';$('vpB').classList.toggle('alt',!P[tool]);const q=H0.quest,b=$('qB');b.hidden=!(visiting&&q&&visiting.nb.id===q.id);if(!b.hidden)b.textContent=`Give ${q.n} ${q.u}`}
@@ -921,8 +958,9 @@ function impact(a){const i=segOf(a),q=S.seg[i];sfx('meteor');shake=Math.max(shak
  for(const p of S.pips){const d=Math.abs(adiff(p.a,a));if(d<.12&&!quiet){p.zap=10;p.st='zap';p.h=Math.max(0,p.h-.2)}else if(d<.6&&!tr(p,'brave')){p.flee=2;p.fa=a}}
  if(!quiet)toast(msg,5000,()=>{H0.rotTarget=-Math.PI/2-a})}
 const DR=[];
-function droneHarvest(k){const q=H0.seg[k];q.drone=0;if(q.c<1)return;q.c=0;q.hp=Math.max(0,q.hp-.05);H0.food=Math.min(foodCap(),H0.food+2);earnGold(2);H0.stats.harv++;H0.flags.drone=1;if(!quiet){float(segA(k),'+2 gold','#8ff3ff');sfx('harvest')}}
-function tickDrones(dt){for(let n=DR.length-1;n>=0;n--){const d=DR[n];d.p+=dt/(d.back?1.4:1.6);if(d.p>=1){if(!d.back){droneHarvest(d.t);d.back=1;d.p=0;const x=d.f;d.f=d.t;d.t=x}else DR.splice(n,1)}}}
+function droneHarvest(k){const q=H0.seg[k];q.drone=0;if(q.c<1)return;q.c=0;q.hp=Math.max(0,q.hp-.05);H0.food=Math.min(foodCap(),H0.food+2);earnGold(2);H0.stats.harv++;H0.flags.drone=1;if(!quiet){float(segA(k),'+2 gold','#8ff3ff');sfx('droneharvest')}}
+function droneTend(k){const q=H0.seg[k];q.drone=0;q.w=Math.max(q.w,.7);q.c=Math.min(1,q.c+.12);q.tended=20;if(!quiet){burstAt(segA(k),6,6,['#8fd3ff','#bfe6ff'],{sp:20,up:-30,g:120,life:.7,size:1.4});sfx('tendwater',900)}}
+function tickDrones(dt){for(const q of H0.seg)if(q.tended>0)q.tended-=dt;for(let n=DR.length-1;n>=0;n--){const d=DR[n];d.p+=dt/(d.back?1.4:1.6);if(d.p>=1){if(!d.back){d.job==='tend'?droneTend(d.t):droneHarvest(d.t);d.back=1;d.p=0;const x=d.f;d.f=d.t;d.t=x}else DR.splice(n,1)}}}
 const VR=[],YEAR=DAY*SLEN*4;
 function spawnVolcano(){const n=S.seg.length,vs=S.seg.map((q,i)=>q.vol?i:-1).filter(i=>i>=0),cand=[];
  for(let i=0;i<n;i++){const q=S.seg[i];if(q.vol||q.grave||hOf(q)<-1||hOf(q)>=3)continue;let ok=true;for(let j=-1;j<=1;j++){const r=S.seg[(i+j+n)%n];if(r.b&&B[r.b].wonder)ok=false}for(const v of vs)if(Math.min((i-v+n)%n,(v-i+n)%n)<7)ok=false;if(ok)cand.push(i)}
@@ -933,7 +971,7 @@ function emerge(i){const n=S.seg.length;for(let j=-1;j<=1;j++){const k=(i+j+n)%n
   q.d=null;q.tree=false;q.c=0;q.road=0;q.rock=false;q.star=0;q.fire=0;q.fish=0;q.ht=j?0:4;q.w=.2;q.hp=.3;}
  const v=S.seg[i];v.vol={st:'active',nx:YEAR*(20+Math.random()*10),er:10,rt:0};v.hv=0;H0.flags.volcano=1;
  for(const p of S.pips){const d=Math.abs(adiff(p.a,segA(i)));if(d<.4&&!quiet){p.flee=2.5;p.fa=segA(i)}}
- if(!quiet){sfx('boom');shake=1;flash=.9;burstAt(segA(i),10,80,['#ff5a2f','#ffb347','#3a2a22','#6b4330','#ffd75e'],{sp:260,up:260,g:220,life:1.8,size:3,sq:true});toast('A volcano has burst out of the planet!',5000,()=>{H0.rotTarget=-Math.PI/2-segA(i)})}}
+ if(!quiet){sfx('eruptbig');shake=1;flash=.9;burstAt(segA(i),10,80,['#ff5a2f','#ffb347','#3a2a22','#6b4330','#ffd75e'],{sp:260,up:260,g:220,life:1.8,size:3,sq:true});toast('A volcano has burst out of the planet!',5000,()=>{H0.rotTarget=-Math.PI/2-segA(i)})}}
 function updVolc(dt){const n=S.seg.length;
  S.seg.forEach((q,i)=>{
   if(q.lava>0){q.lava-=dt;q.c=0;q.tree=false;q.d=null;q.fire=0;q.w=Math.min(q.w,.25);if(q.lava<=0){q.lava=0;q.fert=1;q.hp=1;q.w=.45;if(!quiet&&Math.random()<.3)float(segA(i),'Rich volcanic soil','#9be06a')}}
@@ -954,10 +992,10 @@ function updEvents(dt,L){
  if(S.storm){const st=S.storm;st.a+=.05*dt;st.life-=dt;st.nt-=dt;for(const i of near(st.a,3)){const q=S.seg[i];q.w=Math.min(1,q.w+.05*dt);if(q.w>.6)q.fire=0}
   if(!quiet&&Math.random()<dt*30){const[x,y]=toScreen(st.a+(Math.random()-.5)*.22,R*1.5-11*K);drops.push({x,y})}
   if(st.nt<=0){st.nt=2.5+Math.random()*3;let a=st.a+(Math.random()-.5)*.7;const pk=near(st.a,4).filter(j=>hOf(S.seg[j])>=3);if(pk.length)a=segA(pk[Math.floor(Math.random()*pk.length)]);const i=segOf(a),q=S.seg[i];
-   if(!quiet){const[x,y]=toScreen(a,R*1.5);strikeFx(a,x,y);flash=Math.max(flash,.35);shake=Math.max(shake,.2);sfx('bolt');sfx('thunder')}
+   if(!quiet){const[x,y]=toScreen(a,R*1.5);strikeFx(a,x,y);flash=Math.max(flash,.35);shake=Math.max(shake,.2);sfx('strike');sfx('thunder')}
    if(!pk.length){if(q.tree&&q.w<.5){q.fire=6;q.tree=false}else if(!q.b&&!q.rock&&q.w<.3&&hOf(q)>=0&&hOf(q)<3)q.fire=6;
     if(!quiet&&!WNC.st)for(const p of [...S.pips]){if(segOf(p.a)!==i||p.st==='home'||p.st==='sleep'||(tr(p,'brave')&&Math.random()<.5))continue;
-     if(p.zap>0||p.e<.05){killPip(p,'when lightning struck during a storm');continue}p.zap=15;p.st='zap';p.e=Math.max(0,p.e-.3);p.h=Math.max(0,p.h-.2);sfx('zap');float(p.a,`${p.name} was struck!`,'#ff9e7a')}}
+     if(p.zap>0||p.e<.05){killPip(p,'when lightning struck during a storm');continue}p.zap=15;p.st='zap';p.e=Math.max(0,p.e-.3);p.h=Math.max(0,p.h-.2);sfx('stormzap');float(p.a,`${p.name} was struck!`,'#ff9e7a')}}
    else if(!quiet)burstAt(a,htPx(hOf(q)),14,['#ffffff','#bfe6ff'],{sp:90,up:60})}
   if(st.life<=0){S.storm=null;if(!quiet){if(st.sun){addXP(15);toast('Your sunshine broke up the storm!',3000)}else toast('The storm has passed.',2500);if(L>.4){S.rainbow=22;sfx('rainbow')}}}}
  if(S.heat>0&&Math.random()<dt*.02){const i=Math.floor(Math.random()*N),q=S.seg[i];if(q.w<.06&&!q.b&&!q.rock&&!q.road&&hOf(q)>=0&&hOf(q)<3&&q.fire<=0){q.fire=6;if(!quiet){float(segA(i),'Wildfire!','#ff9e7a');sfx('fire',3000)}}}
@@ -967,7 +1005,7 @@ function holdPower(dt){if(!(ptr&&ptr.down&&P[tool]&&P[tool].hold))return;
  const c=pcost(tool)*dt,ar=tier(tool)>1?3:2;
  if(H0.faith>=c){H0.faith-=c;ptr.active=true;addXP(.5*dt);
   for(const i of near(ptr.a,ar)){const s=S.seg[i];
-   if(tool==='rain'){s.w=Math.min(1,s.w+.14*dt);if(s.w>.6)s.fire=0;H0.flags.rain=1;if(s.lava>0){s.lava=Math.max(.01,s.lava-8*dt);if(Math.random()<dt*4){sfx('hiss',600);burstAt(segA(i),2,3,['rgba(230,235,245,.8)'],{sp:20,up:60,g:-20,life:1.2,size:3})}}}
+   if(tool==='rain'){s.w=Math.min(1,s.w+.14*dt);if(s.w>.6)s.fire=0;H0.flags.rain=1;if(s.lava>0){s.lava=Math.max(.01,s.lava-8*dt);if(Math.random()<dt*4){sfx('steam',600);burstAt(segA(i),2,3,['rgba(230,235,245,.8)'],{sp:20,up:60,g:-20,life:1.2,size:3})}}}
    else{s.w=Math.max(0,s.w-.012*dt);if(!s.rock&&!s.b&&!s.tree&&hOf(s)>=0&&hOf(s)<3&&s.w>.2&&s.w<.9)s.c=Math.min(1,s.c+.09*dt)}}
   awe(ptr.a,.5,.25);if(tool==='sun'&&S.storm&&Math.abs(adiff(ptr.a,S.storm.a))<.45){S.storm.life-=dt*5;S.storm.sun=1}
   if(tool==='rain'&&Math.random()<dt*40){const an=Math.atan2(ptr.y-cy,ptr.x-cx),tx=-Math.sin(an),ty=Math.cos(an);for(let k=0;k<3;k++){const o=(Math.random()-.5)*40;drops.push({x:ptr.x+tx*o-Math.cos(an)*4,y:ptr.y+ty*o-Math.sin(an)*4})}}
@@ -981,7 +1019,7 @@ function nbTick(dt){const L=dl();for(const s of S.seg){const v=hOf(s);if(v<0){s.
 function nbSave(){if(!visiting)return;H0.nbs=H0.nbs||{};H0.nbs[visiting.nb.id]=S.seg.map(q=>[Math.round(q.w*100)/100,Math.round(q.c*100)/100,q.ht||0,q.rock?1:0,q.tree?1:0,Math.round((q.fert||0)*100)/100,q.star?1:0]);
  delete nbWorlds[visiting.nb.id];for(const k in MC)if(k.endsWith(visiting.nb.id))MC[k].t=-99}
 function nbApply(w,id){const d=H0.nbs&&H0.nbs[id];if(d&&d.length===w.seg.length)d.forEach((a,i)=>{const q=w.seg[i];q.w=a[0];q.c=a[1];q.ht=a[2];q.rock=!!a[3];q.tree=!!a[4];q.fert=a[5];q.star=!!a[6];q.hv=q.ht;if(q.ht<0||q.ht>=3){q.b=null;q.d=null}});return w}
-function zapNb(a){for(const p of S.pips){if(Math.abs(adiff(p.a,a))>.05)continue;p.wor=0;p.zap=3;float(p.a,`${p.name} is startled!`,'#ff9e7a');sfx('zap')}}
+function zapNb(a){for(const p of S.pips){if(Math.abs(adiff(p.a,a))>.05)continue;p.wor=0;p.zap=3;float(p.a,`${p.name} is startled!`,'#ff9e7a');sfx('startle')}}
 /* ---------- simulation (home world only) ---------- */
 function dawn(){
  let born=0;
@@ -1023,7 +1061,8 @@ function dawn(){
 function update(dt){
  time+=dt;WNC.ai=Math.min(.5,sumB('datacenter',[0,.1,.2,.3]));WNC.gt=wonder('greattree');WNC.ms=wonder('moonshrine');WNC.st=wonder('skytemple');WNC.sf=wonder('starfountain');WNC.sp=wonder('monument');
  S.t+=dt/DAY;if(S.t>=1){S.t-=1;S.day++;dawn()}
- WATER.deep.length=WATER.lake.length=0;{const wi=seasonNow()!==3;S.seg.forEach((q,i)=>{const h=hOf(q);if(q.lava>0||q.vol)WATER.deep.push(i);else if(wi){if(h<=-3)WATER.deep.push(i);else if(h===-2)WATER.lake.push(i)}})}
+ WATER.deep.length=WATER.lake.length=0;{const wi=seasonNow()!==3,n=S.seg.length;let bb=null;if(S.seg.some(q=>q.bridge)){bb=new Array(n).fill(false);for(let i=0;i<n;i++){if(!S.seg[i].bridge)continue;for(const d of[-1,1]){let j=i;while(hOf(S.seg[(j+n)%n])<0&&!bb[(j+n)%n]){bb[(j+n)%n]=true;j+=d;if(Math.abs(j-i)>n)break}}}}
+  S.seg.forEach((q,i)=>{const h=hOf(q);if(q.lava>0||q.vol)WATER.deep.push(i);else if(q.bridge)return;else if(bb&&bb[i]&&h<0&&wi)WATER.deep.push(i);else if(wi){if(h<=-3)WATER.deep.push(i);else if(h===-2)WATER.lake.push(i)}})}
  const L=dl(),night=L<.15,se=seasonNow(),SG=[1.25,1,1.1,.4][se]*(S.bliz>0?0:1)*(WNC.gt?1.25:1),DRY=[1,1.5,1,.6][se]*(S.heat>0?2:1);let fish=0,peakF=0;
  if(!S.cloud&&!S.dry&&!S.heat&&Math.random()<dt/70)S.cloud={a:Math.random()*TAU,life:25};
  if(S.cloud){S.cloud.a+=.12*dt;S.cloud.life-=dt;for(const i of near(S.cloud.a,3)){const q=S.seg[i];q.w=Math.min(.8,q.w+.06*dt);if(q.w>.6)q.fire=0}
@@ -1081,8 +1120,10 @@ function update(dt){
  // markets
  S.seg.forEach((s,i)=>{if(s.b==='market'){const fc=foodCap(),ex=S.food-fc*.5;if(ex>0){const sell=Math.min(.3*dt,ex);S.food-=sell;earnGold(sell*([0,2,3,4][s.lv]+(hasImp(s,'caravan')?1:0))*(1+(s.rb||0)))}if(hasImp(s,'bank'))earnGold(.05*s.lv*dt)}
   if(s.b==='datacenter'){const m=hasImp(s,'cooling')?1.5:1;S.know+=[0,.1,.18,.27][s.lv]*m*dt;earnGold([0,.2,.36,.53][s.lv]*m*dt)}
-  if(s.b==='robohub'){s.dtm=(s.dtm||0)+dt;if(s.dtm>[0,6,4,2.5][s.lv]){s.dtm=0;const r=ROBR[s.lv];let best=null,bd=99;for(let j=-r;j<=r;j++){const k=(i+j+N)%N,q=S.seg[k];if(q.c>=1&&!q.b&&!q.rock&&!q.tree&&!q.fire&&!q.drone&&Math.abs(j)<bd){bd=Math.abs(j);best=k}}
-   if(best!=null){if(quiet)droneHarvest(best);else{S.seg[best].drone=1;DR.push({f:i,t:best,p:0})}}}}
+  if(s.b==='robohub'){s.dtm=(s.dtm||0)+dt;if(s.dtm>[0,6,4,2.5][s.lv]&&DR.filter(d=>d.h===i).length<s.lv+1){s.dtm=0;const r=ROBR[s.lv];let best=null,bd=99,job='harvest';
+    for(let j=-r;j<=r;j++){const k=(i+j+N)%N,q=S.seg[k];if(q.c>=1&&!q.b&&!q.rock&&!q.tree&&!q.fire&&!q.drone&&!q.lava&&Math.abs(j)<bd){bd=Math.abs(j);best=k}}
+    if(best==null){job='tend';for(let j=-r;j<=r;j++){const k=(i+j+N)%N,q=S.seg[k];if(q.c>0&&q.c<1&&!q.b&&!q.rock&&!q.drone&&!q.fire&&!q.lava&&hOf(q)>=0&&hOf(q)<3){const dd=Math.abs(j)+(q.w<.45?0:4)+(q.tended>0?8:0);if(dd<bd){bd=dd;best=k}}}}
+    if(best!=null){if(quiet){job==='harvest'?droneHarvest(best):droneTend(best)}else{S.seg[best].drone=1;DR.push({f:i,t:best,p:0,h:i,job})}}}}
   if(s.b==='observatory'&&!(s.bt>0))S.know+=(1+(s.rb||0))*.06*s.lv*(hasImp(s,'telescope')?1.5:1)*(L<.25?2:1)*(isHill(s)?1.5:1)*dt;
   if(s.b==='solar')earnGold(.1*s.lv*(hasImp(s,'battery')?1.5:1)*L*dt);
   if(s.b==='hut'&&hasImp(s,'solarroof'))earnGold(.03*L*dt);
@@ -1090,21 +1131,21 @@ function update(dt){
  if(isCiv())S.know+=pop()*.004*dt;S.pw=pw;
  let ptot=0;for(let i=0;i<N;i++){if(clean[i])poll[i]=0;if(poll[i]>0){ptot+=poll[i];const q=S.seg[i];if(!q.b&&!q.rock)q.hp=Math.max(0,q.hp-.003*poll[i]*dt);dh[i]-=.05*Math.min(2,poll[i])}}
  S.poll=ptot;if(ptot>0&&!quiet)tip('pollution');
- if(S.rocket&&S.rocket.t>0){S.rocket.t-=dt;if(S.rocket.t<=0){S.rocket.t=0;H0.flags.rocket=1;sfx('upgrade');toast('Your colony rocket is ready! Tap Space, then tap an uncharted world.',5000);tip('rocket')}}
+ if(S.rocket&&S.rocket.t>0){S.rocket.t-=dt;if(S.rocket.t<=0){S.rocket.t=0;H0.flags.rocket=1;sfx('rocketready');toast('Your colony rocket is ready! Tap Space, then tap an uncharted world.',5000);tip('rocket')}}
  const claimed=new Set(S.pips.filter(p=>p.st==='farm'||p.st==='fish').map(p=>p.tgt)),sp=.12,sb=Math.min(.2,sumB('shrine',[0,1,2,3])*.04),spire=WNC.sp,fest=festNow(),nightF=WNC.ms&&L<.25?1.5:1,festM=fest?1.5:1;
  for(const p of S.pips){
   p.wor=Math.max(0,p.wor-dt);p.wcd=Math.max(0,p.wcd-dt);p.act=false;p.fishing=0;p.mining=0;if(p.emo>0)p.emo-=dt;else if(!quiet&&(p.h>.78||fest)&&!p.tired&&!night&&Math.random()<dt*(fest?.12:.025)){p.emo=2;p.ek=Math.random()<.5?'heart':'note';sfx('voice',1500)}
   const i0=segOf(p.a);p.h+=(Math.min(1,(S.food>0?.72:.15)+sb+Math.min(.2,dh[i0])+(fest?.15:0)+(WNC.gt?.08:0)-(tr(p,'grumpy')?.12:0)-(p.sick>0?.15:0)-(p.tired?.15:0))-p.h)*.03*dt;
   if(p.sick>0){const rs=p.job==='rest'&&p.st==='rest',fast=rs&&p.place>=0&&S.seg[p.place]&&/spring|hospital/.test(S.seg[p.place].b||'');p.sick-=dt*(fast?8:rs?3:1);if(!rs)p.e=Math.max(0,p.e-.0015*dt);
-   if(!p.kid&&Math.random()<dt*.025){const q=S.pips.find(q=>q!==p&&!q.sick&&!q.kid&&Math.abs(adiff(q.a,p.a))<.07);if(q){q.sick=DAY*1.2;if(!quiet){float(q.a,`${q.name} caught the fever`,'#b6e07a');sfx('sick',2000)}}}
+   if(!p.kid&&Math.random()<dt*.025){const q=S.pips.find(q=>q!==p&&!q.sick&&!q.kid&&Math.abs(adiff(q.a,p.a))<.07);if(q){q.sick=DAY*1.2;if(!quiet){float(q.a,`${q.name} caught the fever`,'#b6e07a');sfx('contagion',2000)}}}
    if((quiet||(isCiv()&&hasTech('aicare')))&&p.job!=='rest'&&!p.kid){p.job='rest';const r3=nearestAny(p.a,['hospital','spring']);p.place=r3==null?-1:r3}
-   if(p.sick<=0){p.sick=0;if(!quiet){float(p.a,`${p.name} recovered`,'#9be06a');sfx('cure')}}}
-  {const wh=se===3?0:hOf(S.seg[segOf(p.a)]);
-   if(wh<=-3&&(p.st==='drown'||p.e<(wh<=-4?.5:.35)||p.kid)){if(quiet){p.a=shoreA(p);p.dw=0}else{if(p.st!=='drown'){p.st='drown';p.dw=0;sfx('splash');vib([60,60,60,60]);toast(`${p.name} is too tired to swim the deep lake and is drowning! Raise the land under them now to save them.`,4000,()=>focusPip(p));tip('drown')}
-     p.flee=0;p.zap=0;p.dw+=dt;if(Math.random()<dt*3)burstAt(p.a,-6,3,['#ffffff','#bfe6ff'],{sp:30,up:50,g:120,life:.6,size:1.4});if(p.dw>4){sfx('splash');killPip(p,'by drowning in a deep lake. Swimming deep water wears followers out fast, and tired swimmers drown unless you raise the land under them in time');continue}continue}}
-   else if(p.st==='drown'){p.st='wander';p.dw=0;if(!quiet){float(p.a,`${p.name} is saved!`,'#9be06a');sfx('cure');p.h=Math.max(0,p.h-.15)}}
+   if(p.sick<=0){p.sick=0;if(!quiet){float(p.a,`${p.name} recovered`,'#9be06a');sfx('recover')}}}
+  {const wq=S.seg[segOf(p.a)],wh=se===3||wq.bridge?0:hOf(wq);
+   if(wh<=-3&&(p.st==='drown'||p.e<(wh<=-4?.5:.35)||p.kid)){if(quiet){p.a=shoreA(p);p.dw=0}else{if(p.st!=='drown'){p.st='drown';p.dw=0;sfx('gulp');vib([60,60,60,60]);toast(`${p.name} is too tired to swim the deep lake and is drowning! Raise the land under them now to save them.`,4000,()=>focusPip(p));tip('drown')}
+     p.flee=0;p.zap=0;p.dw+=dt;if(Math.random()<dt*3)burstAt(p.a,-6,3,['#ffffff','#bfe6ff'],{sp:30,up:50,g:120,life:.6,size:1.4});if(p.dw>4){sfx('drowned');killPip(p,'by drowning in a deep lake. Swimming deep water wears followers out fast, and tired swimmers drown unless you raise the land under them in time');continue}continue}}
+   else if(p.st==='drown'){p.st='wander';p.dw=0;if(!quiet){float(p.a,`${p.name} is saved!`,'#9be06a');sfx('rescued');p.h=Math.max(0,p.h-.15)}}
    if(wh<=-3){if(quiet){p.a=shoreA(p);continue}p.e=Math.max(0,p.e-(wh<=-4?.06:.03)*dt);p.st='swim';p.flee=Math.max(0,p.flee-dt);p.dir=p.dir||1;p.a+=p.dir*.07*dt;continue}
-   if(wh===-2){p.e=Math.max(0,p.e-.006*dt);if(p.e<=0){if(quiet)p.a=shoreA(p);else{sfx('splash');killPip(p,'by drowning: they were too tired to swim across the lake');continue}}
+   if(wh===-2){p.e=Math.max(0,p.e-.006*dt);if(p.e<=0){if(quiet)p.a=shoreA(p);else{sfx('drowned');killPip(p,'by drowning: they were too tired to swim across the lake');continue}}
     else{p.st='swim';p.flee=Math.max(0,p.flee-dt);p.dir=p.dir||1;{const j=segOf(p.a+p.dir*.035);if(j!==segOf(p.a)&&hOf(S.seg[j])<=-3)p.dir*=-1}p.a+=p.dir*.075*dt*(p.kid?.7:1);continue}}}
   if(p.zap>0){p.zap-=dt;p.st='zap';p.e=Math.min(1,p.e+.002*dt);if(p.zap<=0){p.zap=0;p.st='wander'}continue}
   {const lq=S.seg[segOf(p.a)];if((lq.lava>0||lq.vol)&&!(p.flee>0)){let best=null;for(let d=1;d<N;d++){for(const dd of[d,-d]){const r=S.seg[(segOf(p.a)+dd+N*4)%N];if(!(r.lava>0)&&!r.vol){best=dd;break}}if(best!=null)break}p.dir=Math.sign(best||1);p.a+=p.dir*sp*2.4*dt;p.st='wander';continue}}
@@ -1133,16 +1174,16 @@ function update(dt){
     if(p.job==='study')S.know+=rateStudy(s)*m;
     else if(mine){p.mining=1;p.dir=Math.sign(adiff(p.a,segA(p.place)))||1;s.mine=1;H0.flags.mine=1;earnGold(rateMine(s)*m);H0.stats.mined=(H0.stats.mined||0)+rateMine(s)*m;
      if(!quiet&&Math.random()<dt*.9)burstAt(p.a+p.dir*.012,8+terrH(p.a),2,['#9aa0aa','#7d808c','#ffd75e'],{sp:40,up:50,g:200,life:.5,size:1.4});
-     if(Math.random()<dt*.0015*(hOf(s)>=4?1.5:1)){const g=4+Math.floor(H0.level/3);earnGold(g);if(!quiet){float(p.a,`${p.name} found a gem! +${g} gold`,'#bff1ff');sfx('shatter')}}}
+     if(Math.random()<dt*.0015*(hOf(s)>=4?1.5:1)){const g=4+Math.floor(H0.level/3);earnGold(g);if(!quiet){float(p.a,`${p.name} found a gem! +${g} gold`,'#bff1ff');sfx('gem')}}}
     else earnGold(rateWork(s)*m)}continue}
   if(p.st==='farm'){const s=S.seg[p.tgt];if(!s||s.c<1||s.b||s.rock||s.tree||s.fire){p.st='wander';continue}
    const wk=walk(p,segA(p.tgt),sp*(p.e<.3?.6:1),dt);if(wk===2){p.st='wander';continue}
-   if(wk){p.act=true;p.timer+=dt;if(p.timer>1.2*(tr(p,'green')?.65:1)*(tr(p,'lazy')?1.3:1)*(elder(p)?1.2:1)){const au=se===2;s.c=0;s.hp=Math.max(0,s.hp-.08);S.food=Math.min(foodCap(),S.food+(au?3:2));const g=Math.round(((spire?4.5:3)+(tr(p,'green')?1:0))*(au?1.5:1)*10)/10;earnGold(g);sfx('harvest');sfx('coin',120);burstAt(p.a,14,6,['#f2c14e','#ffe37a'],{sp:50,up:110,life:.8,size:2.2});S.stats.harv++;p.e=Math.max(0,p.e-.12*ed);float(p.a,`+${g} gold`,'#f2c14e');p.st='wander';p.timer=0}}continue}
+   if(wk){p.act=true;p.timer+=dt;if(p.timer>1.2*(tr(p,'green')?.65:1)*(tr(p,'lazy')?1.3:1)*(elder(p)?1.2:1)){const au=se===2;s.c=0;s.hp=Math.max(0,s.hp-.08);S.food=Math.min(foodCap(),S.food+(au?3:2));const g=Math.round(((spire?4.5:3)+(tr(p,'green')?1:0))*(au?1.5:1)*10)/10;earnGold(g);sfx('harvest');burstAt(p.a,14,6,['#f2c14e','#ffe37a'],{sp:50,up:110,life:.8,size:2.2});S.stats.harv++;p.e=Math.max(0,p.e-.12*ed);float(p.a,`+${g} gold`,'#f2c14e');p.st='wander';p.timer=0}}continue}
   if(p.st==='fish'){const s=S.seg[p.tgt];if(!s||hOf(s)>=0||(s.fish||0)<1){p.st='wander';continue}
    const wk=walk(p,p.fspot,sp*(p.e<.3?.6:1),dt);if(wk===2){p.st='wander';continue}
-   if(wk){p.fishing=1;p.dir=Math.sign(adiff(p.a,segA(p.tgt)))||1;p.timer+=dt;
+   if(wk){p.fishing=1;p.onBr=S.seg[segOf(p.a)].bridge||0;p.dir=p.onBr?(segOf(p.a)%2?1:-1):Math.sign(adiff(p.a,segA(p.tgt)))||1;p.timer+=dt;
     if(p.timer>2.6*(tr(p,'green')?.7:1)*(tr(p,'lazy')?1.3:1)*(elder(p)?1.2:1)){const dep=-hOf(s),g=1,f=dep>=3?2:1;s.fish=0;S.food=Math.min(foodCap(),S.food+f);earnGold(g);H0.stats.fish=(H0.stats.fish||0)+1;p.e=Math.max(0,p.e-.08*ed);p.st='wander';p.timer=0;
-     if(!quiet){sfx('splash');sfx('coin',120);float(p.a,`Caught a fish! +${f} food, +${g} gold`,'#8fd3ff');burstAt(segA(p.tgt),2,8,['#bfe6ff','#ffffff','#ff9a4a'],{sp:50,up:90,life:.8,size:2})}}}continue}
+     if(!quiet){sfx('fishcatch');float(p.a,`Caught a fish! +${f} food, +${g} gold`,'#8fd3ff');burstAt(segA(p.tgt),2,8,['#bfe6ff','#ffffff','#ff9a4a'],{sp:50,up:90,life:.8,size:2})}}}continue}
   if(p.st==='hike'){const q=S.seg[p.htg];if(!q||hOf(q)<3){p.st='wander';continue}const wk=walk(p,segA(p.htg),sp*.8,dt);if(wk===2){p.st='wander';continue}
    if(wk){p.timer+=dt;p.wor=.4;if(p.timer>4){p.st='wander';p.timer=0;p.h=Math.min(1,p.h+.12);if(!quiet){p.emo=2;p.ek='heart';float(p.a,`${p.name} enjoyed the view`,'#e8e2d0')}}}continue}
   const t=findRipe(p.a,claimed,1.3,p);
@@ -1151,7 +1192,7 @@ function update(dt){
   if(!night&&!fest&&Math.random()<dt*.012){const ms=[];S.seg.forEach((q,i)=>{if(hOf(q)>=3&&!q.vol&&Math.abs(adiff(p.a,segA(i)))<1.2)ms.push(i)});if(ms.length){const j=ms[Math.floor(Math.random()*ms.length)];if(reachDir(p,segA(j))){p.st='hike';p.htg=j;p.timer=0;continue}}}
   p.wt-=dt;if(p.wt<=0){p.wt=2+Math.random()*4;p.dir=Math.random()<.5?-1:1;p.idle=Math.random()<.4;p.wdj=-1}
   if(!p.idle){if(wetAhead(p,true))p.dir*=-1;p.a+=p.dir*sp*.5*dt*(tr(p,'nimble')?1.3:1)*(fest?1.3:1)}
-  if(tr(p,'curious')&&!quiet&&Math.random()<dt*.003){const g=3+Math.floor(Math.random()*6);earnGold(g);float(p.a,`${p.name} found ${g} gold!`,'#f2c14e');sfx('coin')}
+  if(tr(p,'curious')&&!quiet&&Math.random()<dt*.003){const g=3+Math.floor(Math.random()*6);earnGold(g);float(p.a,`${p.name} found ${g} gold!`,'#f2c14e');sfx('treasure')}
  }
  if(fish)S.food=Math.min(foodCap(),S.food+fish*dt);if(WNC.sf)earnGold(dt);
  S.faith=Math.min(maxF(),S.faith+(S.pips.reduce((t,p)=>t+p.h,0)*.1*dt*faithMult()+(spire?2*dt:0))*nightF*festM+peakF*dt);
@@ -1240,7 +1281,7 @@ const DRAW={
   if(l===3){dome(0,-h-4,6,6,'#8ff3ff');ell(0,-h-7,2,2,'#ffffff')}},
  robohub(l){rc(-14,-3,28,3,'#8d99a6');const h=8+l*3;rc(-12,-3-h,12,h,'#c9ced6');dome(-6,-3-h,6,4,'#aab2bf');rc(-9,-9,6,6,'#3a4256');
   ell(7,-3.5,6,1.6,'#565e6e');ctx.strokeStyle='#ffd75e';ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(7,-3.5,4.5,1.1,0,0,TAU);ctx.stroke();
-  for(let k=0;k<l;k++){const x=-8+k*5,y=-5-h-4+Math.sin(time*3+k)*1.2;drone(x,y,.8)}},
+  {const out=DR.filter(d=>H0&&S===H0&&d.h===S.seg.indexOf(cur_seg)).length;for(let k=0;k<Math.max(0,l-out);k++){const x=-8+k*5,y=-5-h-4+Math.sin(time*3+k)*1.2;drone(x,y,.8)}}},
  launch(l){rc(-14,-3,28,3,'#8d99a6');rc(-12,-5,24,2,'#a7b0bb');rc(9,-40,3,37,'#e0564a');for(let y=-38;y<-4;y+=6){ln(9,y,12,y+6,'#b8433a',.8);ln(12,y,9,y+6,'#b8433a',.8)}ln(9,-30,4,-30,'#b8433a',1);
   const rk=S===H0&&H0.rocket;if(rk){const pr=rk.t>0?1-rk.t/60:1,hh=30*pr;ctx.save();ctx.beginPath();ctx.rect(-6,-5-hh,12,hh+1);ctx.clip();rc(-3,-35,6,30,'#f3f3f3');tri(-3,-35,0,-41,3,-35,'#e0564a');tri(-3,-10,-6,-5,-3,-5,'#e0564a');tri(3,-10,6,-5,3,-5,'#e0564a');ell(0,-26,1.6,1.6,'#5fb4e6');ctx.restore();if(rk.t>0){ln(-5,-5,-5,-5-hh,'#9aa0aa',.6);ln(5,-5,5,-5-hh,'#9aa0aa',.6)}}
   if(l>=2){rc(-14,-9,5,6,'#e8e8e8');dome(-11.5,-9,2.5,1.6,'#e8e8e8')}if(l>=3)ell(-4,-4,2,1,'#5fb4e6')},
@@ -1365,10 +1406,12 @@ function drawTerrain(s,i){const v=s.hv,sw=R*Math.PI/N/K+.6,Lq=S.seg[(i-1+N)%N],R
  ell(Math.sin(time*.7+i)*sw*.5,.9,1.5,.6,curL>.4?'rgba(255,250,220,.85)':'rgba(220,230,255,.6)');
  if(dl<=0){ln(-sw*.62,.2,-sw*.7,-4,'#4f8f3a',.9);ln(-sw*.55,.2,-sw*.5,-3.2,'#4f8f3a',.9)}if(dr<=0){ln(sw*.62,.2,sw*.7,-4,'#4f8f3a',.9)}}
 function flames(){for(let k=0;k<3;k++){const x=(k-1)*6,h=8+Math.sin(time*14+k*2)*3;poly([[x-3.5,0],[x,-h-4],[x+3.5,0]],'#ff7a2f');poly([[x-2,0],[x,-h],[x+2,0]],'#ffd75e')}steam(0,-14,2)}
-function drawSeg(s,i){
+let cur_seg=null;
+function drawSeg(s,i){cur_seg=s;
  if(s.hv==null)s.hv=hOf(s);
  if(s.vol&&s.vol.st==='rise'){const g=.5+.5*Math.sin(time*5),sw0=R*Math.PI/N/K;ctx.strokeStyle=`rgba(255,110,40,${.4+.5*g})`;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-sw0*.8,-.3);ctx.lineTo(-sw0*.3,.6);ctx.lineTo(0,-.4);ctx.lineTo(sw0*.35,.7);ctx.lineTo(sw0*.8,-.2);ctx.stroke();smoke(0,-1,3,'rgba(130,125,125,.45)')}
  if(s.lava>0){const sw0=R*Math.PI/N/K+.6,f=Math.min(1,s.lava/6);ctx.globalAlpha=f;rc(-sw0,-2,sw0*2,4,'#e2481f');for(let k=0;k<4;k++){const x=-sw0+((time*4+k*sw0*.6+i*3)%(sw0*2));ell(x,-.5,2.4,1,'#ffd75e')}rc(-sw0*.6,-2.4,sw0*.4,1.2,'#5a2a1a');rc(sw0*.2,-2.2,sw0*.3,1,'#5a2a1a');ctx.globalAlpha=1}
+ if(s.hv<-.3&&s.bridge)drawBridge(s,i);
  if(s.hv<-.3||s.hv>2.3){if(s.fire>0)flames();if(s.grave&&s.grave.rim)graveArt(s,s.grave.rim*(R*Math.PI/N/K-3.5));return}
  if(s.hv>0)ctx.translate(0,-htPx(Math.min(2,s.hv)));
  if(s.rock&&s.star){ell(-5,-4,8,6,'#4a4a66');ell(5,-3,6,5,'#5a5a7a');ell(-6,-7,2,1.4,'#bfe6ff');ell(4,-5,1.4,1,'#ffd75e');if(Math.sin(time*3+i)>.5)ell(0,-9,1,1,'#ffffff');return}
@@ -1395,12 +1438,22 @@ function drawSeg(s,i){
  if(s.grave)graveArt(s,s.d?-9:0);
  if(s.fire>0)flames();
 }
+function drawBridge(s,i){const sw=R*Math.PI/N/K+.7,Lq=S.seg[(i-1+N)%N],Rq=S.seg[(i+1)%N],lw=Lq.bridge,rw=Rq.bridge,d=-htPx(s.hv);
+ if(s.bridge===1){const y=-3;
+  for(const x of[-sw*.5,sw*.5])rc(x-.8,y,1.6,d+1,'#5a3d28');rc(-sw,y,sw*2,2,'#8a5a36');for(let x=-sw;x<sw;x+=2.4)ln(x,y,x,y+2,'#6b4a32',.5);
+  for(const x of[-sw*.75,0,sw*.75])ln(x,y,x,y-4.5,'#6b4a32',.9);ctx.strokeStyle='#c9b48a';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(-sw,y-4);ctx.quadraticCurveTo(-sw*.4,y-3,0,y-4);ctx.quadraticCurveTo(sw*.4,y-3,sw,y-4);ctx.stroke();
+  if(!lw)poly([[-sw,y],[-sw-3,1],[-sw,1]],'#8a5a36');if(!rw)poly([[sw,y],[sw+3,1],[sw,1]],'#8a5a36');return}
+ const y=-5,st='#c9c1ad',dk='#a39b88';
+ ctx.fillStyle=st;ctx.beginPath();ctx.moveTo(-sw,y);ctx.lineTo(sw,y);ctx.lineTo(sw,y+3);if(rw||!rw)ctx.lineTo(sw,d+1);ctx.lineTo(sw-2,d+1);ctx.quadraticCurveTo(sw-2,y+4,0,y+4);ctx.quadraticCurveTo(-sw+2,y+4,-sw+2,d+1);ctx.lineTo(-sw,d+1);ctx.closePath();ctx.fill();
+ for(let x=-sw;x<sw;x+=3)ln(x,y+.4,x,y+2.6,dk,.5);rc(-sw,y-1,sw*2,1,dk);for(let x=-sw+1;x<sw;x+=2.2)rc(x,y-4,.7,3,st);rc(-sw,y-4.6,sw*2,.9,dk);
+ if(i%2===0){ln(0,y-1,0,y-11,'#3a3a40',1);ell(0,y-11.6,1.4,1.7,curL<.35?'#ffe9a8':'#cfd3da')}
+ if(!lw)poly([[-sw,y],[-sw-4,1],[-sw,1]],st);if(!rw)poly([[sw,y],[sw+4,1],[sw,1]],st)}
 function graveArt(s,gx){{rc(gx-4.5,-1,9,1.5,'#8a7a66');ctx.fillStyle='#a7adb7';ctx.beginPath();ctx.moveTo(gx-3.8,-1);ctx.lineTo(gx-3.8,-8);ctx.arc(gx,-8,3.8,Math.PI,TAU);ctx.lineTo(gx+3.8,-1);ctx.closePath();ctx.fill();
   ctx.fillStyle='#8d939d';ctx.fillRect(gx+1.5,-8,2.3,7);ln(gx,-9.6,gx,-5,'#6e747e',.9);ln(gx-1.6,-8.2,gx+1.6,-8.2,'#6e747e',.9);ell(gx-5.5,-1.5,1.3,1.3,`hsl(${s.grave.h},70%,70%)`);
   if(curL>.3){ctx.globalAlpha=.25+.2*Math.sin(time*2);glow(gx,-12,1.2,'#ffffff',6);ctx.globalAlpha=1}}
 }
 function lights(s,i){
- if(s.lava>0)glow(0,-1,3,'#ff6a2f',14);const ht=hOf(s);if(s.vol&&ht>=3){const h=htPx(s.hv!=null?s.hv:4);glow(0,-h*.92,4,'#ff7a2f',20);return}if(ht<0||ht>=3)return;if(ht>0)ctx.translate(0,-htPx(ht));
+ if(s.lava>0)glow(0,-1,3,'#ff6a2f',14);if(s.bridge===2&&i%2===0)glow(0,-16.6,2.2,'#ffe9a8',12);const ht=hOf(s);if(s.vol&&ht>=3){const h=htPx(s.hv!=null?s.hv:4);glow(0,-h*.92,4,'#ff7a2f',20);return}if(ht<0||ht>=3)return;if(ht>0)ctx.translate(0,-htPx(ht));
  if(s.road&&rTier(S.era)<3&&i%3===0){glow(-11,-11.5,1.8,'#ffb347',10);ell(-11,-.5,7,1.6,'rgba(255,180,90,.25)')}
  if(s.road&&rTier(S.era)>=3&&i%2===0)glow(-8,-14,2.2,'#ffe9a8',10);
  if(s.b==='library'&&s.lv===1)glow(0,-4,3,'#ffb347',14);
@@ -1438,7 +1491,7 @@ function drawPip(p,gray){
  const arm=`hsl(${p.hue},${sat}%,${lit-10}%)`;
  if(p.st==='study'){rc(3,-11,5,4,'#e0564a');rc(3.6,-10.4,3.8,2.8,'#fff4e0');ln((p.dir||1)*5,-9,5,-9,`hsl(${p.hue},${sat}%,${lit-10}%)`,1.8)}
  if(p.mining){const d=p.dir||1,sw=Math.sin(time*9),hx=d*(6+sw*2),hy=-16+sw*6;ln(d*4,-9,hx,hy,'#8a5a36',1.4);ctx.save();ctx.translate(hx,hy);ctx.rotate(d*(.4+sw*.5));rc(-3.5,-.8,7,1.6,'#9aa0aa');ctx.restore();ln(d*5,-9,d*6,-12,arm,1.8)}
- else if(p.fishing){const d=p.dir||1,bob=Math.sin(time*3+p.hue)*1.2;ln(d*4,-9,d*15,-21,'#8a5a36',1.1);ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(d*15,-21);ctx.quadraticCurveTo(d*20,-12,d*21,2+bob);ctx.stroke();ell(d*21,2+bob,1.1,1.1,'#e0564a');ln(d*5,-9,d*6,-11,arm,1.8)}
+ else if(p.fishing){const d=p.dir||1,bob=Math.sin(time*3+p.hue)*1.2+(p.onBr?(p.onBr===2?7:5):0);ln(d*4,-9,d*15,-21,'#8a5a36',1.1);ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(d*15,-21);ctx.quadraticCurveTo(d*20,-12,d*21,2+bob);ctx.stroke();ell(d*21,2+bob,1.1,1.1,'#e0564a');ln(d*5,-9,d*6,-11,arm,1.8)}
  else if(p.act){const sw=Math.sin(time*12)*5;ln((p.dir||1)*5,-9,(p.dir||1)*(8+Math.abs(sw)*.4),-12+sw,arm,1.8)}
  else if(p.wor>0||p.flee>0){ln(-5,-9,-9,p.flee>0?-12:-16,arm,1.8);ln(5,-9,9,p.flee>0?-12:-16,arm,1.8)}
  if(p.tired)ell(6.5,-13+Math.sin(time*4)*1,1.3,2,'#8fd3ff');
@@ -1487,8 +1540,8 @@ function drawPlanet(L,sa){
  ctx.strokeStyle=`rgba(255,244,210,${.55*L})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,R+1,sa-1.1,sa+1.1);ctx.stroke();
 }
 function surfAt(i){const q=S.seg[(i+N)%N],v=q.hv!=null?q.hv:hOf(q);return v<0?Math.max(-2.5,v*2.5):htPx(v)}
-function waterDepth(a){const q=S.seg[segOf(a)],v=q.hv!=null?q.hv:hOf(q);if(v>=-.3||iceNow())return 0;return WD[Math.max(-4,Math.round(v))]||0}
-function terrH(a){const i0=segOf(a),u=R/K;let best=0;{const q=S.seg[i0],v=q.hv!=null?q.hv:hOf(q);if(v<-.3)return iceNow()?0:-WD[Math.max(-4,Math.round(v))];if(q.b&&v<2.5)return v>0?htPx(Math.min(2,v)):0}if(S._rz===0)return 0;
+function waterDepth(a){const q=S.seg[segOf(a)],v=q.hv!=null?q.hv:hOf(q);if(v>=-.3||iceNow()||q.bridge)return 0;return WD[Math.max(-4,Math.round(v))]||0}
+function terrH(a){const i0=segOf(a),u=R/K;let best=0;{const q=S.seg[i0],v=q.hv!=null?q.hv:hOf(q);if(v<-.3&&q.bridge)return q.bridge===2?5:3;if(v<-.3)return iceNow()?0:-WD[Math.max(-4,Math.round(v))];if(q.b&&v<2.5)return v>0?htPx(Math.min(2,v)):0}if(S._rz===0)return 0;
  for(let d=-4;d<=4;d++){const j=(i0+d+N)%N,q=S.seg[j],v=q.hv!=null?q.hv:hOf(q);if(v<=0)continue;const h=htPx(v),ad=adiff(segA(j),a),e=EXT.get(q),wh=e?(ad>0?e[1]:e[0]):terrW(v),dx=Math.abs(ad)*u;if(dx>=wh)continue;
   const y=v>2.3?h*Math.pow(1-dx/wh,1.15):h*(.5+.5*Math.cos(dx/wh*Math.PI));if(y>best)best=y}
  if(best>0)return best;const q=S.seg[i0],v=q.hv!=null?q.hv:hOf(q);return v<0?Math.max(-2.5,v*2.5):0}
@@ -1585,13 +1638,13 @@ function drawSpace(){
  drawLabels();
  ctx.restore();drawParts();
 }
-function foundColony(u){if(H0.colonies.find(c=>c.id===u.id))return;H0.colonies.push({id:u.id,name:u.name,pal:u.pal,seed:u.seed,pop:4,lv:1});sfx('grow');sfx('levelup');addXP(200);
+function foundColony(u){if(H0.colonies.find(c=>c.id===u.id))return;H0.colonies.push({id:u.id,name:u.name,pal:u.pal,seed:u.seed,pop:4,lv:1});sfx('colony');addXP(200);
  burst(W/2,H*.4,90,['#9be06a','#ffd75e','#8fd3ff','#ffffff'],{sp:280,up:160,life:2,size:3,sq:true});toast(`You founded a colony on ${u.name}! It will send gold and knowledge every day.`,5000)}
 function colonize(u){if(H0.era<6){toast('Reach the Space Age to colonise other worlds.');return}
  if(!H0.rocket||H0.rocket.t>0){toast(has('launch')?'Build a colony rocket at your Launch pad first.':'Research Rocketry and build a Launch pad first.');return}
  if(pop()<6){toast('You need at least 6 followers: 4 will leave as colonists.');return}
  const go=H0.pips.filter(p=>!p.tired&&!p.kid).slice(0,4);if(go.length<4){toast('You need 4 followers who are not exhausted.');return}
- go.forEach(p=>H0.pips.splice(H0.pips.indexOf(p),1));H0.rocket=null;sfx('space');sfx('bolt');
+ go.forEach(p=>H0.pips.splice(H0.pips.indexOf(p),1));H0.rocket=null;sfx('launch');
  const b=spaceBodies.find(q=>q.un===u);rocketFx={t:0,u,x:b?b.x:W/2,y:b?b.y:H*.2};toast(`Launch! ${go.map(p=>p.name).join(', ')} are heading to ${u.name}.`,4000)}
 function draw(){
  if(space){curL=1;drawSpace();return}
@@ -1652,7 +1705,7 @@ function opt(title,right,sub,cls,icon){const b=document.createElement('button');
 function sheetStart(title,sub){hudT=0;const sh=$('sheet');sh.innerHTML='<h2></h2>';sh.firstChild.textContent=title;if(sub){const s=document.createElement('small');s.textContent=sub;sh.firstChild.append(s)}sh.hidden=false;return sh}
 function closeRow(sh,extra){const p=document.createElement('div');p.className='pair';(extra||[]).forEach(e=>p.append(e));const c=document.createElement('button');c.textContent='Close';c.onclick=()=>setTool('hand');p.append(c);sh.append(p)}
 function eraReady(){const e=H0.era;if(e>=ERAS.length-1)return false;return TORDER.filter(t=>TECH[t].e===e).every(hasTech)&&pop()>=ERAPOP[e+1]}
-function advanceEra(){if(!eraReady())return;H0.era++;const e=H0.era;const grown=insertPlots(8);setTimeout(()=>toast(`Your civilisation pushed back the wilderness: the planet grew to ${grown} plots.`,4000),600);addXP(50*e);H0.faith=maxF();sfx('levelup');sfx('grow');flash=.8;shake=.4;
+function advanceEra(){if(!eraReady())return;H0.era++;const e=H0.era;const grown=insertPlots(8);setTimeout(()=>toast(`Your civilisation pushed back the wilderness: the planet grew to ${grown} plots.`,4000),600);addXP(50*e);H0.faith=maxF();sfx('era');flash=.8;shake=.4;
  burst(W/2,H*.32,120,['#ffd75e','#8fd3ff','#9be06a','#ffffff','#c89bff','#ff9eb5'],{sp:320,up:200,g:260,life:2.2,size:3.2,sq:true});
  toast(`Welcome to the ${ERAS[e]}! New research is available in the Civ menu.`,5000);tip('era'+e)}
 function openCiv(){H0.flags.civOpened=1;const e=H0.era,sh=sheetStart('Civilisation',`${Math.floor(H0.know)} knowledge`);
@@ -1664,13 +1717,13 @@ function openCiv(){H0.flags.civOpened=1;const e=H0.era,sh=sheetStart('Civilisati
  const h=document.createElement('h3');h.textContent='Research (knowledge comes from followers who Study)';sh.append(h);
  TORDER.filter(t=>TECH[t].e<=e).forEach(t=>{const v=TECH[t],own=hasTech(t);if(own&&TECH[t].e<e)return;
   const b=opt(v.n,own?'<span class="ck">Researched</span>':`<span class="ckn">${v.c} knowledge</span>`,'Unlocks: '+v.u);b.disabled=own||H0.know<v.c;
-  b.onclick=()=>{if(H0.know<v.c)return;H0.know-=v.c;H0.techs[t]=1;addXP(v.c/3);sfx('upgrade');toast(`Researched ${v.n}! Unlocked: ${v.u}.`,4000);tip('imp');openCiv()};sh.append(b)});
+  b.onclick=()=>{if(H0.know<v.c)return;H0.know-=v.c;H0.techs[t]=1;addXP(v.c/3);sfx('research');toast(`Researched ${v.n}! Unlocked: ${v.u}.`,4000);tip('imp');openCiv()};sh.append(b)});
  if(nx){const h2=document.createElement('h3');h2.textContent=`Coming in the ${nx}`;sh.append(h2);
   TORDER.filter(t=>TECH[t].e===e+1).forEach(t=>{const b=opt(TECH[t].n,'<span class="lock">Locked</span>','Unlocks: '+TECH[t].u);b.disabled=true;sh.append(b)})}
  if(e>=6||H0.colonies.length){const h3=document.createElement('h3');h3.textContent='Colonies';sh.append(h3);
   if(!H0.colonies.length){const p=document.createElement('p');p.textContent=has('launch')?'Tap your Launch pad to build a colony rocket.':'Research Rocketry and build a Launch pad to start colonising.';sh.append(p)}
   H0.colonies.forEach(c=>{const cg=600*c.lv,ck=150*c.lv;const b=opt(`${c.name} (level ${c.lv})`,c.lv>=5?'<span class="ck">Max level</span>':`${gTxt(cg)} · <span class="ckn">${ck} knowledge</span>`,`${c.pop} colonists. Sends about ${c.pop*3*c.lv*(hasTech('planetcraft')?2:1)} gold a day.${c.lv<5?' Upgrade to grow it.':''}`);
-   b.disabled=c.lv>=5||H0.gold<cg||H0.know<ck;b.onclick=()=>{H0.gold-=cg;H0.know-=ck;c.lv++;sfx('upgrade');addXP(40*c.lv);toast(`${c.name} grew to level ${c.lv}!`);openCiv()};sh.append(b)})}
+   b.disabled=c.lv>=5||H0.gold<cg||H0.know<ck;b.onclick=()=>{H0.gold-=cg;H0.know-=ck;c.lv++;sfx('colonyup');addXP(40*c.lv);toast(`${c.name} grew to level ${c.lv}!`);openCiv()};sh.append(b)})}
  closeRow(sh)}
 function openPowers(){const sh=sheetStart('Powers',`Faith ${Math.floor(H0.faith)}/${maxF()}`);
  for(const k of PORDER){const v=P[k],u=unlocked(k),t=u?tier(k):1;
@@ -1692,6 +1745,7 @@ function openBuild(tab){if(tab)bTab=tab;const sh=sheetStart('Build',`${Math.floo
    b.onclick=()=>{setTool('place');pend={kind:'d',key:k};hudT=0};sh.append(b)}}
  if(bTab==='road'&&isCiv()){const rt=rTier(H0.era),cnt=H0.seg.filter(q=>q.road).length,cost=RCOST[rt];
   const p=document.createElement('p');p.textContent=`${RNAME[rt]}s cost ${cost} gold a plot. You have ${cnt} plots of road. Roads upgrade by themselves as your eras advance: stone in the Classical era, paved with street lights in the Industrial era.`;sh.append(p);
+  const bp=document.createElement('p');bp.innerHTML=`<b>Bridges:</b> lay road onto a pond or lake to bridge the whole of it. Small water gets a small wooden bridge, and wide or deep water a big stone bridge. Bridges work like roads, followers can fish from them, and nobody swims in bridged water.`;sh.append(bp);
   const ul=document.createElement('p');ul.innerHTML=`<b>Followers</b> walk ${Math.round((RSPD[rt]-1)*100)}% faster on roads and tire less. <b>Buildings</b> on or next to a road work ${Math.round(RBON[rt]*100)}% better, and homes by a road make followers happier. Crops don't grow on road plots.`;sh.append(ul);
   const b1=opt('Lay road',gTxt(cost)+' a plot','Tap or drag along the planet surface to lay road.','up');b1.disabled=H0.gold<cost;b1.onclick=()=>{setTool('road');hudT=0};sh.append(b1);
   const b2=opt('Remove road','Free','Tap or drag to take road away.');b2.disabled=!cnt;b2.onclick=()=>{setTool('unroad');hudT=0};sh.append(b2)}
@@ -1709,11 +1763,11 @@ function openInfo(i){H0.flags.infoOpened=1;const s=H0.seg[i],k=s.b,v=B[k],max=v.
  if(jobOf){const o=occ(jobOf)[i]||0;const p1=document.createElement('p');p1.textContent=`${o} of ${slots(s)} spots in use. Tap a follower and choose ${({pray:'Pray',rest:'Rest',study:'Study',work:'Work'})[jobOf]} to send them here.`;sh.append(p1)}
  if(k==='launch'){const rk=H0.rocket,disc=[1,1,.75,.5][s.lv]*(hasImp(s,'fuel')?.75:1),cg=Math.round(1000*disc),ck=Math.round(300*disc);
   if(!rk){const b=opt('Build a colony rocket',`${gTxt(cg)} · <span class="ckn">${ck} knowledge</span>`,'Takes about a minute. When it launches, 4 followers leave to found a colony.','up');b.disabled=H0.gold<cg||H0.know<ck;
-   b.onclick=()=>{H0.gold-=cg;H0.know-=ck;H0.rocket={t:60};sfx('build');toast('Rocket construction started!');openInfo(i)};sh.append(b)}
+   b.onclick=()=>{H0.gold-=cg;H0.know-=ck;H0.rocket={t:60};sfx('rocketbuild');toast('Rocket construction started!');openInfo(i)};sh.append(b)}
   else{const p2=document.createElement('p');p2.textContent=rk.t>0?`Rocket under construction: ${Math.ceil(rk.t)} seconds left.`:'Rocket ready! Tap Space, then tap an uncharted world to launch.';sh.append(p2)}}
  if(IMP[k]&&isCiv()){const h=document.createElement('h3');h.textContent='Improvements';sh.append(h);
   IMP[k].forEach(([ik,nm,te,cost,desc])=>{const own=hasImp(s,ik),lockT=!hasTech(te);const b=opt(nm,own?'<span class="ck">Installed</span>':lockT?`<span class="lock">Needs ${TECH[te].n}</span>`:gTxt(cost),desc);b.disabled=own||lockT||H0.gold<cost;
-   b.onclick=()=>{if(H0.gold<cost)return;H0.gold-=cost;s.imp=s.imp||{};s.imp[ik]=1;H0.flags.imp=1;addXP(10);sfx('upgrade');burstAt(segA(i),16,24,['#8fd3ff','#ffffff','#ffd75e'],{sp:100,up:100});float(segA(i),nm+'!','#bfefff');openInfo(i)};sh.append(b)})}
+   b.onclick=()=>{if(H0.gold<cost)return;H0.gold-=cost;s.imp=s.imp||{};s.imp[ik]=1;H0.flags.imp=1;addXP(10);sfx('improve');burstAt(segA(i),16,24,['#8fd3ff','#ffffff','#ffd75e'],{sp:100,up:100});float(segA(i),nm+'!','#bfefff');openInfo(i)};sh.append(b)})}
  if(s.lv<max){const c=v.cost[s.lv],rq=upReq(k,s.lv+1),lock=H0.level<rq,b=opt(`Upgrade to ${v.names[s.lv]}`,lock?`<span class="lock">Level ${rq}</span>`:gTxt(c[0],c[1]),v.eff(s.lv+1),'up');b.disabled=lock||!canPay(c[0],c[1]);
   b.onclick=()=>{if(!canPay(c[0],c[1]))return;pay(c[0],c[1]);s.lv++;s.pa=.7;addXP(15*s.lv);sfx('upgrade');burstAt(segA(i),20,30,['#ffd75e','#ffffff','#d9c7a5'],{sp:120,up:120});float(segA(i),`${v.names[s.lv-1]}!`,'#ffffff');awe(segA(i),.6,.25);if(k==='lodge'&&pop()<cap())arrive(segA(i),'A traveller joins!');openInfo(i)};sh.append(b)}
  else{const p=document.createElement('p');p.textContent='Fully upgraded.';sh.append(p)}
@@ -1733,7 +1787,7 @@ function openPlot(i){H0.flags.plotOpened=1;const s=H0.seg[i];if(s.rock){toast(s.
  if(s.grave){const g=s.grave,sh=sheetStart(`Here lies ${g.n}`,`Fell on day ${g.d}`);const p=document.createElement('p');p.textContent='Followers nearby are sad while the tombstone stands. You can bring them back, or lay them to rest.';sh.append(p);
   const u=H0.level>=P.revive.unlock,c=pcost('revive'),b=opt(`Revive ${g.n}`,u?`<span class="cf">${c} faith</span>`:`<span class="lock">Level ${P.revive.unlock}</span>`,'They rise again, happy and ready to work.','up',IC.revive);b.disabled=!u||H0.faith<c;
   b.onclick=()=>{if(H0.faith<c)return;H0.faith-=c;revivePip(i);setTool('hand')};sh.append(b);
-  const r=opt('Lay to rest','<span class="cf">+3 faith</span>','Removes the tombstone. Nearby followers stop grieving.');r.onclick=()=>{s.grave=null;addFaith(3);sfx('bless');float(segA(i),'At peace','#ffffff');setTool('hand')};sh.append(r);closeRow(sh);return}
+  const r=opt('Lay to rest','<span class="cf">+3 faith</span>','Removes the tombstone. Nearby followers stop grieving.');r.onclick=()=>{s.grave=null;addFaith(3);sfx('layrest');float(segA(i),'At peace','#ffffff');setTool('hand')};sh.append(r);closeRow(sh);return}
  if(s.vol){const sh=sheetStart('Volcano',s.vol.st==='rise'?'Rumbling…':s.vol.er>0?'Erupting!':'Smouldering');const p=document.createElement('p');p.textContent='It hurls burning rocks that can kill followers, and pours lava that followers refuse to cross. When the lava cools, the land becomes richly fertile. Rain or a Flood cools lava quickly. It is far too hot to terraform.';sh.append(p);closeRow(sh);return}
  if(s.lava>0){const sh=sheetStart('Molten lava','Cools in about '+Math.ceil(s.lava)+' seconds');const p=document.createElement('p');p.textContent='Followers will not walk on lava. When it cools, the soil here becomes rich and fertile. Hold Rain on it or use Flood to cool it right away.';sh.append(p);closeRow(sh);return}
  if(hOf(s)<0||hOf(s)>=3){const ht=hOf(s),sh=sheetStart(TN(ht),ht<0?(seasonNow()===3?'Frozen for winter':'Fresh water'):'Too steep to farm');const p=document.createElement('p');
@@ -1768,10 +1822,16 @@ function openPip(p){selPip=p;const mood=p.h>.65?'Happy':p.h>.35?'Okay':'Unhappy'
  closeRow(sh)}
 function expand(free){const e=EXPL()[H0.size];if(!e)return;if(!free){if(H0.level<e.lv||H0.gold<e.cost)return;H0.gold-=e.cost}
  const nn=insertPlots(e.n||8);H0.size++;zoom=.8;addXP(30);sfx('grow');shake=Math.max(shake,.4);tip('grow');toast(free?`Your growing people made the planet bigger! Now ${nn} plots.`:`Your planet grew! Now ${nn} plots.`,4000)}
+function waterBody(i){const n=H0.seg.length;if(hOf(H0.seg[i])>=0)return[];let l=i,r=i,k=0;while(hOf(H0.seg[(l-1+n)%n])<0&&k<n){l--;k++}k=0;while(hOf(H0.seg[(r+1)%n])<0&&k<n){r++;k++}const out=[];for(let j=l;j<=r;j++)out.push((j+n*4)%n);return out}
+function bridgeInfo(i){const body=waterBody(i),deep=body.some(j=>hOf(H0.seg[j])<=-3),big=body.length>=3||deep;return{body,big,cost:Math.round(RCOST[rTier(H0.era)]*body.length*(big?5:3))}}
 function paintRoad(a,add){const i=segOf(a),q=H0.seg[i];if(!q||ptr&&ptr.last===i)return;if(ptr)ptr.last=i;
- if(add){if(q.road)return;if(q.rock){toast('A boulder is in the way.');return}if(hOf(q)<0||hOf(q)>=3){toast('Roads can\'t cross water or mountains.');return}const cost=RCOST[rTier(H0.era)];if(H0.gold<cost){toast('Not enough gold for more road.');return}
-  H0.gold-=cost;q.road=1;q.c=0;if(q.tree){q.tree=false;earnGold(4)}H0.flags.roads=(H0.flags.roads||0)+1;sfx('build',90);burstAt(segA(i),2,6,['#c9b48a','#a8916a'],{sp:40,up:40});addXP(.5)}
- else if(q.road){q.road=0;sfx('demolish',120)}}
+ if(add&&hOf(q)<0){if(q.road)return;const bi=bridgeInfo(i);if(H0.gold<bi.cost){toast(`A ${bi.big?'big':'small'} bridge across this ${TN(Math.min(...bi.body.map(j=>hOf(H0.seg[j])))).toLowerCase()} costs ${bi.cost} gold.`);return}
+  H0.gold-=bi.cost;bi.body.forEach(j=>{const w=H0.seg[j];w.road=1;w.bridge=bi.big?2:1});H0.flags.bridge=1;H0.flags.roads=(H0.flags.roads||0)+1;sfx('bridge');addXP(5+bi.body.length*2);
+  bi.body.forEach(j=>burstAt(segA(j),3,6,bi.big?['#cfc8b4','#a7adb7']:['#a0703f','#c9b48a'],{sp:40,up:50}));toast(`You built a ${bi.big?'big stone':'small wooden'} bridge! Followers cross it like a road and can fish from it, but they won't swim in this water any more.`,4500);tip('bridge');return}
+ if(!add&&q.bridge){const body=waterBody(i);body.forEach(j=>{const w=H0.seg[j];w.road=0;w.bridge=0});sfx('unroad');toast('The bridge was taken down.',2500);return}
+ if(add){if(q.road)return;if(q.rock){toast('A boulder is in the way.');return}if(hOf(q)>=3){toast('Roads can\'t cross mountains.');return}const cost=RCOST[rTier(H0.era)];if(H0.gold<cost){toast('Not enough gold for more road.');return}
+  H0.gold-=cost;q.road=1;q.c=0;if(q.tree){q.tree=false;earnGold(4)}H0.flags.roads=(H0.flags.roads||0)+1;sfx('road',90);burstAt(segA(i),2,6,['#c9b48a','#a8916a'],{sp:40,up:40});addXP(.5)}
+ else if(q.road){q.road=0;sfx('unroad',120)}}
 function place(a){const i=segOf(a),s=H0.seg[i];
  if(hOf(s)<0||hOf(s)>=3){toast(hOf(s)<0?'You can\'t build on water. Pick dry land.':'Too steep: you can\'t build on a mountain. Hills and big hills are fine.');return}
  if(pend.kind==='d'){const v=D[pend.key];if(s.rock||s.b||s.d){toast('Pick an open plot.');return}
@@ -1798,7 +1858,7 @@ function startVisit(nb){setTool('hand');space=false;$('zoomc').hidden=false;$('s
  $('bar').hidden=true;$('vbar').hidden=false;$('vname').textContent=COMPACT?nb.name:`${nb.name} · ${nb.owner}'s planet`;setVbar();
  H0.flags.visit=1;if(r){addFaith(10);addXP(5);toast(`Welcome to ${nb.name}! +10 faith for visiting.`)}hudT=0}
 function cheer(p){if(!visiting)return;if(visiting.cheers<=0){toast(visitReady(visiting.nb)?'You have cheered everyone you can here.':`Come back in ${minsLeft(visiting.nb)} min.`);return}
- if(p.wor>0)return;visiting.cheers--;p.wor=2;sfx('voice');sfx('coin');burstAt(p.a,16,12,['#ff9eb5','#f2c14e','#ffffff'],{sp:60,up:80,g:60});earnGold(3);addFaith(2);addXP(3);float(p.a,'♥ +3 gold','#ff9eb5');
+ if(p.wor>0)return;visiting.cheers--;p.wor=2;sfx('cheer');burstAt(p.a,16,12,['#ff9eb5','#f2c14e','#ffffff'],{sp:60,up:80,g:60});earnGold(3);addFaith(2);addXP(3);float(p.a,'♥ +3 gold','#ff9eb5');
  if(visiting.cheers===0){H0.visits[visiting.nb.id]=Date.now();toast(`${visiting.nb.owner}'s followers loved your visit!`)}hudT=0}
 function endVisit(){if(!visiting)return;nbSave();if(P[tool])setTool('hand');const sec=Math.min(900,(Date.now()-visiting.start)/1000);if(visiting.cheers<5)H0.visits[visiting.nb.id]=H0.visits[visiting.nb.id]||Date.now();visiting=null;
  setS(H0);zoom=.55;$('bar').hidden=false;$('vbar').hidden=true;floats.length=fx.length=0;
@@ -1881,7 +1941,7 @@ function dragScroll(el){let st=null;
  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('pointerleave',end);
  el.addEventListener('click',e=>{if(el.dataset.drag){e.stopPropagation();e.preventDefault()}},true)}
 ['sheet','panel','setP','xferP','overP'].forEach(id=>dragScroll($(id)));
-function gameOver(){if(!H0.over){H0.over=1;sfx('death');save()}showOver()}
+function gameOver(){if(!H0.over){H0.over=1;sfx('gameover');save()}showOver()}
 function showOver(){paused=true;$('sheet').hidden=true;$('panel').hidden=true;const p=$('overP'),other=H0.mode==='civ'?'classic':'civ';p.hidden=false;
  p.innerHTML='<h1>Your world is silent</h1><p id="ovT"></p><p class="note" id="ovS"></p><div class="row"><button class="btn" id="ovRev"></button><p class="note" id="ovRevT" style="margin:0"></p><button class="btn alt" id="ovNew">End it and start a new world</button><button class="btn alt" id="ovSw"></button></div>';
  $('ovT').textContent=`Every one of your followers is gone. With no one left to believe in you, your ${isCiv()?'civilisation':'little world'} is about to end, unless you choose to work one last miracle.`;
@@ -1892,7 +1952,7 @@ function showOver(){paused=true;$('sheet').hidden=true;$('panel').hidden=true;co
  $('ovRevT').textContent=graves.length?`A last miracle brings back all ${graves.length} fallen follower${pl(graves.length)} from their tombstones. It costs half your gold (${cost}). Everything else stays as it is.`:`No tombstones remain, but a last miracle calls 3 wanderers to your world. It costs half your gold (${cost}). Everything else stays as it is.`;
  $('ovRev').onclick=()=>{H0.gold-=cost;H0.over=0;p.hidden=true;paused=false;setTool('hand');
   if(graves.length)graves.forEach(i=>revivePip(i));else for(let k=0;k<3;k++)arrive(segA(Math.floor(Math.random()*N)),'');
-  H0.faith=maxF();H0.stats.miracles=(H0.stats.miracles||0)+1;sfx('revive');flash=.8;save();toast(graves.length?`Your followers rise again! ${graves.length} brought back.`:'Three wanderers answered your call.',4000)};
+  H0.faith=maxF();H0.stats.miracles=(H0.stats.miracles||0)+1;sfx('miracle');flash=.8;save();toast(graves.length?`Your followers rise again! ${graves.length} brought back.`:'Three wanderers answered your call.',4000)};
  $('ovNew').onclick=()=>{const m=H0.mode;resetView();H0=newWorld(m);setS(H0);save();p.hidden=true;paused=false;setTool('hand');markModes();toast('A new world is born.')};
  $('ovSw').onclick=()=>{p.hidden=true;paused=false;switchMode(other)}}
 function gfxMode(){const g=SET.gfx||'auto';return g==='auto'?(COMPACT?'fast':autoG):g}
@@ -1971,7 +2031,7 @@ function loop(now){const raw=(now-last)/1000,dt=Math.min(.1,raw);last=now;autoTu
  if(rocketFx){rocketFx.t+=dt;if(rocketFx.t>=2.2){const u=rocketFx.u;rocketFx=null;foundColony(u)}}
  tickLife(dt);if(!paused)tickWx(dt);audioTick(dt);if(!LOWFX||(frameSkip^=1))draw();hud(dt);if((saveT+=dt)>4){saveT=0;save()}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-window.__th={spawnVolcano,usePower,startEvent,terraShape,openPip,openPowers,openBuild,openPlot,openInfo,dawn,newQuest,questDone,dailyBless,setTool,catchUp,wonderDone,get WNC(){return WNC},draw,SET,openSettings,sfx,enterSpace,exitSpace,get space(){return space},get S(){return S},get H(){return H0},update,addXP,expand,startVisit:i=>startVisit(NEIGH[i]),endVisit};
+window.__th={paintRoad,get DR(){return DR},spawnVolcano,usePower,startEvent,terraShape,openPip,openPowers,openBuild,openPlot,openInfo,dawn,newQuest,questDone,dailyBless,setTool,catchUp,wonderDone,get WNC(){return WNC},draw,SET,openSettings,sfx,enterSpace,exitSpace,get space(){return space},get S(){return S},get H(){return H0},update,addXP,expand,startVisit:i=>startVisit(NEIGH[i]),endVisit};
 }
 </script>
 </body>
