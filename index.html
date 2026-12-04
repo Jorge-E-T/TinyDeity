@@ -223,7 +223,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <div id="pMain" class="row"><button class="btn" id="playB">Play</button><button class="btn alt" id="setB">Settings</button><button class="btn alt" id="xferB">Transfer worlds</button><button class="btn alt" id="tutB">Replay tutorial</button><button class="btn alt" id="newB">New world</button></div>
  <div id="pConf" class="row" hidden><p style="width:100%;margin:0">This erases your current world. Are you sure?</p><button class="btn bad" id="yesB">Erase and restart</button><button class="btn alt" id="noB">Keep playing</button></div>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 2.7 · 4 Dec 2026 (Automation Age, abysses)</p>
+ <p class="note" style="margin-top:4px">Version 2.7.2 · 4 Dec 2026 (Automation Age, abysses)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -923,7 +923,7 @@ function impact(a){const i=segOf(a),q=S.seg[i];sfx('meteor');shake=Math.max(shak
 const DR=[];
 function droneHarvest(k){const q=H0.seg[k];q.drone=0;if(q.c<1)return;q.c=0;q.hp=Math.max(0,q.hp-.05);H0.food=Math.min(foodCap(),H0.food+2);earnGold(2);H0.stats.harv++;H0.flags.drone=1;if(!quiet){float(segA(k),'+2 gold','#8ff3ff');sfx('harvest')}}
 function tickDrones(dt){for(let n=DR.length-1;n>=0;n--){const d=DR[n];d.p+=dt/(d.back?1.4:1.6);if(d.p>=1){if(!d.back){droneHarvest(d.t);d.back=1;d.p=0;const x=d.f;d.f=d.t;d.t=x}else DR.splice(n,1)}}}
-const VR=[];
+const VR=[],YEAR=DAY*SLEN*4;
 function spawnVolcano(){const n=S.seg.length,vs=S.seg.map((q,i)=>q.vol?i:-1).filter(i=>i>=0),cand=[];
  for(let i=0;i<n;i++){const q=S.seg[i];if(q.vol||q.grave||hOf(q)<-1||hOf(q)>=3)continue;let ok=true;for(let j=-1;j<=1;j++){const r=S.seg[(i+j+n)%n];if(r.b&&B[r.b].wonder)ok=false}for(const v of vs)if(Math.min((i-v+n)%n,(v-i+n)%n)<7)ok=false;if(ok)cand.push(i)}
  if(!cand.length)return;const i=cand[Math.floor(Math.random()*cand.length)];S.seg[i].vol={st:'rise',t:DAY*.8};
@@ -931,7 +931,7 @@ function spawnVolcano(){const n=S.seg.length,vs=S.seg.map((q,i)=>q.vol?i:-1).fil
 function emerge(i){const n=S.seg.length;for(let j=-1;j<=1;j++){const k=(i+j+n)%n,q=S.seg[k];
   if(q.b){H0.pips.forEach(p=>{if(p.place===k){p.place=-1;if(p.job!=='rest')p.job='farm'}});q.b=null;q.lv=0;q.imp=null}
   q.d=null;q.tree=false;q.c=0;q.road=0;q.rock=false;q.star=0;q.fire=0;q.fish=0;q.ht=j?0:4;q.w=.2;q.hp=.3;}
- const v=S.seg[i];v.vol={st:'active',nx:25+Math.random()*30,er:0};v.hv=0;H0.flags.volcano=1;
+ const v=S.seg[i];v.vol={st:'active',nx:YEAR*(20+Math.random()*10),er:10,rt:0};v.hv=0;H0.flags.volcano=1;
  for(const p of S.pips){const d=Math.abs(adiff(p.a,segA(i)));if(d<.4&&!quiet){p.flee=2.5;p.fa=segA(i)}}
  if(!quiet){sfx('boom');shake=1;flash=.9;burstAt(segA(i),10,80,['#ff5a2f','#ffb347','#3a2a22','#6b4330','#ffd75e'],{sp:260,up:260,g:220,life:1.8,size:3,sq:true});toast('A volcano has burst out of the planet!',5000,()=>{H0.rotTarget=-Math.PI/2-segA(i)})}}
 function updVolc(dt){const n=S.seg.length;
@@ -944,8 +944,8 @@ function updVolc(dt){const n=S.seg.length;
    if(v.rt<=0){v.rt=.35+Math.random()*.3;const off=(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*6)),tg=segA((i+off+n*4)%n)+(Math.random()-.5)*TAU/n*.8;
     if(quiet){if(Math.random()<.3)rockLand(tg)}else VR.push({a0:segA(i),a1:tg,t:0,d:1.1+Math.random()*.5,h0:top})}
    const reach=Math.min(3,1+Math.floor((1-v.er/10)*3));for(let j=-reach;j<=reach;j++){if(!j)continue;const r=S.seg[(i+j+n)%n];if(r.vol||hOf(r)<0||r.b)continue;r.lava=Math.max(r.lava||0,40+Math.random()*20)}
-   if(v.er<=0){v.er=0;v.nx=70+Math.random()*110}return}
-  v.nx-=dt;if(v.nx<=0){v.er=10;v.rt=0;if(!quiet){sfx('boom');shake=Math.max(shake,.7);flash=Math.max(flash,.3);float(segA(i),'Eruption!','#ff9a4a')}}});
+   if(v.er<=0){v.er=0;v.nx=YEAR*(20+Math.random()*10)}return}
+  v.nx-=dt;if(v.nx<=0){v.er=7;v.rt=0;if(!quiet){sfx('boom');shake=Math.max(shake,.7);flash=Math.max(flash,.3);float(segA(i),'Eruption!','#ff9a4a')}}});
  for(let k=VR.length-1;k>=0;k--){const r=VR[k];r.t+=dt;if(r.t>=r.d){VR.splice(k,1);rockLand(r.a1)}}}
 function rockLand(a){const i=segOf(a),q=S.seg[i];if(!q||q.vol)return;q.c=0;if(Math.random()<.5)q.tree=false;if(!q.b&&!q.grave&&!(q.lava>0)&&hOf(q)>=0&&hOf(q)<3&&Math.random()<.12){q.rock=true;q.d=null}
  if(!quiet){sfx('rockhit');shake=Math.max(shake,.15);burstAt(a,0,10,['#3a2a22','#6b4330','#ff9a4a'],{sp:90,up:110,g:260,life:.8,size:2.2,sq:true})
