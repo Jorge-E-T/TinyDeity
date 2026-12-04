@@ -223,7 +223,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <div id="pMain" class="row"><button class="btn" id="playB">Play</button><button class="btn alt" id="setB">Settings</button><button class="btn alt" id="xferB">Transfer worlds</button><button class="btn alt" id="tutB">Replay tutorial</button><button class="btn alt" id="newB">New world</button></div>
  <div id="pConf" class="row" hidden><p style="width:100%;margin:0">This erases your current world. Are you sure?</p><button class="btn bad" id="yesB">Erase and restart</button><button class="btn alt" id="noB">Keep playing</button></div>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 2.8.2 · 4 Dec 2026 (curved mountains and volcanoes)</p>
+ <p class="note" style="margin-top:4px">Version 2.8.3 · 4 Dec 2026 (curved terrain, drawn once and reused)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -1376,6 +1376,15 @@ function drawVolcano(s,i){BRl=(R-1)/K;const v=s.hv,h=htPx(v),w=terrW(v)*1.05,act
  const gl=act?1:.45+.25*Math.sin(time*2);for(const[x0,x1]of[[-.1,-.32],[.08,.3],[0,-.05]]){const ye=act?-h*.08:-h*.55,pts=[];for(let k=0;k<=10;k++){const t=k/10,mx=(x0+x1)/2*w,my=-h*.55,ax=(1-t)*(1-t)*x0*w+2*(1-t)*t*mx+t*t*x1*w,ay=(1-t)*(1-t)*(-h*.92)+2*(1-t)*t*my+t*t*ye;pts.push([ax,ay])}bLine(pts,`rgba(255,${act?120:90},40,${gl})`,act?2.2:1.2)}
  ctx.restore();ell(0,-h*.92,w*.11,2.2,`rgba(255,${act?150:110},50,${.6+.4*gl})`);
  smoke(0,-h-1,LOWFX?3:5,`rgba(${act?90:120},${act?80:115},${act?80:115},.5)`);if(act&&!LOWFX)smoke(4,-h-2,4,'rgba(70,60,60,.55)')}
+const TC=new WeakMap();
+function drawRaisedCached(s,i){const v=s.hv;if(s.vol||inMini||Math.abs(v-hOf(s))>.001||!document.createElement){drawRaised(s,i);return}
+ BRl=(R-1)/K;const[wl,wr]=sideExt(i,v),h=htPx(v),sc=K*(dpr||1),key=[Math.round(R*8),N,v,S.pal,seasonNow(),LOWFX?1:0,s.mine?1:0,curL<.35?1:0,dpr,Math.round(wl*10),Math.round(wr*10)].join('|');
+ let e=TC.get(s);
+ if(!e||e.key!==key){const pad=16,drop=BRl*(1-Math.cos(Math.min(1.4,Math.max(wl,wr)*1.2/BRl)))+10,wpx=wl+wr+pad*2,hpx=h+pad+drop+4;
+  const c=(e&&e.c)||document.createElement('canvas');c.width=Math.max(1,Math.ceil(wpx*sc));c.height=Math.max(1,Math.ceil(hpx*sc));
+  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(sc,0,0,sc,(wl+pad)*sc,(h+pad)*sc);
+  const old=ctx;ctx=g;try{drawRaised(s,i)}finally{ctx=old}e={c,key,x:-(wl+pad),y:-(h+pad),w:wpx,h:hpx};TC.set(s,e)}
+ ctx.drawImage(e.c,e.x,e.y,e.w,e.h)}
 function drawRaised(s,i){if(s.vol){drawVolcano(s,i);return}BRl=(R-1)/K;const v=s.hv,h=htPx(v),pal=PAL[S.pal||0],se=seasonNow(),fl=i%2?-1:1,[wl,wr]=sideExt(i,v);EXT.set(s,[wl,wr]);
  const X=x=>x<0?x*wl:x*wr,grass=[mix(pal.mid,'#7ad35a',.3),pal.mid,mix(pal.mid,'#c98a3a',.5),'#e9eef7'][se];
  if(v<=2.3){const out=[];for(let k=0;k<=24;k++){const x=-wl+(wl+wr)*k/24,wx=x<0?wl:wr;out.push([x,-h*(.5+.5*Math.cos(Math.PI*Math.min(1,Math.abs(x)/wx)))])}const full=out.concat(bSeg(wr,4,-wl,4,12));
@@ -1401,7 +1410,7 @@ function drawRaised(s,i){if(s.vol){drawVolcano(s,i);return}BRl=(R-1)/K;const v=s
  const pc=se===3?'#3d5a48':'#2f6b3a',pc2=se===3?'#e9eef7':'#3a7d45';
  for(const[x,y,z]of LOWFX?[[-.66,.15,1],[.6,.18,1]]:[[-.72,.12,1],[-.6,.2,.8],[.66,.14,1.1],[.52,.24,.85],[-.35,.3,.7]]){const px=X(x*fl),py=-h*y,zz=z*(big?1.25:1);bAt(px,py,()=>{tri(-3*zz,0,0,-9*zz,3*zz,0,pc);tri(-2.2*zz,-4*zz,0,-11*zz,2.2*zz,-4*zz,pc2)})}}
 function drawTerrain(s,i){const v=s.hv,sw=R*Math.PI/N/K+.6,Lq=S.seg[(i-1+N)%N],Rq=S.seg[(i+1)%N],vl=Lq.hv!=null?Lq.hv:hOf(Lq),vr=Rq.hv!=null?Rq.hv:hOf(Rq),pal=PAL[S.pal||0],se=seasonNow();
- if(v>0){drawRaised(s,i);return}
+ if(v>0){drawRaisedCached(s,i);return}
  const d=-htPx(v),dl=vl<0?Math.min(d,-htPx(vl)):0,dr=vr<0?Math.min(d,-htPx(vr)):0,frz=se===3;
  const path=()=>{ctx.beginPath();ctx.moveTo(-sw-1,0);if(dl>0)ctx.lineTo(-sw-1,dl);else ctx.lineTo(-sw*.55,d*.85);ctx.lineTo(0,d);if(dr>0)ctx.lineTo(sw+1,dr);else ctx.lineTo(sw*.55,d*.85);ctx.lineTo(sw+1,0);ctx.closePath()};
  const sky=mix('#0b1030','#4fa9ea',curL);
