@@ -223,7 +223,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <div id="pMain" class="row"><button class="btn" id="playB">Play</button><button class="btn alt" id="setB">Settings</button><button class="btn alt" id="xferB">Transfer worlds</button><button class="btn alt" id="tutB">Replay tutorial</button><button class="btn alt" id="newB">New world</button></div>
  <div id="pConf" class="row" hidden><p style="width:100%;margin:0">This erases your current world. Are you sure?</p><button class="btn bad" id="yesB">Erase and restart</button><button class="btn alt" id="noB">Keep playing</button></div>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 2.8 · 4 Dec 2026 (bridges, busy drones, unique sounds)</p>
+ <p class="note" style="margin-top:4px">Version 2.8.2 · 4 Dec 2026 (curved mountains and volcanoes)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -431,7 +431,7 @@ function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(see
 const SKEY='tiny-heaven-settings';
 const SOUNDS=[
  ['Powers',[['sun','Sun'],['rain','Rain'],['bolt','Bolt'],['terra','Terraform'],['raise','Raising land'],['lower','Lowering land'],['flood','Flood'],['fire','Fire'],['revive','Revive']]],
- ['Followers',[['harvest','Harvest'],['fishcatch','Catching a fish'],['treasure','Finding lost treasure'],['gem','Finding a gem'],['voice','Happy voices'],['awe','Followers in awe'],['cheer','Cheering a neighbour'],['bless','Blessing'],['birth','New followers'],['marry','Falling in love'],['grownup','Growing up'],['tired','Tired sighs'],['collapse','Collapsing'],['dive','Diving in'],['gulp','Struggling in water'],['drowned','Drowning'],['rescued','Rescued from water'],['sick','Fever'],['contagion','Fever spreading'],['cure','Cured by a blessing'],['recover','Getting better'],['zap','Struck by lightning'],['stormzap','Hit by a storm'],['startle','Startled neighbours'],['death','A follower dies'],['farewell','Dying of old age'],['layrest','Laying a tombstone to rest']]],
+ ['Followers',[['harvest','Harvest'],['fishcatch','Catching a fish'],['treasure','Finding lost treasure'],['gem','Finding a gem'],['voice','Happy voices'],['awe','Followers in awe'],['cheer','Cheering a neighbour'],['bless','Blessing'],['birth','New followers'],['welcome','Welcoming a stranger'],['marry','Falling in love'],['grownup','Growing up'],['tired','Tired sighs'],['collapse','Collapsing'],['dive','Diving in'],['gulp','Struggling in water'],['drowned','Drowning'],['rescued','Rescued from water'],['sick','Fever'],['contagion','Fever spreading'],['cure','Cured by a blessing'],['recover','Getting better'],['zap','Struck by lightning'],['stormzap','Hit by a storm'],['startle','Startled neighbours'],['death','A follower dies'],['farewell','Dying of old age'],['layrest','Laying a tombstone to rest']]],
  ['Building and shop',[['build','Building'],['upgrade','Upgrades'],['improve','Improvements'],['demolish','Demolish'],['road','Laying road'],['unroad','Removing road'],['bridge','Building a bridge'],['droneharvest','Drone harvests'],['tendwater','Drones watering'],['research','Research done'],['rocketbuild','Building a rocket'],['rocketready','Rocket ready'],['launch','Rocket launch'],['colony','New colony'],['colonyup','Colony upgrade'],['deco','Decorations'],['wonder','Wonder complete'],['chime','Wind chimes'],['stage','Bandstand music']]],
  ['Events',[['levelup','Level up'],['era','New era'],['goal','Goals'],['questdone','Helping a neighbour'],['miracle','Last miracle'],['gameover','World ends'],['blessing','Daily blessing'],['grow','Planet grows'],['festival','Seasons and festivals'],['quest','Neighbour asks for help'],['locust','Locusts'],['storm','Thunderstorms'],['strike','Lightning strikes'],['heat','Heatwaves'],['blizzard','Blizzards'],['meteorWarn','Meteor warning'],['meteor','Meteor impact'],['rumble','Deep rumbles'],['eruptbig','Huge booms'],['steam','Steam'],['shatter','Shattered meteor'],['stranger','Strangers'],['rainbow','Rainbows']]],
  ['Interface',[['ui','Buttons and menus'],['space','Space travel']]],
@@ -543,6 +543,7 @@ const SFX={
  treasure(){tone(NOTE(84),.08,{type:'square',v:.05});tone(NOTE(91),.25,{type:'square',v:.05,when:.08});nz(.12,{ft:'highpass',f:6000,v:.12,when:.08})},
  rescued(){[72,79,76,84].forEach((n,i)=>tone(NOTE(n),.4,{v:.06,when:i*.1}))},
  recover(){[67,72,76].forEach((n,i)=>tone(NOTE(n+12),.35,{type:'triangle',v:.05,when:i*.09}))},
+ welcome(){[72,76,79,84].forEach((n,i)=>tone(NOTE(n),.25,{type:'triangle',v:.06,when:i*.06}));tone(NOTE(91),.4,{v:.04,when:.3})},
  splash(){nz(.5,{ft:'bandpass',f:1200,to:300,q:.8,v:.4,a:.01});nz(.9,{f:700,to:200,v:.2,when:.15});for(let k=0;k<4;k++)tone(500+Math.random()*700,.08,{v:.03,when:.2+k*.12,to:900})},
  cure(){[72,76,79].forEach((n,i)=>tone(NOTE(n+12),.4,{v:.07,when:i*.07}))},
  collapse(){tone(400,.7,{type:'triangle',v:.08,to:120,slide:.7});nz(.2,{f:300,v:.2,when:.6})},
@@ -1359,36 +1360,46 @@ function tree(i){const se=seasonNow(),C=se===2?TREEA[(i||0)%3]:TREEC[se];rc(-1.5
  if(se===3){ell(0,-19.5,6,2,'#f4f7fc');ell(-3,-18.6,3,1.2,'#f4f7fc');ell(4,-13.6,3,1,'#f4f7fc')}}
 const MPTS=[[-1,0],[-.74,.26],[-.6,.33],[-.42,.58],[-.27,.66],[-.12,.92],[0,1],[.1,.9],[.2,.84],[.36,.6],[.5,.53],[.7,.28],[1,0]];
 function terrW(v){const sw=R*Math.PI/N/K;return v<=2.3?sw*(1.05+.32*Math.max(0,v)):Math.max(sw*1.7,htPx(v)*.72)}
-function drawVolcano(s,i){const v=s.hv,h=htPx(v),w=terrW(v)*1.05,act=s.vol.er>0,pal=PAL[S.pal||0];
- ctx.beginPath();ctx.moveTo(-w,3);ctx.lineTo(-w*.55,-h*.42);ctx.lineTo(-w*.22,-h*.92);ctx.lineTo(-w*.14,-h);ctx.lineTo(-w*.06,-h*.9);ctx.lineTo(w*.06,-h*.9);ctx.lineTo(w*.14,-h);ctx.lineTo(w*.22,-h*.92);ctx.lineTo(w*.55,-h*.42);ctx.lineTo(w,3);ctx.closePath();
- ctx.fillStyle=mix('#4a3f3d',pal.lay[0],.15);ctx.fill();ctx.save();ctx.clip();rc(0,-h-2,w+2,h+6,'rgba(0,0,0,.2)');
- for(const[y,x0,x1]of[[.7,-.3,-.12],[.5,-.45,-.2],[.35,.15,.4]])ln(x0*w,-h*y,x1*w,-h*(y-.08),'rgba(0,0,0,.25)',1.1);
- const gl=act?1:.45+.25*Math.sin(time*2);for(const[x0,x1]of[[-.1,-.32],[.08,.3],[0,-.05]]){ctx.strokeStyle=`rgba(255,${act?120:90},40,${gl})`;ctx.lineWidth=act?2.2:1.2;ctx.beginPath();ctx.moveTo(x0*w,-h*.92);ctx.quadraticCurveTo((x0+x1)/2*w,-h*.55,x1*w,act?-h*.08:-h*.55);ctx.stroke()}
+let BRl=1;
+const BP=(x,y)=>{const t=x/BRl,r=BRl-y;return[r*Math.sin(t),BRl-r*Math.cos(t)]};
+function dens(pts,n){const o=[];for(let k=0;k<pts.length;k++){const a=pts[k],b=pts[k+1];o.push(a);if(!b)break;for(let j=1;j<n;j++){const t=j/n;o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return o}
+const bSeg=(x0,y0,x1,y1,n)=>dens([[x0,y0],[x1,y1]],n);
+function bPoly(pts,open){ctx.beginPath();pts.forEach(([x,y],k)=>{const[a,b]=BP(x,y);k?ctx.lineTo(a,b):ctx.moveTo(a,b)});if(!open)ctx.closePath()}
+function bFill(pts,c){bPoly(pts);ctx.fillStyle=c;ctx.fill()}
+function bLine(pts,c,w){bPoly(pts,true);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
+function bAt(x,y,fn){const[a,b]=BP(x,y);ctx.save();ctx.translate(a,b);ctx.rotate(x/BRl);fn();ctx.restore()}
+const bRect=(x0,y0,x1,y1)=>dens([[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]],6);
+function drawVolcano(s,i){BRl=(R-1)/K;const v=s.hv,h=htPx(v),w=terrW(v)*1.05,act=s.vol.er>0,pal=PAL[S.pal||0];
+ const out=dens([[-w,0],[-w*.55,-h*.42],[-w*.22,-h*.92],[-w*.14,-h],[-w*.06,-h*.9],[w*.06,-h*.9],[w*.14,-h],[w*.22,-h*.92],[w*.55,-h*.42],[w,0]],5).concat(bSeg(w,5,-w,5,16));
+ bFill(out,mix('#4a3f3d',pal.lay[0],.15));ctx.save();bPoly(out);ctx.clip();bFill(bRect(0,-h-4,w+4,8),'rgba(0,0,0,.2)');
+ for(const[y,x0,x1]of[[.7,-.3,-.12],[.5,-.45,-.2],[.35,.15,.4]])bLine(bSeg(x0*w,-h*y,x1*w,-h*(y-.08),4),'rgba(0,0,0,.25)',1.1);
+ const gl=act?1:.45+.25*Math.sin(time*2);for(const[x0,x1]of[[-.1,-.32],[.08,.3],[0,-.05]]){const ye=act?-h*.08:-h*.55,pts=[];for(let k=0;k<=10;k++){const t=k/10,mx=(x0+x1)/2*w,my=-h*.55,ax=(1-t)*(1-t)*x0*w+2*(1-t)*t*mx+t*t*x1*w,ay=(1-t)*(1-t)*(-h*.92)+2*(1-t)*t*my+t*t*ye;pts.push([ax,ay])}bLine(pts,`rgba(255,${act?120:90},40,${gl})`,act?2.2:1.2)}
  ctx.restore();ell(0,-h*.92,w*.11,2.2,`rgba(255,${act?150:110},50,${.6+.4*gl})`);
  smoke(0,-h-1,LOWFX?3:5,`rgba(${act?90:120},${act?80:115},${act?80:115},.5)`);if(act&&!LOWFX)smoke(4,-h-2,4,'rgba(70,60,60,.55)')}
-function drawRaised(s,i){if(s.vol){drawVolcano(s,i);return}const v=s.hv,h=htPx(v),pal=PAL[S.pal||0],se=seasonNow(),fl=i%2?-1:1,[wl,wr]=sideExt(i,v);EXT.set(s,[wl,wr]);
+function drawRaised(s,i){if(s.vol){drawVolcano(s,i);return}BRl=(R-1)/K;const v=s.hv,h=htPx(v),pal=PAL[S.pal||0],se=seasonNow(),fl=i%2?-1:1,[wl,wr]=sideExt(i,v);EXT.set(s,[wl,wr]);
  const X=x=>x<0?x*wl:x*wr,grass=[mix(pal.mid,'#7ad35a',.3),pal.mid,mix(pal.mid,'#c98a3a',.5),'#e9eef7'][se];
- if(v<=2.3){ctx.beginPath();ctx.moveTo(-wl,3);ctx.bezierCurveTo(-wl*.45,3,-wl*.5,-h,0,-h);ctx.bezierCurveTo(wr*.5,-h,wr*.45,3,wr,3);ctx.closePath();ctx.fillStyle=grass;ctx.fill();
-  ctx.save();ctx.clip();rc(0,-h-2,wr+2,h+6,'rgba(0,0,0,.12)');rc(-wl,-h-2,wl*.5,h+6,'rgba(255,255,255,.06)');
-  const tc=mix(grass,'#203020',.35);for(const x of[-.45,-.1,.3])ln(X(x),-h*.55,X(x)+1,-h*.55-2.5,tc,1);ctx.restore();
-  if(v>1.5&&se!==3)for(const x of[-.55,.5]){const px=X(x),y=-h*.35;rc(px-.7,y-3,1.4,3,'#6b4a32');ell(px,y-5,3.4,3,se===2?'#d9822b':'#3f9a4a')}
+ if(v<=2.3){const out=[];for(let k=0;k<=24;k++){const x=-wl+(wl+wr)*k/24,wx=x<0?wl:wr;out.push([x,-h*(.5+.5*Math.cos(Math.PI*Math.min(1,Math.abs(x)/wx)))])}const full=out.concat(bSeg(wr,4,-wl,4,12));
+  bFill(full,grass);ctx.save();bPoly(full);ctx.clip();bFill(bRect(0,-h-3,wr+3,6),'rgba(0,0,0,.12)');bFill(bRect(-wl-3,-h-3,-wl*.5,6),'rgba(255,255,255,.06)');
+  const tc=mix(grass,'#203020',.35);for(const x of[-.45,-.1,.3])bAt(X(x),-h*.55,()=>ln(0,0,1,-2.5,tc,1));ctx.restore();
+  if(v>1.5&&se!==3)for(const x of[-.55,.5]){const px=X(x),wx=px<0?wl:wr,y=-h*(.5+.5*Math.cos(Math.PI*Math.abs(px)/wx))*.95;bAt(px,y,()=>{rc(-.7,-3,1.4,3,'#6b4a32');ell(0,-5,3.4,3,se===2?'#d9822b':'#3f9a4a')})}
   return}
  const big=v>3.3,rock=mix(big?'#8b8e9e':'#94907f',pal.lay[0],.2),dark=mix(rock,'#1b1f3a',.28);
- const path=(sc,ox)=>{ctx.beginPath();MPTS.forEach(([x,y],k)=>{const px=X(x*fl)*sc+(ox||0),py=-y*h*sc;k?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.lineTo(X(fl)*sc+(ox||0),3);ctx.lineTo(X(-fl)*sc+(ox||0),3);ctx.closePath()};
- if(big){path(.55,X(.45*fl)*.9);ctx.fillStyle=mix(rock,'#9fb4d0',.25);ctx.fill()}
- path(1);ctx.fillStyle=rock;ctx.fill();
- ctx.save();path(1);ctx.clip();
- ctx.fillStyle=dark;ctx.beginPath();ctx.moveTo(0,-h);ctx.lineTo(X(.25*fl),-h*.7);ctx.lineTo(X(.15*fl),-h*.45);ctx.lineTo(X(.42*fl),-h*.2);ctx.lineTo(X(1.1*fl),4);ctx.lineTo(X(1.1*fl),-h-4);ctx.closePath();ctx.globalAlpha=.55;ctx.fill();ctx.globalAlpha=1;
- if(!LOWFX)for(const[y,x0,x1]of[[.72,-.3,-.05],[.5,-.5,-.18],[.32,-.2,.15],[.42,.18,.42]])ln(X(x0*fl),-h*y,X(x1*fl),-h*(y-.07),'rgba(0,0,0,.16)',1.1);
+ const outline=(sc,ox)=>dens(MPTS.map(([x,y])=>[X(x*fl)*sc+(ox||0),-y*h*sc]),4).concat(bSeg(X(fl)*sc+(ox||0),4,X(-fl)*sc+(ox||0),4,14).map(p=>p));
+ const fixBase=pts=>{const xs=pts.slice(0,MPTS.length*4-3);const a=xs[0][0],b=xs[xs.length-1][0];return xs.concat(bSeg(b,4,a,4,14))};
+ if(big){bFill(fixBase(dens(MPTS.map(([x,y])=>[X(x*fl)*.55+X(.45*fl)*.9,-y*h*.55]),4)),mix(rock,'#9fb4d0',.25))}
+ const main=fixBase(dens(MPTS.map(([x,y])=>[X(x*fl),-y*h]),4));
+ bFill(main,rock);ctx.save();bPoly(main);ctx.clip();
+ ctx.globalAlpha=.55;bFill(dens([[0,-h],[X(.25*fl),-h*.7],[X(.15*fl),-h*.45],[X(.42*fl),-h*.2],[X(1.1*fl),5],[X(1.1*fl),-h-5],[0,-h]],4),dark);ctx.globalAlpha=1;
+ if(!LOWFX)for(const[y,x0,x1]of[[.72,-.3,-.05],[.5,-.5,-.18],[.32,-.2,.15],[.42,.18,.42]])bLine(bSeg(X(x0*fl),-h*y,X(x1*fl),-h*(y-.07),4),'rgba(0,0,0,.16)',1.1);
  const sn=se===3?.62:big?.34:.16;
- if(sn>0){ctx.fillStyle='#f4f7fc';ctx.beginPath();ctx.moveTo(-wl*1.1,-h*(1-sn));const st=12;for(let k=0;k<=st;k++){const x=X(-1+2*k/st),j=(k%2?.06:-.02)+(k%3===0?.04:0);ctx.lineTo(x,-h*(1-sn+j))}ctx.lineTo(wr*1.1,-h-6);ctx.lineTo(-wl*1.1,-h-6);ctx.closePath();ctx.fill();
-  ctx.fillStyle='rgba(150,175,210,.35)';ctx.beginPath();ctx.moveTo(0,-h);ctx.lineTo(X(.25*fl),-h*.7);ctx.lineTo(X(.6*fl),-h*.62);ctx.lineTo(X(fl),-h);ctx.closePath();ctx.fill()}
- ctx.fillStyle=se===3?'rgba(235,242,250,.9)':mix(grass,rock,.25);ctx.beginPath();ctx.moveTo(-wl*1.1,4);for(let k=0;k<=10;k++){const nx=-1+k/5,x=X(nx);ctx.lineTo(x,-h*.1-(k%2?3:0)-(Math.abs(nx)<.5?h*.05:0))}ctx.lineTo(wr*1.1,4);ctx.closePath();ctx.fill();
+ if(sn>0){const pts=[[-wl*1.15,-h*(1-sn)]];const st=16;for(let k=0;k<=st;k++){const x=X(-1+2*k/st),j=(k%2?.06:-.02)+(k%3===0?.04:0);pts.push([x,-h*(1-sn+j)])}pts.push([wr*1.15,-h*(1-sn)],[wr*1.15,-h-8]);bFill(pts.concat(bSeg(wr*1.15,-h-8,-wl*1.15,-h-8,10)),'#f4f7fc');
+  ctx.globalAlpha=1;bFill(dens([[0,-h],[X(.25*fl),-h*.7],[X(.6*fl),-h*.62],[X(fl),-h],[0,-h]],3),'rgba(150,175,210,.35)')}
+ {const pts=[[-wl*1.15,6]];for(let k=0;k<=20;k++){const nx=-1+k/10,x=X(nx);pts.push([x,-h*.1-(k%2?3:0)-(Math.abs(nx)<.5?h*.05:0)])}pts.push([wr*1.15,6]);bFill(pts.concat(bSeg(wr*1.15,6,-wl*1.15,6,10)),se===3?'rgba(235,242,250,.9)':mix(grass,rock,.25))}
  ctx.restore();
  if(s.mine){const sw0=R*Math.PI/N/K;for(const sd of[-1,1]){const w=sd<0?wl:wr,dx=w*.74;if(w<sw0*1.15)continue;const q=S.seg[(i+sd+N)%N];if(hOf(q)<0||isMine(q))continue;const y=-h*Math.pow(1-dx/w,1.15);
-  ctx.save();ctx.translate(sd*dx,y);dome(0,1,4.6,7.4,'#6b4a32');dome(0,1,3.4,6,'#1b1610');rc(-4.6,-6.6,9.2,1.3,'#8a5a36');ln(-4.2,1,-4.2,-6,'#8a5a36',1.2);ln(4.2,1,4.2,-6,'#8a5a36',1.2);if(curL<.35)glow(sd*-5,-5,1.6,'#ffb347',8);ctx.restore()}}
+  bAt(sd*dx,y,()=>{dome(0,1,4.6,7.4,'#6b4a32');dome(0,1,3.4,6,'#1b1610');rc(-4.6,-6.6,9.2,1.3,'#8a5a36');ln(-4.2,1,-4.2,-6,'#8a5a36',1.2);ln(4.2,1,4.2,-6,'#8a5a36',1.2);if(curL<.35)glow(sd*-5,-5,1.6,'#ffb347',8)})}}
  const pc=se===3?'#3d5a48':'#2f6b3a',pc2=se===3?'#e9eef7':'#3a7d45';
- for(const[x,y,z]of LOWFX?[[-.66,.15,1],[.6,.18,1]]:[[-.72,.12,1],[-.6,.2,.8],[.66,.14,1.1],[.52,.24,.85],[-.35,.3,.7]]){const px=X(x*fl),py=-h*y,zz=z*(big?1.25:1);tri(px-3*zz,py,px,py-9*zz,px+3*zz,py,pc);tri(px-2.2*zz,py-4*zz,px,py-11*zz,px+2.2*zz,py-4*zz,pc2)}}
+ for(const[x,y,z]of LOWFX?[[-.66,.15,1],[.6,.18,1]]:[[-.72,.12,1],[-.6,.2,.8],[.66,.14,1.1],[.52,.24,.85],[-.35,.3,.7]]){const px=X(x*fl),py=-h*y,zz=z*(big?1.25:1);bAt(px,py,()=>{tri(-3*zz,0,0,-9*zz,3*zz,0,pc);tri(-2.2*zz,-4*zz,0,-11*zz,2.2*zz,-4*zz,pc2)})}}
 function drawTerrain(s,i){const v=s.hv,sw=R*Math.PI/N/K+.6,Lq=S.seg[(i-1+N)%N],Rq=S.seg[(i+1)%N],vl=Lq.hv!=null?Lq.hv:hOf(Lq),vr=Rq.hv!=null?Rq.hv:hOf(Rq),pal=PAL[S.pal||0],se=seasonNow();
  if(v>0){drawRaised(s,i);return}
  const d=-htPx(v),dl=vl<0?Math.min(d,-htPx(vl)):0,dr=vr<0?Math.min(d,-htPx(vr)):0,frz=se===3;
@@ -1580,7 +1591,8 @@ function drawWorld(L,sa){
  {const wet=new Set();for(const p of S.pips)if(onView(p.a,45)){const wd=waterDepth(p.a);if(wd)wet.add(segOf(p.a));upright(p.a,R-1+terrH(p.a)*K,()=>drawPip(p))}
   if(wet.size){LAKEOVER=true;try{for(const i of wet)for(const j of[i-1,i,i+1]){const q=S.seg[(j+N)%N];if(hOf(q)<0)upright(segA((j+N)%N),R-1,()=>drawTerrain(q,(j+N)%N))}}finally{LAKEOVER=false}
    for(const p of S.pips)if(wet.has(segOf(p.a))){const wd=waterDepth(p.a);upright(p.a,R-1,()=>{const r=(time*1.5+p.hue*.01)%1;ctx.strokeStyle=`rgba(255,255,255,${.7*(1-r)})`;ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(0,.6,6+r*6,1.2+r,0,0,TAU);ctx.stroke()})}}}
- for(const q of S.str)upright(q.a,R-1+terrH(q.a)*K,()=>drawPip({hue:q.hue,h:1,dir:q.dir,st:'wander',idle:false,wor:0,flee:0,act:false},true));
+ {const full=S===H0&&pop()>=cap();for(const q of S.str)upright(q.a,R-1+terrH(q.a)*K,()=>{ctx.save();drawPip({hue:q.hue,h:1,dir:q.dir,st:'wander',idle:false,wor:0,flee:0,act:false},true);ctx.restore();
+  if(full){const y=-36+Math.sin(time*3)*1.2;ell(0,y,7,6.4,'rgba(255,255,255,.92)');tri(-3.6,y-.4,0,y-3.6,3.6,y-.4,'#b5523b');rc(-2.6,y-.4,5.2,3.6,'#e8d6b0');rc(-.8,y+1,1.6,2.2,'#6b4a32')}})}
  if(S.ev){const sz=S.ev.size||1,[x,y]=toScreen(S.ev.a,R+(14+8*sz)*K);for(let k=0;k<Math.round(30*sz);k++)ell(x+Math.sin(k*12.9+time*3.1)*16*sz*K,y+Math.cos(k*7.3+time*2.7)*10*sz*K,1.7*Math.min(1,K+.3),1.4*Math.min(1,K+.3),'#2b2a1c')}
  for(const c of decoClouds){const a=c.a+time*c.sp;if(Math.sin(a)>=-.2)cloud(cx+Math.cos(a)*R*c.r,cy+Math.sin(a)*R*c.r,c.s*K,.55+.3*L)}
  if(S.cloud){const[x,y]=toScreen(S.cloud.a,R*1.45);cloud(x,y,K,.9)}
@@ -1844,9 +1856,14 @@ function place(a){const i=segOf(a),s=H0.seg[i];
  s.b=k;s.lv=1;s.c=0;s.imp=null;s.pa=.7;if(v.wonder){s.bt=WB;toast(`Construction of the ${v.names[0]} has begun! It takes one day.`,4000)}addXP(10);if(k==='factory'||k==='power')tip('pollution');if(k==='library')tip('civ');float(segA(i),v.names[0]+' built!','#ffffff');awe(segA(i),.6,.25);
  if((k==='hut'||k==='lodge')&&pop()<cap())arrive(segA(i),k==='hut'?'A family moves in!':'A traveller joins!');
  setTool('hand')}
-function welcome(q){if(pop()>=cap()){toast('No room. Build or upgrade a home first.');return}
+function welcome(q){if(H0.str.indexOf(q)<0)return;if(pop()>=cap()){float(q.a,'Needs a home!','#ffd75e');toast('No room. Build or upgrade a home first.');return}
  if(H0.faith<5){noFaith();return}
- H0.faith-=5;H0.str.splice(H0.str.indexOf(q),1);const p=mkPip(q.a);p.h=.85;p.wor=1.5;p.hue=q.hue;H0.pips.push(p);addXP(5);float(q.a,`Welcome, ${p.name}!`,'#ff9eb5')}
+ H0.faith-=5;H0.str.splice(H0.str.indexOf(q),1);const p=mkPip(q.a);p.h=.85;p.wor=1.5;p.hue=q.hue;H0.pips.push(p);addXP(5);sfx('welcome');burstAt(q.a,14,14,['#ff9eb5','#ffd75e','#ffffff'],{sp:60,up:90,life:1,size:2});float(q.a,`Welcome, ${p.name}!`,'#ff9eb5')}
+function openStranger(q){const room=pop()<cap(),fa=H0.faith>=5,sh=sheetStart('A stranger',`Wandering by · leaves in about ${Math.max(1,Math.ceil(q.life))} seconds`);
+ const p=document.createElement('p');p.textContent=room?'They have heard about your world and would like to stay. Welcome them to gain a new follower.':`They would like to stay, but every home is full (${pop()} of ${cap()} places). Build a new home or upgrade one, then tap them again before they leave.`;sh.append(p);
+ const b=opt('Welcome them','<span class="cf">5 faith</span>',room?(fa?'They join your followers straight away.':'You need 5 faith.'):'No free home yet.','up');b.disabled=!room||!fa;b.onclick=()=>{welcome(q);setTool('hand')};sh.append(b);
+ if(!room){const h=opt('Build a home','','Opens the Build menu so you can add or upgrade a home.');h.onclick=()=>openBuild('build');sh.append(h)}
+ closeRow(sh)}
 /* visits */
 const visitReady=nb=>!H0.visits[nb.id]||Date.now()-H0.visits[nb.id]>=COOL;
 const minsLeft=nb=>Math.max(1,Math.ceil((COOL-(Date.now()-H0.visits[nb.id]))/60000));
@@ -1908,7 +1925,7 @@ function openSettings(){initAudio();const p=$('setP');p.innerHTML='<h1>Settings<
 function tapAt(x,y){
  if(space){spaceTap(x,y);return}
  if(visiting){if(tool!=='hand')return;let hit=null,bd=26;for(const p of S.pips){const[px,py]=toScreen(p.a,R+(8+terrH(p.a))*K);const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;hit=p}}if(hit)cheer(hit);return}
- for(const q of H0.str){const[sx,sy]=toScreen(q.a,R+(8+terrH(q.a))*K);if(Math.hypot(sx-x,sy-y)<28){welcome(q);return}}
+ {let hs=null,hd=COMPACT?30:36;for(const q of H0.str){const[sx,sy]=toScreen(q.a,R+(8+terrH(q.a))*K),d=Math.hypot(sx-x,sy-y);if(d<hd){hd=d;hs=q}}if(hs){openStranger(hs);return}}
  const dc=Math.hypot(x-cx,y-cy),bi=segOf(Math.atan2(y-cy,x-cx)-S.rot);
  if(dc>R+20*K&&dc<R+62*K&&H0.seg[bi].b){openInfo(bi);return}
  let hit=null,bd=22;for(const p of H0.pips){const[px,py]=toScreen(p.a,R+(8+terrH(p.a))*K);const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;hit=p}}
@@ -2031,7 +2048,7 @@ function loop(now){const raw=(now-last)/1000,dt=Math.min(.1,raw);last=now;autoTu
  if(rocketFx){rocketFx.t+=dt;if(rocketFx.t>=2.2){const u=rocketFx.u;rocketFx=null;foundColony(u)}}
  tickLife(dt);if(!paused)tickWx(dt);audioTick(dt);if(!LOWFX||(frameSkip^=1))draw();hud(dt);if((saveT+=dt)>4){saveT=0;save()}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-window.__th={paintRoad,get DR(){return DR},spawnVolcano,usePower,startEvent,terraShape,openPip,openPowers,openBuild,openPlot,openInfo,dawn,newQuest,questDone,dailyBless,setTool,catchUp,wonderDone,get WNC(){return WNC},draw,SET,openSettings,sfx,enterSpace,exitSpace,get space(){return space},get S(){return S},get H(){return H0},update,addXP,expand,startVisit:i=>startVisit(NEIGH[i]),endVisit};
+window.__th={scr:(a,r)=>toScreen(a,R+(r+terrH(a))*K),paintRoad,get DR(){return DR},spawnVolcano,usePower,startEvent,terraShape,openPip,openPowers,openBuild,openPlot,openInfo,dawn,newQuest,questDone,dailyBless,setTool,catchUp,wonderDone,get WNC(){return WNC},draw,SET,openSettings,sfx,enterSpace,exitSpace,get space(){return space},get S(){return S},get H(){return H0},update,addXP,expand,startVisit:i=>startVisit(NEIGH[i]),endVisit};
 }
 </script>
 </body>
