@@ -231,7 +231,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  </ul>
  </details>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 4.7 · 5 Dec 2026 (followers no longer jump between heights; living water)</p>
+ <p class="note" style="margin-top:4px">Version 4.8 · 5 Dec 2026 (raised buildings sit on earth mounds the colour of the hill)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -1976,10 +1976,11 @@ function drawReflections(){if(gfxMode()!=='high'||COMPACT||inMini||!SET.life||se
    if(q.tree)tree(j);else if(q.b==='hut')DRAW.hut(q.lv);ctx.restore()}
   for(const p of S.pips){const da=adiff(segA(i),p.a);if(Math.abs(da)>TAU/N*1.3||p.st==='swim'||p.st==='drown'||p.st==='sleep')continue;const x=Math.max(-pw*.4,Math.min(pw*.4,da*R/K));ctx.save();ctx.translate(x,.4);ctx.scale(.9,-.5);ctx.globalAlpha=.3;ctx.translate(Math.sin(time*2.4+p.hue)*.5,0);const o=LOWFX;drawPip(p,false);ctx.restore()}
   ctx.restore();ctx.globalAlpha=1})})}
-function foundation(s,i,bh){const u=(R-1)/K,top=[],bot=[];let mx=0;for(let x=-16;x<=16;x+=2){const g=terrH(segA(i)+x/u,true),y=Math.max(0,bh-g)+1.2;mx=Math.max(mx,y);top.push([x,0]);bot.push([x,y])}if(mx<1.6)return;
- const pts=top.concat(bot.reverse());poly(pts,'#8d8270');poly(top.concat(bot.map(([x,y])=>[x,Math.min(y,2.2)]).reverse()),'#a89c86');
- for(let y=3.5;y<mx;y+=3.2)for(let x=-16+(Math.round(y)%2?2:0);x<16;x+=6){const g=terrH(segA(i)+x/u,true);if(y<bh-g)rc(x,y,.5,2.4,'rgba(0,0,0,.18)')}
- for(let y=3.2;y<mx;y+=3.2)ln(-16,y,16,y,'rgba(0,0,0,.12)',.4)}
+function foundation(s,i,bh){const u=(R-1)/K,pts=[],bot=[];let mx=0;const v=s.hv,pal=PAL[S.pal||0],se=seasonNow(),grass=[mix(pal.mid,'#7ad35a',.3),pal.mid,mix(pal.mid,'#c98a3a',.5),'#e9eef7'][se],rock=mix(v>3.3?'#8b8e9e':'#94907f',pal.lay[0],.2),col=v<=2.3?grass:(se===3||v>3.3?'#f4f7fc':rock);
+ for(let x=-24;x<=24;x+=2){const g=terrH(segA(i)+x/u,true),dep=Math.max(0,bh-g),ax=Math.abs(x),t=Math.max(0,Math.min(1,(ax-13)/11)),e=t*t*(3-2*t);mx=Math.max(mx,ax<=14?dep:0);pts.push([x,dep*e]);bot.push([x,dep+1.4])}if(mx<1.6)return;
+ poly(pts.concat(bot.reverse()),col);
+ poly([[-14,0],[14,0],[13,1.6],[-13,1.6]],mix(col,'#1b1f3a',.18));
+ if(v<=2.3&&se!==3){ctx.strokeStyle=mix(grass,'#203020',.3);ctx.lineWidth=.9;ctx.beginPath();pts.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()}}
 function bldH(s,i){if(s.hv<=2.3)return htPx(Math.min(2,s.hv));const ru=S._runOf&&S._runOf[i];if(ru){const k=ru.mem.indexOf(i);if(k>=0)return runY(ru,ru.xs[k])*.97}return htPx(s.hv)*.97}
 let WTk=0;
 function waterTick(dt){WTk+=dt;if(WTk<.5)return;const t=Math.min(WTk,5);WTk=0;const n=S.seg.length,se=seasonNow(),fz=se===3||S.trait==='frozen',home=S===H0,dryF=[.7,1.5,1,0][se]*(S.heat>0?2:1)*(S.dry?1.3:1);
