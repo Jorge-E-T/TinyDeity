@@ -231,7 +231,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  </ul>
  </details>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 4.8 · 5 Dec 2026 (raised buildings sit on earth mounds the colour of the hill)</p>
+ <p class="note" style="margin-top:4px">Version 4.9 · 5 Dec 2026 (followers only hop when celebrating)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -2160,7 +2160,7 @@ function hairFront(lk,d,hc,old,det,p){const hs=old&&lk.bald?9:lk.hs;
 function drawPip(p,gray){
  if(p.sp){const bob=S.trait==='lowgrav'?Math.abs(Math.sin(time*2.2+p.hue))*9:0;ctx.translate(0,-bob);drawAlien(p,p.sp,gray);return}
  const walking=!p.idle||(p.st!=='wander')||p.flee>0,still=p.st==='sleep'||p.st==='rest'||p.st==='pray'||p.st==='tired'||p.st==='collapse'||p.act||p.fishing||p.mining;
- const dance=!gray&&!still&&festNow()&&S===H0&&curL>.3,bob=(still?0:dance?Math.abs(Math.sin(time*8+p.hue))*3.6:walking?Math.abs(Math.sin(time*11+p.hue))*1.8:0)*(S.trait==='lowgrav'?4:1);
+ const dance=!gray&&!still&&festNow()&&S===H0&&curL>.3,cheer=!gray&&!still&&p.wor>0&&p.ek==='heart',bob=(dance||cheer?Math.abs(Math.sin(time*8+p.hue))*3.6:0)*(S.trait==='lowgrav'?2:1);
  if(p.kid)ctx.scale(.62,.62);
  {const df=Math.sin(adiff(SUNA,p.a+S.rot)),al=curL>.35?.25:.12;ell(-df*3.2,0,6+Math.abs(df)*2.4,1.6,`rgba(0,0,0,${al})`)}
  if(p.st==='drown'){const f=Math.sin(time*14);ln(-5,-12,-9,-19+f*2,`hsl(${p.hue},60%,50%)`,1.8);ln(5,-12,9,-19-f*2,`hsl(${p.hue},60%,50%)`,1.8);ctx.translate(0,Math.sin(time*6)*1.5)}
