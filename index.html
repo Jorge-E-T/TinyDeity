@@ -122,6 +122,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .r1 .st{font-size:11px;padding:1px 6px 1px 4px;gap:2px}
 .r1 .st svg,.r1 .round svg{width:12px;height:12px}
 .r1 .round{height:22px;min-width:24px;padding:0 6px;font-size:11px}
+#goal.small{pointer-events:auto;cursor:pointer;padding:2px 10px;font-size:13px}#goal.small:not(.open) .gt{display:none}#goal.hid{display:none}.sdet{margin:4px 0}.sdet>summary{cursor:pointer;font-weight:700;padding:8px 4px;color:#ffd75e;list-style-position:inside}.sdet.sub>summary{color:#fff;font-weight:600;padding:6px 10px}.howto>summary{cursor:pointer;font-weight:700;font-size:17px;color:#ffd75e;padding:8px 0;list-style-position:inside}
+.r1 #panel>h1+p{display:none}.r1 #panel .note{font-size:11px}
 .r1 .goal{font-size:11px;padding:1px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:96vw;border-radius:8px}
 .r1 .goal small,.r1 .hint{display:none!important}
 .r1 .zoomc{right:3px;gap:4px}.r1 .zoomc button{width:30px;height:30px}.r1 .zoomc svg{width:14px;height:14px}
@@ -172,7 +174,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <button id="spdB" class="round" aria-label="Game speed">1x</button>
   <button id="menuB" class="round" aria-label="Menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
  </div>
- <div id="goal" class="goal"></div>
+ <div id="goal" class="goal" role="button"></div>
 </header>
 <div class="foot">
  <button id="tiredB" class="tiredB" hidden></button>
@@ -193,6 +195,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="panel" class="panel" hidden>
  <h1>Tiny Deity</h1>
  <p>You are the god of a very small world. Grow it from a pebble into a thriving planet: earn gold, gain followers, build, decorate, and level up to unlock new powers.</p>
+ <h2 style="font-size:17px;margin:6px 0 4px;color:#ffd75e">Game mode</h2>
+ <div class="modes" id="modes"><button data-m="classic"><b>Classic</b><span>A cosy god game: powers, followers, buildings and decorations.</span></button><button data-m="civ"><b>Civilisation</b><span>A bigger world with research, 11 eras and space colonies.</span></button></div>
+ <p class="note" style="margin:0 0 8px">Each mode has its own saved world, so you can switch any time.</p>
+ <div id="pMain" class="row"><button class="btn" id="playB">Play</button><button class="btn alt" id="setB">Settings</button><button class="btn alt" id="xferB">Transfer worlds</button><button class="btn alt" id="tutB">Replay tutorial</button><button class="btn alt" id="newB">New world</button></div>
+ <div id="pConf" class="row" hidden><p style="width:100%;margin:0">This erases your current world. Are you sure?</p><button class="btn bad" id="yesB">Erase and restart</button><button class="btn alt" id="noB">Keep playing</button></div>
+ <details class="howto" id="howto"><summary>How to play</summary>
  <ul>
   <li><b>Levels:</b> earn XP from goals, powers and gold. Each level raises your faith limit, brings a new follower, and unlocks buildings, decorations, powers and power upgrades.</li>
   <li><b>Followers:</b> they farm crops for food and gold, then get tired. Tap one to see their personality, family and what they want, and send them to farm, pray at a shrine (faster faith) or rest at a hot spring.</li>
@@ -211,6 +219,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <li><b>Fishing and mining:</b> ponds and lakes slowly fill with fish that farmers catch from the shore for a little food and gold. Mountains can be mined: choose Work (Mine in Classic) and followers dig out a small trickle of gold and the odd gem.</li>
   <li><b>Exploring space:</b> in Space, the ◀ ▶ arrows switch star systems. Send probes to unknown worlds, explore ruins for relics (show them in a Museum), send expeditions, make friends or rivals of alien gods, and defend against rare flying saucers.</li>
   <li><b>Your realm:</b> tap your level badge. Choose a path (Nature, Technology or Faith), see your great people and neighbourhoods (3 matching buildings side by side), and take on daily and weekly challenges. Tap the followers counter for the full roster.</li>
+  <li><b>Invasions:</b> build Barracks and train troopers (they leave farming and eat food). In Space, tap an alien world and choose Invade. Conquered worlds pay tribute while loyal but can rebel, other gods trust you less, and hostile gods may invade you back.</li>
   <li><b>Rebirth:</b> from the Automation Age (or level 30 in Classic) you can restart a world for stardust: each one makes every world 2% stronger, forever, and you keep your relics.</li>
   <li><b>Automation Age:</b> after the Space Age, research AI, Robotics, Vertical cities and AI caretakers for AI data centers, robot drone depots, high-rises and automatic care for exhausted followers.</li>
   <li><b>Water:</b> followers wade through ponds and swim across lakes (tired ones and children go around). Deep lakes are dangerous: followers love diving in from the mountains, but deep water tires swimmers fast and tired ones drown within seconds unless you raise the land under them. Make deep lakes narrower or shallower to keep them safe. Lakes freeze in winter.</li>
@@ -220,13 +229,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <li><b>rabbit r1:</b> scroll wheel zooms (or scrolls menus), side button closes menus or switches between Tend and your power, long press flies to space.</li>
   <li><b>Sound:</b> the speaker button mutes everything. Settings (in this menu) lets you turn the music, ambience and every single sound effect on or off.</li>
  </ul>
- <h2 style="font-size:17px;margin:6px 0 4px;color:#ffd75e">Game mode</h2>
- <div class="modes" id="modes"><button data-m="classic"><b>Classic</b><span>A cosy god game: powers, followers, buildings and decorations.</span></button><button data-m="civ"><b>Civilisation</b><span>A bigger world with research, 11 eras and space colonies.</span></button></div>
- <p class="note" style="margin:0 0 8px">Each mode has its own saved world, so you can switch any time.</p>
- <div id="pMain" class="row"><button class="btn" id="playB">Play</button><button class="btn alt" id="setB">Settings</button><button class="btn alt" id="xferB">Transfer worlds</button><button class="btn alt" id="tutB">Replay tutorial</button><button class="btn alt" id="newB">New world</button></div>
- <div id="pConf" class="row" hidden><p style="width:100%;margin:0">This erases your current world. Are you sure?</p><button class="btn bad" id="yesB">Erase and restart</button><button class="btn alt" id="noB">Keep playing</button></div>
+ </details>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 3.4 · 4 Dec 2026 (rivers easy to remove, Space opens at home)</p>
+ <p class="note" style="margin-top:4px">Version 3.6 · 5 Dec 2026 (invasions, conquest and counter-invasions)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -269,6 +274,7 @@ const B={
  watchtower:{names:['Watchtower','Lookout fort','Radar tower'],cost:[[120,10],[260,20],[480,40]],unlock:9,eff:l=>`Spots raids and meteors early: they take ${[0,50,75,100][l]}% longer to arrive`},
  shielddome:{names:['Shield dome','Shield array','Aegis dome'],cost:[[600,60],[1000,90],[1600,120]],unlock:18,ctech:'electricity',eff:l=>`Protects ${SHR[l]} plots on each side from raids, meteors and storm lightning`},
  forcefield:{names:['Force field generator'],cost:[[3000,300]],unlock:28,ctech:'aicare',unique:true,eff:()=>'Wraps the whole planet: no raids, meteors or lightning strikes get through'},
+ barracks:{names:['Barracks','Fortress','Spaceport'],cost:[[300,30],[600,50],[1000,80]],unlock:16,ctech:'rocketry',eff:l=>`Trains and houses up to ${TCAP[l]} troopers for invading other worlds, and defends against alien invasions. Tap it to train troops.`},
  orchard:{names:['Orchard','Fruit grove','Great orchard'],cost:[[60,10],[120,20],[220,30]],unlock:3,ctech:'pottery',eff:l=>`Fruit trees add ${[0,4,7,10][l]} food a day by themselves and cheer up neighbours`},
  beefarm:{names:['Bee farm','Apiary','Honey works'],cost:[[70,10],[140,20],[250,30]],unlock:5,ctech:'masonry',eff:l=>`Bees pollinate crops within ${[0,4,5,6][l]} plots (+${[0,30,50,70][l]}% growth) and make a little honey gold`},
  greenhouse:{names:['Greenhouse','Glasshouse','Biodome'],cost:[[90,15],[180,25],[320,35]],unlock:6,ctech:'architecture',eff:l=>`Crops within ${[0,3,4,5][l]} plots grow ${[0,60,100,150][l]}% faster`},
@@ -306,7 +312,7 @@ const B={
  skytemple:{names:['Sky Temple'],cost:[[2400,350]],unlock:20,unique:true,wonder:true,eff:()=>'A wonder: every power costs 25% less, and storms can no longer strike your followers'},
  starfountain:{names:['Star Fountain'],cost:[[3500,450]],unlock:25,unique:true,wonder:true,eff:()=>'A wonder: +1 gold a second, double daily blessings, followers live 25% longer, and soil slowly heals everywhere'}};
 const WB=90;
-const BORDER=['museum','watchtower','shielddome','forcefield','orchard','beefarm','greenhouse','theatre','lighthouse','telescope','fishfarm','zoo','vineyard','stadium','aquarium','amusement','stones','ziggurat','colossus','cathedral','irontower','exchange','stargate','mindcore','neonspire','dysonmirror','cosmiceye','weatherctl','spaceelev','orbitalring','terraengine','hut','shrine','library','well','spring','windmill','market','lodge','stage','granary','monument','greattree','moonshrine','skytemple','starfountain','workshop','observatory','factory','power','hospital','lab','solar','launch','highrise','datacenter','robohub'];
+const BORDER=['museum','watchtower','shielddome','forcefield','barracks','orchard','beefarm','greenhouse','theatre','lighthouse','telescope','fishfarm','zoo','vineyard','stadium','aquarium','amusement','stones','ziggurat','colossus','cathedral','irontower','exchange','stargate','mindcore','neonspire','dysonmirror','cosmiceye','weatherctl','spaceelev','orbitalring','terraengine','hut','shrine','library','well','spring','windmill','market','lodge','stage','granary','monument','greattree','moonshrine','skytemple','starfountain','workshop','observatory','factory','power','hospital','lab','solar','launch','highrise','datacenter','robohub'];
 const BERA={orchard:0,beefarm:1,greenhouse:2,theatre:2,lighthouse:3,telescope:3,fishfarm:3,zoo:3,vineyard:3,stadium:4,aquarium:5,amusement:5,workshop:1,observatory:3,factory:4,power:4,hospital:5,lab:5,solar:5,launch:6,highrise:7,datacenter:7,robohub:7};
 const ERAS=['Tribal','Bronze Age','Classical','Medieval','Industrial','Modern','Space Age','Automation Age','Cyber Age','Star Age','Cosmic Age'],ERAPOP=[0,6,10,14,18,24,30,38,46,54,64];
 const TECH={
@@ -364,7 +370,7 @@ const hasImp=(s,k)=>!!(s.imp&&s.imp[k]);
 const canBuildB=k=>{const v=B[k];if(isCiv()&&v.era!=null)return(H0.era||0)>=v.era;if(isCiv()&&v.ctech)return hasTech(v.ctech);return H0.level>=v.unlock&&(!v.tech||hasTech(v.tech))};
 function lockWhy(k){const v=B[k];if(isCiv()&&v.era!=null)return(H0.era||0)<v.era?`<span class="lock">${ERAS[v.era]}</span>`:'';if(isCiv()&&v.ctech)return hasTech(v.ctech)?'':`<span class="lock">Needs ${TECH[v.ctech].n}</span>`;
  if(v.tech&&!hasTech(v.tech))return`<span class="lock">Needs ${TECH[v.tech].n}</span>`;return H0.level<v.unlock?`<span class="lock">Level ${v.unlock}</span>`:''}
-const TECHB=['workshop','observatory','factory','power','hospital','lab','solar','launch','highrise','datacenter','robohub','watchtower','shielddome','forcefield'],NATB=['well','windmill','granary','orchard','beefarm','greenhouse','fishfarm','vineyard'],FUNB=['stage','theatre','stadium','amusement','zoo','aquarium','telescope','lighthouse','museum'];
+const TECHB=['barracks','workshop','observatory','factory','power','hospital','lab','solar','launch','highrise','datacenter','robohub','watchtower','shielddome','forcefield'],NATB=['well','windmill','granary','orchard','beefarm','greenhouse','fishfarm','vineyard'],FUNB=['stage','theatre','stadium','amusement','zoo','aquarium','telescope','lighthouse','museum'];
 const bCat=k=>B[k].wonder?'won':B[k].mega||TECHB.includes(k)?'tech':NATB.includes(k)?'nat':FUNB.includes(k)?'fun':'home';let bCatSel='all';
 const isMine=s=>!!s&&!s.b&&hOf(s)>=3&&!s.vol;
 const slots=s=>isMine(s)?(hOf(s)>=4?3:2):(s.b==='hospital'?SLOTS[s.lv]*2:SLOTS[s.lv])+(s.b==='library'&&hasImp(s,'reading')?1:0);
@@ -428,10 +434,11 @@ const GOALS=[
  ['factory','Build a Factory',()=>has('factory'),60,60],['era5','Enter the Modern era',()=>H0.era>=5,160,160],['solar','Build a Solar farm',()=>has('solar'),80,80],
  ['era6','Enter the Space Age',()=>H0.era>=6,250,250],['era7','Enter the Automation Age',()=>H0.era>=7,300,300],['datacenter','Build an AI data center',()=>has('datacenter'),150,150],['highrise','Build a High-rise',()=>has('highrise'),120,120],['robohub','Let robot drones harvest a crop',()=>H0.flags.drone,100,100],['rocket','Build a colony rocket',()=>H0.flags.rocket,100,100],['colony','Found your first colony',()=>H0.colonies.length>0,300,300],
  ['path','Choose a path for your people (tap your level badge)',()=>!!H0.path,60,60],['great','Have a great person',()=>H0.flags.great,60,60],['district','Form a neighbourhood: 3 matching buildings side by side',()=>H0.flags.district,60,60],['challenge','Complete a daily challenge (tap your level badge)',()=>H0.flags.challenge,60,60],
+ ['barracks','Build Barracks and train troops',()=>(H0.troops||[]).length>0,80,80],['conquer','Conquer an alien world',()=>H0.flags.conquer,300,300],
  ['era8','Enter the Cyber Age',()=>H0.era>=8,350,350],['wonderE','Build your era wonder',()=>H0.seg.some(q=>q.b&&B[q.b].era===H0.era&&!(q.bt>0)),200,200],['era9','Enter the Star Age',()=>H0.era>=9,400,400],['mega','Build a megastructure',()=>H0.seg.some(q=>q.b&&B[q.b].mega),400,400],['era10','Enter the Cosmic Age',()=>H0.era>=10,500,500],
  ['colony3','Found three colonies',()=>H0.colonies.length>=3,500,500]];
 const OLDG=['rain','harv','hut','lv2','rock','shrine','pray','gold150','rest','visit','deco','terra','raise','lake','fish','expand','pop12','family','quest','up2','flood','mine','lv8','up3','pop25','spire','wonder'];
-OLDG.push('path','great','district','challenge');
+OLDG.push('path','great','district','challenge','barracks','conquer');
 const goalsList=()=>isCiv()?GOALS:GOALS.filter(g=>OLDG.includes(g[0]));
 const curGoal=()=>goalsList().find(g=>!H0.gd[g[0]]);
 const goalCount=()=>Object.keys(H0.gd).length;
@@ -495,16 +502,17 @@ function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(see
 const SKEY='tiny-heaven-settings';
 const SOUNDS=[
  ['Powers',[['sun','Sun'],['rain','Rain'],['bolt','Bolt'],['terra','Terraform'],['raise','Raising land'],['lower','Lowering land'],['flood','Flood'],['fire','Fire'],['revive','Revive']]],
- ['Followers',[['harvest','Harvest'],['fishcatch','Catching a fish'],['treasure','Finding lost treasure'],['gem','Finding a gem'],['voice','Happy voices'],['awe','Followers in awe'],['cheer','Cheering a neighbour'],['bless','Blessing'],['birth','New followers'],['welcome','Welcoming a stranger'],['blossom','Blossom storms'],['great','Great people'],['path','Choosing a path'],['district','Neighbourhoods forming'],['quake','Earthquakes'],['tornado','Tornadoes'],['tornadoEnd','Tornado broken up'],['challenge','Daily challenge done'],['weekly','Weekly challenge done'],['rebirth','Rebirth'],['probelaunch','Launching a probe'],['probe','Probe arrives'],['explore','Exploring a world'],['relic','Finding a relic'],['expedition','Expedition sets off'],['expreturn','Expedition returns'],['comet','Comets'],['wish','Wishing on a star'],['ufo','Flying saucers'],['abduct','Beamed up'],['ufoboom','Saucer shot down'],['shield','Shields blocking'],['gift','Sending gifts'],['treaty','Treaties and allies'],['eclipse','Eclipses'],['river','Carving rivers'],['marry','Falling in love'],['grownup','Growing up'],['tired','Tired sighs'],['collapse','Collapsing'],['dive','Diving in'],['gulp','Struggling in water'],['drowned','Drowning'],['rescued','Rescued from water'],['sick','Fever'],['contagion','Fever spreading'],['cure','Cured by a blessing'],['recover','Getting better'],['zap','Struck by lightning'],['stormzap','Hit by a storm'],['startle','Startled neighbours'],['death','A follower dies'],['farewell','Dying of old age'],['layrest','Laying a tombstone to rest']]],
+ ['Followers',[['harvest','Harvest'],['fishcatch','Catching a fish'],['treasure','Finding lost treasure'],['gem','Finding a gem'],['voice','Happy voices'],['awe','Followers in awe'],['cheer','Cheering a neighbour'],['bless','Blessing'],['birth','New followers'],['welcome','Welcoming a stranger'],['blossom','Blossom storms'],['train','Training troops'],['invadeLaunch','Invasion fleet launches'],['victory','Victory'],['defeat','Defeat'],['rebellion','Rebellions'],['alarm','Invasion alarm'],['repelled','Invaders repelled'],['great','Great people'],['path','Choosing a path'],['district','Neighbourhoods forming'],['quake','Earthquakes'],['tornado','Tornadoes'],['tornadoEnd','Tornado broken up'],['challenge','Daily challenge done'],['weekly','Weekly challenge done'],['rebirth','Rebirth'],['probelaunch','Launching a probe'],['probe','Probe arrives'],['explore','Exploring a world'],['relic','Finding a relic'],['expedition','Expedition sets off'],['expreturn','Expedition returns'],['comet','Comets'],['wish','Wishing on a star'],['ufo','Flying saucers'],['abduct','Beamed up'],['ufoboom','Saucer shot down'],['shield','Shields blocking'],['gift','Sending gifts'],['treaty','Treaties and allies'],['eclipse','Eclipses'],['river','Carving rivers'],['marry','Falling in love'],['grownup','Growing up'],['tired','Tired sighs'],['collapse','Collapsing'],['dive','Diving in'],['gulp','Struggling in water'],['drowned','Drowning'],['rescued','Rescued from water'],['sick','Fever'],['contagion','Fever spreading'],['cure','Cured by a blessing'],['recover','Getting better'],['zap','Struck by lightning'],['stormzap','Hit by a storm'],['startle','Startled neighbours'],['death','A follower dies'],['farewell','Dying of old age'],['layrest','Laying a tombstone to rest']]],
  ['Building and shop',[['build','Building'],['upgrade','Upgrades'],['improve','Improvements'],['demolish','Demolish'],['road','Laying road'],['unroad','Removing road'],['bridge','Building a bridge'],['droneharvest','Drone harvests'],['tendwater','Drones watering'],['research','Research done'],['rocketbuild','Building a rocket'],['rocketready','Rocket ready'],['launch','Rocket launch'],['colony','New colony'],['colonyup','Colony upgrade'],['deco','Decorations'],['wonder','Wonder complete'],['chime','Wind chimes'],['stage','Bandstand music']]],
  ['Events',[['levelup','Level up'],['era','New era'],['goal','Goals'],['questdone','Helping a neighbour'],['miracle','Last miracle'],['gameover','World ends'],['blessing','Daily blessing'],['grow','Planet grows'],['festival','Seasons and festivals'],['quest','Neighbour asks for help'],['locust','Locusts'],['storm','Thunderstorms'],['strike','Lightning strikes'],['heat','Heatwaves'],['blizzard','Blizzards'],['meteorWarn','Meteor warning'],['meteor','Meteor impact'],['rumble','Deep rumbles'],['eruptbig','Huge booms'],['steam','Steam'],['shatter','Shattered meteor'],['stranger','Strangers'],['rainbow','Rainbows']]],
  ['Interface',[['ui','Buttons and menus'],['space','Space travel']]],
  ['Ambience',[['birds','Birdsong'],['crickets','Crickets'],['cicada','Summer cicadas'],['water','Lapping water'],['machine','Machines'],['wind','Wind'],['showers','Passing rain']]]];
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SET_DEF={gfx:'auto',muted:false,music:true,musicVol:.5,sfx:true,sfxVol:.8,amb:true,ambVol:.6,shake:!RM,floats:true,parts:true,life:true,haptics:true,snd:{}};
+const SET_DEF={goalBar:'show',nGoal:true,nFam:true,nRew:true,nTips:true,nDanger:true,nLen:1,gfx:'auto',muted:false,music:true,musicVol:.5,sfx:true,sfxVol:.8,amb:true,ambVol:.6,shake:!RM,floats:true,parts:true,life:true,haptics:true,snd:{}};
 SOUNDS.forEach(([,l])=>l.forEach(([k])=>SET_DEF.snd[k]=true));
 const SET=JSON.parse(JSON.stringify(SET_DEF));
 try{const sv=JSON.parse(localStorage.getItem(SKEY));if(sv){Object.assign(SET,sv);SET.snd=Object.assign({},SET_DEF.snd,sv.snd||{})}}catch(e){}
+function applyGoalBar(){const g=$('goal'),m=SET.goalBar||'show';g.classList.toggle('small',m==='small');g.classList.toggle('hid',m==='hide');g.classList.remove('open')}
 const saveSet=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SET))}catch(e){}};
 const AU={},lastS={};
 function initAudio(){
@@ -607,6 +615,13 @@ const SFX={
  treasure(){tone(NOTE(84),.08,{type:'square',v:.05});tone(NOTE(91),.25,{type:'square',v:.05,when:.08});nz(.12,{ft:'highpass',f:6000,v:.12,when:.08})},
  rescued(){[72,79,76,84].forEach((n,i)=>tone(NOTE(n),.4,{v:.06,when:i*.1}))},
  recover(){[67,72,76].forEach((n,i)=>tone(NOTE(n+12),.35,{type:'triangle',v:.05,when:i*.09}))},
+ train(){[0,1,2,3,4,5].forEach(k=>nz(.06,{ft:'bandpass',f:180,q:2,v:.45,when:k*.09}));tone(NOTE(55),.25,{type:'square',v:.04,when:.55});tone(NOTE(62),.4,{type:'square',v:.04,when:.75})},
+ invadeLaunch(){nz(2.4,{f:120,to:1200,v:.5,a:.3});[50,55,62].forEach((n,i)=>tone(NOTE(n),.9,{type:'sawtooth',v:.05,when:.2+i*.25}))},
+ victory(){[60,64,67,72,67,72,76,79].forEach((n,i)=>tone(NOTE(n),i===7?1.2:.22,{type:'square',v:.045,when:i*.13}));nz(.4,{ft:'highpass',f:4000,v:.15,when:1})},
+ defeat(){[67,63,60,55].forEach((n,i)=>tone(NOTE(n),.7,{type:'triangle',v:.06,when:i*.35}))},
+ rebellion(){[0,1,2].forEach(k=>nz(.5,{ft:'bandpass',f:700,q:1.5,v:.4,when:k*.3}));tone(NOTE(46),1.2,{type:'sawtooth',v:.05})},
+ alarm(){[0,1,2,3].forEach(k=>tone(700,.45,{type:'square',v:.04,to:1000,when:k*.5}))},
+ repelled(){[55,62,67,74].forEach((n,i)=>tone(NOTE(n),.5,{type:'sawtooth',v:.035,when:i*.1}));[55,62,67].forEach(n=>tone(NOTE(n+12),1.2,{type:'triangle',v:.04,when:.5}))},
  great(){[72,76,79,84,88,91].forEach((n,i)=>tone(NOTE(n),.6,{type:'triangle',v:.05,when:i*.07}));tone(NOTE(48),1.4,{v:.05})},
  path(){[55,62,67,74].forEach((n,i)=>tone(NOTE(n),1.2,{type:'sine',v:.05,when:i*.25}))},
  district(){[67,72,76].forEach(n=>tone(NOTE(n),.7,{type:'square',v:.025}));tone(NOTE(84),.5,{v:.04,when:.25})},
@@ -809,7 +824,9 @@ function insertPlots(cnt){const old=H0.seg,n=old.length,seg=[],map=[],every=n/cn
 
 /* ---------- feedback ---------- */
 const tq=[];let tBusy=false;
-function toast(m,ms,fn){if(quiet)return;tq.push([m,ms||2600,fn]);if(tq.length>5)tq.shift();if(!tBusy)nextToast()}
+const NDANGER=/invad|invasion|rebel|defeat|storm|heat|blizzard|fever|locust|meteor|quake|tornado|saucer|beamed|drown|died|mourns|fire|burn|starv|exhaust|collaps|hungry|rival|meddl|erupt|lava|plague|sick|lost|game over|disaster/i,NFAM=/born|baby|grew up|joined|new follower|stranger|welcome|wedding|married|family/i,NREW=/\+\d+|stardust|wished|wish on|challenge done|Today's challenge|gift|relic|blessing|scrap|treasure/i;
+const ncat=m=>/not enough|can't|cannot|need|first|in the way|no room|locked/i.test(m)?null:NDANGER.test(m)?'nDanger':/^Goal complete/.test(m)?'nGoal':NFAM.test(m)?'nFam':NREW.test(m)?'nRew':null;
+function toast(m,ms,fn){if(quiet)return;{const c=ncat(m);if(c&&SET[c]===false)return}ms=(ms||2600)*[.7,1,1.6][SET.nLen==null?1:SET.nLen];tq.push([m,ms||2600,fn]);if(tq.length>5)tq.shift();if(!tBusy)nextToast()}
 function nextToast(){const n=tq.shift(),t=$('toast');if(!n){tBusy=false;return}tBusy=true;t.textContent=n[0];t.classList.toggle('act',!!n[2]);t.onclick=n[2]?()=>{n[2]();t.classList.remove('on')}:null;t.classList.add('on');setTimeout(()=>{t.classList.remove('on');setTimeout(nextToast,260)},n[1])}
 function noFaith(){if(time-lastNF>2.5){lastNF=time;toast('Not enough faith. Happy, praying followers make more.')}}
 function float(a,text,color){if(!quiet)floats.push({a,text,color,life:1.6})}
@@ -869,6 +886,9 @@ const TIPS={
  lower:'You dug a pond! Fish will soon live in it: when they are jumping, farmers walk to the shore and catch them for a little food and gold, just like harvesting. Keep tapping for a lake (tier 2) and a deep lake or even a bottomless abyss (tier 3). Water feeds the land around it, cheers followers and stops fires. Followers wade through ponds and swim across lakes (tired ones and children go around). Deep lakes are dangerous: followers love diving in from the mountains, but deep water tires swimmers fast and tired ones drown unless you quickly raise the land under them. Make them narrower or shallower to keep followers safe. In winter lakes freeze and everyone walks on the ice.',
  mine:'A follower is mining! Mountains take 2 miners and great mountains 3, who dig out a small trickle of gold (great mountains a little more) and now and then a small gem. Mining tires followers like any work.',
  bridge:'You built a bridge! It works like a road. Followers walk across instead of swimming, and fishers can cast from the deck. Wide or deep water gets a big stone bridge with lamps.',
+ army:'Troopers live at the Barracks and do not farm (each eats 2 food a day). With 3 or more, open Space, tap an alien world and choose Invade.',
+ conquer:'A conquered world pays you tribute every dawn while it is loyal. Loyalty falls each day: visit and cheer there, or send aid from its card in Space. Keep 3+ troopers at home to crush rebellions.',
+ attack:'Hostile gods can invade you! Strike their dropship with Bolt (each hit removes 2 invaders). Troopers at your Barracks defend you, Shield domes block landings nearby, and a Force field stops them completely.',
  great:'A great person! Great people give a bonus while they live. Tap your level badge to see them in your realm, or tap the followers counter for the full roster.',
  path:'Choose a path in your realm (tap your level badge): Nature, Technology or Faith. Each gives your people a lasting bonus. You can change it later for gold.',
  district:'Neighbourhoods! Matching buildings side by side form a quarter with a bonus. Tap your level badge to see them.',
@@ -894,7 +914,7 @@ const TIPS={
  grow:'Your planet grows by itself when your population reaches 12, 18, 24, 30, 38 and 46 followers, and every time you enter a new era. You can also buy land early in Build → Land.',
  lv6b:'Level 6: The Bandstand plays music that lifts the mood of followers nearby.'};
 const TIPS_C={lv2:'Level 2: Shrines are unlocked! Build one, then tap a follower and choose Pray. Praying followers make faith much faster.',grow:'Your planet grows by itself when your population reaches 10, 16, 22 and 28 followers. You can also buy land early in Build → Land.'};
-function tip(k){if(quiet||!H0||H0.tips[k]||!TIPS[k])return;if(!isCiv()&&['civ','imp','pollution','rocket','roads'].includes(k))return;H0.tips[k]=1;tipQ.push(!isCiv()&&TIPS_C[k]?TIPS_C[k]:TIPS[k])}
+function tip(k){if(quiet||!H0||H0.tips[k]||!TIPS[k])return;if(SET.nTips===false){H0.tips[k]=1;return}if(!isCiv()&&['civ','imp','pollution','rocket','roads'].includes(k))return;H0.tips[k]=1;tipQ.push(!isCiv()&&TIPS_C[k]?TIPS_C[k]:TIPS[k])}
 const CHAL=[['harv','Harvest {n} crops',()=>H0.stats.harv||0,25,150],['gold','Earn {n} gold',()=>H0.stats.gold||0,0,0],['born','Welcome {n} babies',()=>H0.stats.born||0,2,10],['fish','Catch {n} fish',()=>H0.stats.fish||0,6,35],['pw','Use your powers {n} times',()=>H0.stats.pw||0,15,90],['built','Build {n} new buildings',()=>H0.stats.built||0,2,8]];
 const chText=(C,n)=>C[1].replace('{n}',n);
 function chPick(key,wk){const av=CHAL.filter(c=>(c[0]!=='fish'||H0.seg.some(q=>hOf(q)<0))&&!(wk&&H0.ch&&H0.ch.k===c[0]));let h=0;for(const ch of key+H0.mode)h=(h*31+ch.charCodeAt(0))>>>0;const C=av[h%av.length];
@@ -1009,6 +1029,7 @@ function usePower(k,a,x,y){
  const i=segOf(a),s=S.seg[i];
  if(k==='revive'&&visiting){H0.faith+=c;toast("Your neighbours' followers never fall. Revive only works on your own planet.");return}
  H0.stats.pw=(H0.stats.pw||0)+1;if(visiting&&['bolt','fire','flood'].includes(k))addRel(visiting.nb.id,-6);
+ if(k==='bolt'&&!visiting&&S.attack&&Math.abs(adiff(S.attack.a,a))<.3){const A=S.attack;A.n=Math.max(0,A.n-2);sfx('bolt');flash=.4;const[x2,y2]=toScreen(A.a,R*1.45);burst(x2,y2,22,['#ffffff','#ff9e7a','#9aa0aa'],{sp:160,up:40,life:1});if(A.n<=0){S.attack=null;sfx('ufoboom');addXP(60);earnGold(30+H0.level*2);addRel(A.id,-5);toast('You blasted the invasion dropship out of the sky!',4000)}else float(a,`Hit! ${A.n} invaders left`,'#ff9e7a');return}
  if(k==='bolt'&&!visiting&&S.torn&&Math.abs(adiff(S.torn.a,a))<.25){S.torn.hp--;sfx('bolt');flash=.4;if(S.torn.hp<=0){S.torn=null;sfx('tornadoEnd');addXP(25);toast('Your lightning broke up the tornado!',3500)}else float(a,`Hit! ${S.torn.hp} more`,'#bfe6ff');return}
  if(k==='bolt'&&!visiting&&S.raid&&Math.abs(adiff(S.raid.a,a))<.3){S.raid.hp--;sfx('bolt');flash=.5;const[x2,y2]=toScreen(S.raid.a,R*1.6);burst(x2,y2,20,['#ffffff','#9bff9b','#9aa0aa'],{sp:160,up:40,life:1});
   if(S.raid.hp<=0){const g=60+H0.level*3;burstAt(S.raid.a,R*.6/K,60,['#9aa0aa','#ffffff','#9bff9b','#ffd75e'],{sp:260,up:100,life:1.6,sq:true});S.raid=null;earnGold(g);addXP(30);sfx('ufoboom');H0.flags.ufo=1;toast(`You shot down the saucer! +${g} gold from the scrap.`,4000)}else float(a,'Hit! Once more!','#9bff9b');return}
@@ -1156,9 +1177,51 @@ const NBE={orchard:{r:[0,1,1,2],mood:[0,.04,.05,.06],food:[0,.044,.078,.11]},bee
  zoo:{r:[0,3,4,5],mood:[0,.08,.12,.15],gold:[0,.06,.1,.15],know:[0,.02,.04,.06]},vineyard:{r:[0,2,2,3],mood:[0,.04,.05,.06],gold:[0,.08,.13,.21]},stadium:{r:[0,5,6,7],mood:[0,.1,.14,.18],gold:[0,.11,.19,.29]},
  aquarium:{r:[0,3,4,5],mood:[0,.07,.1,.13],gold:[0,.05,.08,.12],know:[0,.04,.07,.1]},amusement:{r:[0,4,5,6],mood:[0,.14,.18,.22],gold:[0,.15,.25,.39]},
  spaceelev:{gold:[0,2],know:[0,1]},orbitalring:{gold:[0,2],know:[0,2],faith:[0,.5]},stones:{faith:[0,.3]},colossus:{gold:[0,1]},exchange:{gold:[0,2]},neonspire:{gold:[0,2]},cosmiceye:{gold:[0,3],faith:[0,3]}};
+const TCAP=[0,4,8,12];const troopCap=()=>H0.seg.reduce((t,q)=>t+(q.b==='barracks'&&!(q.bt>0)?TCAP[q.lv]:0),0);
+const isConq=id=>!!(H0&&H0.conq&&H0.conq[id]);const relLabel=id=>isConq(id)?`Conquered · loyalty ${Math.round(H0.conq[id].loy)}%`:relName(rel(id));
+const armyPow=n=>n*(isCiv()?1+.18*(H0.era||0):1+H0.level/15)*(has('watchtower')?1.1:1)*(H0.path==='tech'?1.1:1)*(WNC.ff?1.15:1)*(H0.pips.some(p=>p.great==='merchant')?1:1);
+const defPow=pl=>(pl.lv||10)*.8+(pl.sys||0)*2;
+const winChance=(A,D)=>A*A/(A*A+D*D);
+function trainTroop(){const cap=troopCap();H0.troops=H0.troops||[];if(H0.troops.length>=cap){toast(`Your barracks are full (${cap} troopers). Upgrade or build more barracks.`);return false}
+ const c=H0.pips.filter(p=>!p.kid&&!p.great&&!p.tired&&p.st!=='home');if(H0.pips.length<=4||!c.length){toast('You need more rested adult followers at home to train troops.');return false}
+ const g=10+H0.level;if(H0.gold<g){toast(`Training costs ${g} gold.`);return false}H0.gold-=g;const p=c.sort((a,b)=>(a.job==='farm'?0:1)-(b.job==='farm'?0:1))[0];H0.pips.splice(H0.pips.indexOf(p),1);if(selPip===p)selPip=null;H0.troops.push(p);H0.flags.troops=1;sfx('train');tip('army');return p}
+function troopHome(p){p.a=(H0.seg.findIndex(q=>q.b==='barracks')+.5)/N*TAU||Math.random()*TAU;p.st='wander';p.e=.7;p.tired=false;H0.pips.push(p)}
+function disband(all){H0.troops=H0.troops||[];const n=all?H0.troops.length:Math.min(1,H0.troops.length);for(let k=0;k<n;k++)troopHome(H0.troops.pop());sfx('ui')}
+function armyDawn(){const T=H0.troops||[];if(T.length){const need=T.length*2;if(S.food>=need)S.food-=need;else{const p=T.pop();troopHome(p);if(!quiet)toast(`There wasn't enough food for your army. ${p.name} left the barracks and went home.`,4500)}}
+ if(T.length>troopCap())while(T.length>troopCap())troopHome(T.pop());
+ if(H0.conq)for(const id in H0.conq){const c=H0.conq[id],pl=ALLP().find(q=>q.id===id);if(!pl)continue;c.loy=Math.max(0,c.loy-4);
+  if(c.loy>20){const g=15+(pl.lv||10);H0.gold+=g;H0.stats.gold+=g;if(isCiv())H0.know+=10}
+  if(c.loy<=0){if(T.length>=3){const p=T.splice(Math.floor(Math.random()*T.length),1)[0];c.loy=35;if(!quiet){sfx('rebellion');toast(`${pl.name} rose up against you! Your troops crushed the rebellion, but ${p.name} fell.`,6000)}}
+   else{delete H0.conq[id];H0.rel[id]=-80;if(!quiet){sfx('rebellion');toast(`${pl.name} rebelled and broke free! ${pl.owner} is now hostile. Keep conquered worlds loyal by visiting and cheering, sending aid, or keeping 3+ troops at home.`,7000)}}}}
+ if(!S.attack&&!WNC.ff&&S.day>=15&&Math.random()<.012){const foes=ALLP().filter(pl=>pl.kind==='alien'&&known(pl)&&!isConq(pl.id)&&rel(pl.id)<-30);if(foes.length){const f=foes[Math.floor(Math.random()*foes.length)],a=Math.random()*TAU;
+  S.attack={a,t:30*towerF(),n:3+Math.floor((f.lv||10)/4),max:3+Math.floor((f.lv||10)/4),id:f.id,owner:f.owner,name:f.name,sp:f.sp};if(quiet)resolveAttack();else{sfx('alarm');toast(`Invasion! ${f.owner} of ${f.name} is landing troops on your world. Strike the dropship with Bolt to thin their ranks; your troopers will defend.`,7000,()=>{H0.rotTarget=-Math.PI/2-a});tip('attack')}}}}
+function resolveAttack(){const A=S.attack;S.attack=null;if(!A)return;if(shielded(A.a)){if(!quiet){sfx('shield');toast(`Your shield stopped the invaders from ${A.name}. They flew home.`,4500)}return}
+ if(A.n<=0){if(!quiet){sfx('repelled');toast('You destroyed the whole invasion force before it landed!',4000)}addXP(60);return}
+ const T=H0.troops||[],D=armyPow(T.length)*1.2+(has('watchtower')?2:0)+1,At=A.n*1.4,win=Math.random()<winChance(D,At);let dead=[];
+ for(let k=T.length-1;k>=0;k--)if(Math.random()<(win?.15:.5))dead.push(T.splice(k,1)[0]);
+ if(win){const g=40+H0.level*4;earnGold(g);addXP(60);addRel(A.id,-10);if(!quiet){sfx('repelled');burstAt(A.a,20,40,['#ffd75e','#ffffff','#3d6fd0'],{sp:160,up:120,life:1.4});toast(`Your troopers drove off the invaders from ${A.name}! +${g} gold from what they left behind.${dead.length?` ${dead.map(p=>p.name).join(', ')} fell defending your world.`:''}`,6500)}}
+ else{const lost=Math.round(H0.gold*.25);H0.gold-=lost;let dmg=0;const c=segOf(A.a);for(let j=-3;j<=3&&dmg<2;j++){const q=S.seg[(c+j+N)%N];if(q.b&&!B[q.b].wonder&&!B[q.b].mega&&q.lv>1){q.lv--;dmg++}}
+  const cand=H0.pips.filter(p=>!p.great&&Math.abs(adiff(p.a,A.a))<.8),taken=cand.slice(0,Math.min(2,Math.max(0,H0.pips.length-3)));taken.forEach(p=>{H0.pips.splice(H0.pips.indexOf(p),1);H0.captives=H0.captives||{};(H0.captives[A.id]=H0.captives[A.id]||[]).push(p)});
+  if(!quiet){sfx('defeat');shake=.8;toast(`The invaders from ${A.name} broke through! They took ${lost} gold${dmg?`, damaged ${dmg} building${dmg>1?'s':''}`:''}${taken.length?` and carried off ${taken.map(p=>p.name).join(' and ')}`:''}.${taken.length?' Conquer their world to bring them home.':''}`,7500)}}}
+function invPlan(pl){const sh=sheetStart(`Invade ${pl.name}?`,`${pl.owner}'s world`),T=H0.troops||[],A=armyPow(T.length),D=defPow(pl),ch=Math.round(winChance(A,D)*100);
+ const p=document.createElement('p');p.textContent=`Your army: ${T.length} troopers (strength ${Math.round(A)}). Their defence: about ${Math.round(D)}. Chance of victory: about ${ch}%.`;sh.append(p);
+ const p2=document.createElement('p');p2.textContent=`If you win, ${pl.name} becomes a conquered world that pays you tribute every day, and some of its people join you. If you lose, many troopers fall and ${pl.owner} becomes hostile. Either way, other gods will trust you less${Object.keys(H0.ally||{}).length?', and your allies may leave you':''}.`;sh.append(p2);
+ const go=opt('Launch the invasion!',`<span class="ck">${T.length} troopers</span>`,`The fleet arrives in about ${30+30*(pl.sys||0)} seconds.`,'bad');go.onclick=()=>{H0.invasion={to:pl.id,name:pl.name,owner:pl.owner,sp:pl.sp,lv:pl.lv,sys:pl.sys||0,party:T.slice(),t:30+30*(pl.sys||0)};H0.troops=[];$('sheet').hidden=true;sfx('invadeLaunch');toast(`Your fleet of ${T.length} troopers is flying to ${pl.name}!`,4500);H0.flags.invaded=1};sh.append(go);
+ const no=opt('Not now','','');no.onclick=()=>openPlanet(pl);sh.append(no)}
+function resolveInvasion(){const v=H0.invasion;H0.invasion=null;const pl=ALLP().find(q=>q.id===v.to)||v,A=armyPow(v.party.length),D=defPow(pl),win=Math.random()<winChance(A,D),dead=[],back=[];
+ v.party.forEach(p=>(Math.random()<(win?Math.min(.5,.15*D/Math.max(1,A)):.6)?dead:back).push(p));H0.troops=(H0.troops||[]).concat(back);while(H0.troops.length>troopCap())troopHome(H0.troops.pop());
+ const others=ALLP().filter(q=>q.kind==='alien'&&q.id!==v.to&&!isConq(q.id));let broke=[];
+ if(win){H0.conq=H0.conq||{};H0.conq[v.to]={loy:70,t:Date.now()};H0.rel[v.to]=0;if(H0.ally)delete H0.ally[v.to];if(H0.trade)delete H0.trade[v.to];
+  others.forEach(q=>{addRel(q.id,-15);if(H0.ally&&H0.ally[q.id]&&Math.random()<.5){delete H0.ally[q.id];broke.push(q.owner)}});
+  const g=100+(pl.lv||10)*10;earnGold(g);addXP(150);const rec=[];for(let k=0;k<2;k++){const p=mkPip(Math.random()*TAU);p.sp=v.sp||'blob';p.hue=Math.floor(Math.random()*360);p.name=nameGen();H0.pips.push(p);rec.push(p.name)}
+  const cap=(H0.captives&&H0.captives[v.to])||[];cap.forEach(troopHome);if(H0.captives)delete H0.captives[v.to];H0.flags.conquer=1;
+  if(!quiet){sfx('victory');flash=.6;toast(`Victory! You conquered ${v.name}. +${g} gold, and ${rec.join(' and ')} joined your followers${cap.length?`. ${cap.map(p=>p.name).join(' and ')} came home free`:''}.${dead.length?` ${dead.length} trooper${dead.length>1?'s':''} fell.`:''}${broke.length?` ${broke.join(' and ')} ended your alliance.`:''}`,8000);tip('conquer')}}
+ else{H0.rel[v.to]=Math.min(rel(v.to),-60);others.forEach(q=>addRel(q.id,-8));if(!quiet){sfx('defeat');toast(`Defeat. ${v.owner} of ${v.name} held off your invasion. ${dead.length} trooper${dead.length!==1?'s':''} fell${back.length?`, and ${back.length} made it home`:''}. ${v.owner} is now hostile.`,8000)}}}
 const shielded=a=>WNC.ff||H0.seg.some((q,i)=>q.b==='shielddome'&&Math.abs(adiff(segA(i),a))<=SHR[q.lv]*TAU/N+.01);
 const towerF=()=>1+Math.min(1,sumB('watchtower',[0,.5,.75,1]));
 function updSpace(dt){
+ if(S===H0&&H0.invasion){H0.invasion.t-=dt;if(H0.invasion.t<=0)resolveInvasion()}
+ if(S===H0&&S.attack){S.attack.t-=dt;if(S.attack.t<=0)resolveAttack()}
  if(relic('shard'))earnGold(.2*dt);if(isCiv()&&hasTech('stellar'))earnGold(3*dt);if(has('museum'))addFaith((H0.relics||[]).length*sumB('museum',[0,1,2,3])/DAY*dt);
  if(H0.disc)for(const id in H0.disc){const d=H0.disc[id];if(d&&d.t!=null){d.t-=dt*(relic('chart')?2:1)*(WNC.fast?2:1)*(WNC.se?10:1);if(d.t<=0){H0.disc[id]='known';const pl=ALLP().find(q=>q.id===id);if(!quiet&&pl){sfx('probe');toast(`Your probe reached ${pl.name}! Open Space to see what it found.`,4500,()=>enterSpace())}tip('probe')}}}
  if(S.comet){S.comet.t-=dt;if(S.comet.t<=0)S.comet=null}
@@ -1223,7 +1286,8 @@ function dawn(){
  if(!S.raid&&((isCiv()&&(H0.era||0)>=4)||H0.level>=14)&&S.day>=8&&Math.random()<.03){if(WNC.ff){if(!quiet)toast('A flying saucer bounced off your force field!',3500)}else{S.raid={a:Math.random()*TAU,t:22*towerF(),hp:2};if(!quiet){toast('A flying saucer is hovering over your planet! Strike it twice with Bolt before it beams someone up.',5500,()=>{H0.rotTarget=-Math.PI/2-S.raid.a});sfx('ufo')}tip('raid')}}
  if(H0.trade)for(const id in H0.trade){if(!H0.trade[id])continue;const g=8+Math.floor(H0.level/2);H0.gold+=g;H0.stats.gold+=g;if(isCiv())H0.know+=5}
  if(S.day>=12&&H0.level>=8&&!S.ev&&!S.torn&&!S.storm&&Math.random()<.012){const k=Math.random()<.5?'quake':'tornado';if(!(k==='tornado'&&WNC.wc))startEvent(k)}
- {const rivals=ALLP().filter(pl=>pl.kind==='alien'&&known(pl)&&rel(pl.id)<-30);if(rivals.length&&S.day>=6&&!S.ev&&Math.random()<.04){const rv=rivals[Math.floor(Math.random()*rivals.length)];startEvent(Math.random()<.5?'locust':'fever');if(!quiet)toast(`The rival god ${rv.owner} of ${rv.name} is meddling with your world!`,4500)}}
+ if(S===H0)armyDawn();
+ {const rivals=ALLP().filter(pl=>pl.kind==='alien'&&known(pl)&&!isConq(pl.id)&&rel(pl.id)<-30);if(rivals.length&&S.day>=6&&!S.ev&&Math.random()<.04){const rv=rivals[Math.floor(Math.random()*rivals.length)];startEvent(Math.random()<.5?'locust':'fever');if(!quiet)toast(`The rival god ${rv.owner} of ${rv.name} is meddling with your world!`,4500)}}
  if(!H0.quest&&S.day>=3&&H0.level>=2&&Math.random()<.4)newQuest();
  if(S===H0)greatDawn();
  else if(H0.quest&&S.day>H0.quest.until){if(!quiet)toast(`${H0.quest.nm} needed help, but the time ran out.`,4000);addRel(H0.quest.id,-10);H0.quest=null}
@@ -1475,6 +1539,10 @@ const DRAW={
  hospital(l){const h=12+l*5;rc(-11,-h,22,h,'#f6f6f6');rc(-11,-h,22,1.6,'#cfd3da');rc(-1.6,-h+2,3.2,8,'#e0564a');rc(-4.4,-h+4.4,8.8,3.2,'#e0564a');for(let y=-h+12;y<-3;y+=4){rc(-9,y,3,2.4,WIN());rc(6,y,3,2.4,WIN())}rc(-2.5,-5,5,5,'#8fb3c9');if(l===3){ell(0,-h-1,6,1.2,'#9aa0aa');ctx.fillStyle='#fff';ctx.font='700 4px sans-serif';ctx.textAlign='center';ctx.fillText('H',0,-h)}},
  lab(l){const h=14+l*4;rc(-11,-h,22,h,'#9fc7e0');for(let x=-11;x<11;x+=4.4)ln(x,-h,x,0,'rgba(255,255,255,.5)',.6);for(let y=-h;y<0;y+=4)ln(-11,y,11,y,'rgba(255,255,255,.5)',.6);if(l===3)dome(0,-h,7,6,'#b8ecff');ln(8,-h,8,-h-8,'#9aa0aa',1);ell(8,-h-8,1.2,1.2,Math.sin(time*4)>0?'#ff5a5a':'#a33');rc(-2.5,-6,5,6,'#2b4a8a')},
  solar(l){const n=l+1;for(let k=0;k<n;k++){const x=-15+k*(30/n)+15/n,w=Math.min(6.5,15/n+1.5);ln(x,0,x,-5,'#777',1);ln(x-2,0,x,-4,'#777',.6);poly([[x-w,-3],[x+w,-9],[x+w,-6.6],[x-w,-.6]],'#c9ced6');poly([[x-w+.6,-3.1],[x+w-.6,-8.5],[x+w-.6,-6.8],[x-w+.6,-1.2]],'#2b4a8a');for(let j=1;j<4;j++){const t=j/4;ln(x-w+.6+t*(2*w-1.2),-3.1-t*5.4,x-w+.6+t*(2*w-1.2),-1.2-t*5.6,'#8fb3e0',.3)}ln(x-w+.6,-2.15,x+w-.6,-7.65,'#8fb3e0',.3)}},
+ barracks(l){if(l===1){for(let x=-16;x<=16;x+=2.6)poly([[x-1.2,0],[x-1.2,-9],[x,-10.6],[x+1.2,-9],[x+1.2,0]],'#8a5a36');rc(-9,-15,18,12,'#a0703f');tri(-10.5,-15,0,-21,10.5,-15,'#6b4330');rc(-2,-8,4,8,'#3a2416');ln(0,-21,0,-30,'#6b4a32',.7);tri(0,-30,5,-28.6,0,-27,'#3d6fd0')}
+  else if(l===2){rc(-15,-14,30,14,'#a7adb7');for(let x=-15;x<15;x+=3.4)rc(x,-16.4,2,2.4,'#a7adb7');for(const x of[-15,11])rc(x,-22,4.4,22,'#8d939d'),[0,1].forEach(k=>rc(x+k*2.6,-24,1.6,2,'#8d939d'));rc(-3,-9,6,9,'#3a2a20');dome(0,-9,3,2.4,'#3a2a20');ln(13,-24,13,-33,'#6b4a32',.7);tri(13,-33,18,-31.6,13,-30,'#3d6fd0');rc(-9,-11,2,3,'#2a2f3a');rc(7,-11,2,3,'#2a2f3a')}
+  else{rc(-16,-3,32,3,'#566079');dome(0,-3,15,13,'#9aa0aa');rc(-15,-3,30,1,'#8d99a6');rc(-6,-11,12,8,'#2a2f3a');ctx.save();ctx.translate(0,-18+Math.sin(time*1.6)*1.2);poly([[-9,0],[9,0],[5,-3.6],[-5,-3.6]],'#dfe3ea');ell(0,-3.6,3,1.8,'rgba(143,243,255,.8)');glow(-7,.6,1,'#ffb347',6);glow(7,.6,1,'#ffb347',6);ctx.restore();ln(12,-12,12,-24,'#9aa0aa',.8);ell(12,-25,1.2,1.2,Math.sin(time*4)>0?'#ff5a5a':'#5a2a2a')}
+  const n=Math.min(6,(H0&&H0.troops||[]).length);for(let k=0;k<n;k++){const x=-14+k*5.2+Math.sin(time*1.5)*2,st=Math.sin(time*6+k)>0?.6:0;rc(x-.5,-2.4,1,2.4,'#2a2f3a');ell(x,-4.6+st*.3,2,2.6,'#3d6fd0');dome(x,-6.6,1.9,1.5,'#8d99a6');ln(x+1.8,-1,x+2.2,-9,'#9aa0aa',.5)}},
  orchard(l){for(const x of[-9,0,9]){rc(x-1,-8,2,8,'#7a5230');ell(x,-12,5.5,5,'#4f9e3a');ell(x-2,-13,1.2,1.2,'#e0564a');ell(x+2,-11,1.2,1.2,'#e0564a');if(l>1)ell(x,-15,1.1,1.1,'#ffb347')}if(l>2)rc(-13,-2,26,2,'#a77a4a')},
  beefarm(l){for(let k=0;k<l+1;k++){const x=-10+k*7;rc(x-3,-8,6,8,'#f2c14e');rc(x-3,-5,6,1,'#c9952a');rc(x-3.6,-9.5,7.2,1.6,'#e8e2d0')}for(let k=0;k<4;k++){const an=time*3+k*1.7;ell(Math.cos(an)*10,-16+Math.sin(an*1.3)*4,1,1,'#2a2a30');ell(Math.cos(an)*10,-16.6+Math.sin(an*1.3)*4,1,.6,'rgba(255,255,255,.8)')}},
  greenhouse(l){const h=10+l*3;ctx.globalAlpha=.75;rc(-13,-h,26,h,'#cdeee0');tri(-14,-h,0,-h-6-l,14,-h,'#bfe6d4');ctx.globalAlpha=1;for(let x=-13;x<=13;x+=6.5)ln(x,0,x,-h,'#8d99a6',.7);for(let k=0;k<4;k++)ell(-9+k*6,-3,2.4,2.4,'#4f9e3a');if(l>2)ell(0,-h-3,2,2,'#8ff3ff')},
@@ -1640,10 +1708,20 @@ function drawVolcano(s,i){BRl=(R-1)/K;const v=s.hv,h=htPx(v),w=terrW(v)*1.05,act
  ctx.restore();ell(0,-h*.92,w*.11,2.2,`rgba(255,${act?150:110},50,${.6+.4*gl})`);
  smoke(0,-h-1,LOWFX?3:5,`rgba(${act?90:120},${act?80:115},${act?80:115},.5)`);if(act&&!LOWFX)smoke(4,-h-2,4,'rgba(70,60,60,.55)')}
 const TC=new WeakMap();
-function drawFall(s,i,sd){BRl=(R-1)/K;const v=s.hv,h=htPx(v),e=EXT.get(s),w=e?(sd<0?e[0]:e[1]):terrW(v),edge=R*Math.PI/N/K,x0=w*.28,fz=seasonNow()===3||S.trait==='frozen';
- const pts=[];for(let k=0;k<=12;k++){const x=x0+(Math.max(edge,w*.9)-x0)*k/12;pts.push([sd*x,-h*Math.pow(Math.max(0,1-x/w),1.15)])}
- bLine(pts,fz?'#e6f2fb':'rgba(140,205,250,.95)',3.2);if(!fz){bLine(pts,'rgba(255,255,255,.55)',1.2);const t=(time*1.6+i*.3)%1,k=Math.floor(t*12),p=pts[k];bAt(p[0],p[1],()=>ell(0,0,1.6,1.6,'#ffffff'));
-  const b=pts[pts.length-1];bAt(b[0],b[1],()=>{ell(0,0,5,2.4,'rgba(255,255,255,.55)');if(curL>.55&&!LOWFX)['rgba(255,90,90,.35)','rgba(255,230,90,.35)','rgba(90,160,255,.35)'].forEach((c,j)=>{ctx.strokeStyle=c;ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,6-j*1.2,Math.PI,TAU);ctx.stroke()})})}}
+function drawFall(s,i,sd){BRl=(R-1)/K;const v=s.hv,h=htPx(v),e=EXT.get(s),w=e?(sd<0?e[0]:e[1]):terrW(v),edge=R*Math.PI/N/K,x0=w*.26,fz=seasonNow()===3||S.trait==='frozen',n=16;
+ const ru=S._runOf&&S._runOf[i],rk=ru?ru.mem.indexOf(i):-1;
+ const P=[];for(let k=0;k<=n;k++){const x=x0+(Math.max(edge,w*.92)-x0)*k/n;let y=h*Math.pow(Math.max(0,1-x/w),1.15);if(ru&&rk>=0)y=Math.max(y,runY(ru,ru.xs[rk]+sd*x));P.push([sd*x,-y])}
+ const NR=P.map((p,k)=>{const a=P[Math.max(0,k-1)],b=P[Math.min(n,k+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]}),hw=k=>1.4+3.4*Math.pow(k/n,.8);
+ const band=(f,o=0)=>{const L=[],Rr=[];P.forEach((p,k)=>{const w2=hw(k)*f,c=o*hw(k);L.push([p[0]+NR[k][0]*(c+w2),p[1]+NR[k][1]*(c+w2)]);Rr.push([p[0]+NR[k][0]*(c-w2),p[1]+NR[k][1]*(c-w2)])});return L.concat(Rr.reverse())};
+ const lane=(o,a,b)=>{const out=[];for(let k=Math.max(0,a);k<=Math.min(n,b);k++){const c=o*hw(k);out.push([P[k][0]+NR[k][0]*c,P[k][1]+NR[k][1]*c])}return out};
+ if(fz){bFill(band(1),'#d6e8f6');bFill(band(.55),'#eef6fd');bLine(lane(.35,0,n),'rgba(255,255,255,.9)',.7);const b=P[n];bAt(b[0],b[1],()=>{for(let j=-2;j<=2;j++)tri(j*2-.8,-1,j*2,2+Math.abs(j%2)*1.4,j*2+.8,-1,'#eef6fd');ell(0,0,5.5,2,'#e6f2fb')});return}
+ bFill(band(1),'rgba(96,170,232,.97)');bFill(band(.62,-.1),'rgba(150,210,250,.95)');bFill(band(.22,.25),'rgba(220,242,255,.9)');
+ const lanes=LOWFX?[-.45,.4]:[-.6,-.2,.2,.6];lanes.forEach((o,j)=>{for(let m=0;m<2;m++){const t=(time*(1+.15*j)+m*.5+j*.27+i*.13)%1,a=Math.floor(t*n);bLine(lane(o,a,a+2+(j%2)),'rgba(255,255,255,.85)',.7)}});
+ const t0=P[0];bAt(t0[0],t0[1],()=>ell(0,0,2.2,1.1,'rgba(255,255,255,.85)'));
+ const b=P[n];bAt(b[0],b[1],()=>{for(let j=0;j<(LOWFX?2:3);j++){const ph=(time*.45+j/3+i*.21)%1;ell(-sd*(j-1)*2.6,-2-ph*11,2+ph*5,1.4+ph*3.2,`rgba(255,255,255,${(.42*(1-ph)).toFixed(3)})`)}
+  for(let j=0;j<4;j++){const r=2.2+j*1.2+Math.sin(time*5+j*1.7+i)*.6;ell((j-1.5)*2.3,-.4,r,r*.5,'rgba(255,255,255,.72)')}
+  if(!LOWFX)for(let j=0;j<3;j++){const ph=(time*1.6+j/3+i*.4)%1;ell((j-1)*4+Math.sin(j*9)*1.5,-1-Math.sin(ph*Math.PI)*5,.7,.7,`rgba(255,255,255,${(.9*(1-ph)).toFixed(3)})`)}
+  if(curL>.55&&!LOWFX)['rgba(255,90,90,.32)','rgba(255,170,60,.3)','rgba(255,230,90,.3)','rgba(110,210,120,.28)','rgba(90,160,255,.3)','rgba(170,110,240,.28)'].forEach((c,j)=>{ctx.strokeStyle=c;ctx.lineWidth=.9;ctx.beginPath();ctx.arc(0,-1,9.5-j*.9,Math.PI*1.05,Math.PI*1.95);ctx.stroke()})})}
 function drawRaisedCached(s,i){const v=s.hv;if(s.vol||inMini||Math.abs(v-hOf(s))>.001||!document.createElement){drawRaised(s,i);return}
  BRl=(R-1)/K;const[wl,wr]=sideExt(i,v),h=htPx(v),sc=K*(dpr||1),key=[Math.round(R*8),N,v,S.pal,seasonNow(),LOWFX?1:0,s.mine?1:0,curL<.35?1:0,dpr,Math.round(wl*10),Math.round(wr*10)].join('|');
  let e=TC.get(s);
@@ -1963,6 +2041,10 @@ function drawWorld(L,sa){
  if(S.storm){const[x,y]=toScreen(S.storm.a,R*1.5);stormCloud(x,y,K*1.1)}
  if(S.torn){const T=S.torn;upright(T.a,R+terrH(T.a)*K,()=>{for(let k=0;k<11;k++){const w=3+k*2.4,x=Math.sin(time*5+k*.7)*k*.7;ell(x,-k*8,w,2.2+k*.25,`rgba(${150-k*4},${150-k*4},${165-k*3},${.62-k*.03})`);if(k%3===0)ell(x+Math.cos(time*9+k)*w,-k*8,1.2,1.2,'#6b4330')}})}
  if(S===H0&&DIST.length&&SET.life&&!inMini)for(const d of DIST){const n=S.seg.length,len=((d.i1-d.i0+n)%n)+1,a0=segA(d.i0)-TAU/n/2+S.rot;ctx.strokeStyle=DNAME[d.c][1];ctx.globalAlpha=.55;ctx.lineWidth=2.2*K;ctx.beginPath();ctx.arc(cx,cy,R-4*K,a0,a0+len*TAU/n);ctx.stroke();ctx.globalAlpha=1}
+ if(S===H0&&S.attack){const A=S.attack,f=Math.max(0,Math.min(1,1-A.t/(30*towerF()))),[x,y]=toScreen(A.a,R*(1.75-.4*f)+Math.sin(time*2)*3*K),ang=A.a+S.rot+Math.PI/2,s2=K*1.4;
+  ctx.save();ctx.translate(x,y);ctx.rotate(ang);poly([[-16*s2,0],[16*s2,0],[10*s2,-6*s2],[-10*s2,-6*s2]],'#7a2a2a');rc(-12*s2,0,24*s2,2.4*s2,'#4a1a1a');ell(0,-6*s2,6*s2,2.6*s2,'rgba(255,120,120,.8)');for(const sx of[-11,0,11])glow(sx*s2,3*s2,1.6*s2,'#ffb347',10);
+   for(let k=0;k<Math.min(8,A.n);k++)ell((-9+k*2.6)*s2,-2.6*s2,.8*s2,.8*s2,'#9bff9b');ctx.restore();
+  if(A.t<8){const[gx,gy]=toScreen(A.a,R+terrH(A.a)*K);ctx.globalAlpha=.25+.1*Math.sin(time*9);ctx.fillStyle='#ff9e7a';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(gx-18*K,gy);ctx.lineTo(gx+18*K,gy);ctx.closePath();ctx.fill();ctx.globalAlpha=1}}
  if(S===H0&&S.raid){const r=S.raid,[x,y]=toScreen(r.a,R*1.55+Math.sin(time*2)*4*K),[gx,gy]=toScreen(r.a,R),s2=K*1.3,ang=r.a+S.rot+Math.PI/2;
   if(r.t<7){ctx.save();ctx.globalAlpha=.25+.15*Math.sin(time*10);ctx.fillStyle='#9bff9b';ctx.beginPath();const px=Math.cos(ang)*10*s2,py=Math.sin(ang)*10*s2;ctx.moveTo(x-px*.5,y-py*.5);ctx.lineTo(x+px*.5,y+py*.5);ctx.lineTo(gx+px*1.6,gy+py*1.6);ctx.lineTo(gx-px*1.6,gy-py*1.6);ctx.closePath();ctx.fill();ctx.restore()}
   ctx.save();ctx.translate(x,y);ctx.rotate(ang);ell(0,0,16*s2,5*s2,'#b8c0cc');ell(0,1.6*s2,16*s2,2.4*s2,'#8a92a0');dome(0,-2*s2,7*s2,6*s2,'rgba(160,240,200,.8)');for(let k=-2;k<=2;k++)ell(k*6*s2,1*s2,1.2*s2,1.2*s2,Math.sin(time*8+k)>0?'#ffd75e':'#ff5a5a');ctx.restore()}
@@ -2017,13 +2099,13 @@ function drawSpace(){
    else{const pal=PAL[pl.pal];if(pl.kind==='gas'){ell(x,y,r,r,pal.mid);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.clip();for(let k=-3;k<=3;k++)rc(x-r,y+k*r*.28,r*2,r*.13,k%2?pal.lush:pal.dry);ctx.restore()}
     else if(pl.kind==='ice'){ell(x,y,r,r,'#dfeefa');ell(x-r*.3,y-r*.3,r*.35,r*.25,'#ffffff');ell(x+r*.3,y+r*.2,r*.25,r*.2,'#bcd8ef')}
     else{ell(x,y,r,r,pal.lay[0]);for(let k=0;k<4;k++){const aa=-Math.PI/2+(k-1.5)*.35;rc(x+Math.cos(aa)*r*.9-1,y+Math.sin(aa)*r*.9-5,2,6,'#e8e2d0')}if(H0.expl&&H0.expl[pl.id])ell(x,y,r*.3,r*.3,'rgba(255,255,255,.15)');else glow(x,y,2,'#ffd75e',10)}}
-   const st=!kn?(pr?'Probe on its way':'Send a probe'):pl.kind==='alien'?`${relName(rel(pl.id))} · ${SPN[pl.sp]}`:H0.expl&&H0.expl[pl.id]?'Explored':pl.kind==='ruins'?'Ancient ruins!':pl.kind==='gas'?'Gas giant':'Ice world';
+   const st=!kn?(pr?'Probe on its way':'Send a probe'):pl.kind==='alien'?`${relLabel(pl.id)} · ${SPN[pl.sp]}`:H0.expl&&H0.expl[pl.id]?'Explored':pl.kind==='ruins'?'Ancient ruins!':pl.kind==='gas'?'Gas giant':'Ice world';
    label(x,y+r+(COMPACT?8:20),kn?pl.name:'Unknown',st,kn?'#ffd75e':'#9aa3c7');spaceBodies.push({x,y,r:r+(COMPACT?10:22),fp:pl})});
   if(H0.exp){const t=Math.max(0,H0.exp.end-Date.now());label(ccx,top+(COMPACT?12:20),'Expedition',`${H0.exp.name}: back in ${fmtDur(t)}`,'#9be06a')}
   drawLabels();ctx.restore();drawParts();return}
  NEIGH.forEach((nb,i)=>{const an=-Math.PI/2+i/NEIGH.length*TAU+Math.PI/NEIGH.length,x=ccx+Math.cos(an)*rx,y=ccy+Math.sin(an)*ry,r=hr*(COMPACT?.6:.55),w=nbWorld(nb);
   miniWorld('n_'+nb.id,w,x,y,r,sa,1.2);const ok=visitReady(nb),qh=H0.quest&&H0.quest.id===nb.id;if(qh){ctx.strokeStyle=`rgba(255,158,181,${.5+.5*Math.sin(time*4)})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,r+6,0,TAU);ctx.stroke()}
-  label(x,y+r+(COMPACT?8:20),COMPACT&&qh?nb.name+' !':nb.name,qh?`Needs help: ${H0.quest.n} ${H0.quest.u}`:`${relName(rel(nb.id))} · `+(ok?'Ready to visit':`Again in ${minsLeft(nb)} min`),qh?'#ff9eb5':ok?'#ffd75e':'#9aa3c7');spaceBodies.push({x,y,r:r+(COMPACT?10:22),fp:Object.assign({kind:'alien',sys:0},nb)})});
+  label(x,y+r+(COMPACT?8:20),COMPACT&&qh?nb.name+' !':nb.name,qh?`Needs help: ${H0.quest.n} ${H0.quest.u}`:`${relLabel(nb.id)} · `+(ok?'Ready to visit':`Again in ${minsLeft(nb)} min`),qh?'#ff9eb5':ok?'#ffd75e':'#9aa3c7');spaceBodies.push({x,y,r:r+(COMPACT?10:22),fp:Object.assign({kind:'alien',sys:0},nb)})});
  if(isCiv())UNCH.forEach((u,i)=>{const an=-Math.PI/2+i/UNCH.length*TAU,x=ccx+Math.cos(an)*rx2,y=ccy+Math.sin(an)*ry2,r=hr*.48,c=H0.colonies.find(q=>q.id===u.id);
   const key=c?`col_${u.id}_${c.lv}_${Math.min(24,c.pop)}`:'bar_'+u.id;if(!nbWorlds[key])nbWorlds[key]=c?nbApply(genColony(c),'col_'+u.id):genBarren(u);const w=nbWorlds[key];w.t=H0.t;w.rot+=.0005;
   miniWorld(key,w,x,y,r,sa,1.5);
@@ -2090,7 +2172,7 @@ function hud(dt){if((hudT-=dt)>0)return;hudT=.2;measureUI();const h=H0;
  $('vF').textContent=`${fmt(h.faith)}/${fmt(maxF())}`;$('fB').style.width=Math.min(100,h.faith/maxF()*100)+'%';
  $('vG').textContent=fmt(h.gold);$('vP').textContent=`${h.pips.length}/${cap()}`;$('vFood').textContent=`${Math.floor(h.food)}/${foodCap()}`;$('vK').textContent=fmt(h.know);
  const tod=S.t<.2||S.t>.85?'night':S.t<.35?'morning':S.t<.62?'midday':'evening';$('kP').hidden=!isCiv();$('civB').hidden=!isCiv();{const se=seasonNow();$('vD').textContent=space?'Space':visiting?'Visiting':COMPACT?`D${h.day} ${['Spr','Sum','Aut','Win'][se]}`:`Day ${h.day} · ${festNow()?SEAS[se].f:SEAS[se].n}`}
- const g=curGoal();$('goal').innerHTML='';const b=document.createElement('small');b.textContent=g?(isCiv()?`Goal · ${ERAS[h.era]}`:'Goal'):'All goals done';$('goal').append(b,document.createTextNode(g?`${g[1]} (+${g[3]} XP)`:'Your civilisation is thriving. Keep tending it.'));
+ const g=curGoal();$('goal').innerHTML='';const b=document.createElement('small');b.textContent=g?(isCiv()?`Goal · ${ERAS[h.era]}`:'Goal'):'All goals done';const gt=document.createElement('span');gt.className='gt';gt.textContent=g?`${g[1]} (+${g[3]} XP)`:'Your civilisation is thriving. Keep tending it.';$('goal').append(b,gt);if((SET.goalBar||'show')==='small'&&!$('goal').classList.contains('open'))b.textContent='🎯 Goal ▸';
  let hint;
  if(visiting&&P[tool])hint=`${P[tool].name} on ${visiting.nb.name}: ${P[tool].desc(tier(tool))} Tap Powers, then Close, to go back to cheering.`;
  else if(visiting){const r=visitReady(visiting.nb);hint=visiting.cheers>0?`Tap followers to cheer them up (${visiting.cheers} left).`:r?'All cheered! Return home when ready.':`Already visited. Come back in ${minsLeft(visiting.nb)} min.`}
@@ -2170,6 +2252,10 @@ function openInfo(i){H0.flags.infoOpened=1;const s=H0.seg[i],k=s.b,v=B[k],max=v.
  if(isCiv()){const pr=document.createElement('p');pr.innerHTML=roadLinked(H0,i)?`<span class="ck">On a road: works ${Math.round(RBON[rTier(H0.era)]*100)}% better.</span>`:`<span class="lock">Not on a road. Lay road on or next to this plot (Build → Roads) for +${Math.round(RBON[rTier(H0.era)]*100)}%.</span>`;sh.append(pr)}
  const jobOf={shrine:'pray',spring:'rest',hospital:'rest',library:'study',lab:'study',workshop:'work',factory:'work',highrise:'work'}[k];
  if(jobOf){const o=occ(jobOf)[i]||0;const p1=document.createElement('p');p1.textContent=`${o} of ${slots(s)} spots in use. Tap a follower and choose ${({pray:'Pray',rest:'Rest',study:'Study',work:'Work'})[jobOf]} to send them here.`;sh.append(p1)}
+ if(k==='barracks'){const T=H0.troops||[],cap=troopCap(),g=10+H0.level,p2=document.createElement('p');p2.textContent=`Troopers: ${T.length} of ${cap}${T.length?` (${T.map(p=>p.name).join(', ')})`:''}. Each eats 2 food a day and doesn't farm. Army strength ${Math.round(armyPow(T.length))}.${H0.invasion?` A fleet is on its way to ${H0.invasion.name}.`:''}`;sh.append(p2);
+  const t1=opt('Train a trooper',`<span class="cf">${g} gold</span>`,'A rested adult follower joins the army.','up');t1.disabled=T.length>=cap||H0.gold<g;t1.onclick=()=>{if(trainTroop())openInfo(i)};sh.append(t1);
+  if(T.length){const d1=opt('Send one trooper home','','They go back to farming.');d1.onclick=()=>{disband(false);openInfo(i)};sh.append(d1);const d2=opt('Disband the army','',`All ${T.length} go back home.`);d2.onclick=()=>{disband(true);openInfo(i)};sh.append(d2)}
+  const p3=document.createElement('p');p3.textContent='To invade, open Space, tap an alien world and choose Invade.';sh.append(p3)}
  if(k==='launch'){const rk=H0.rocket,disc=[1,1,.75,.5][s.lv]*(hasImp(s,'fuel')?.75:1),cg=Math.round(1000*disc),ck=Math.round(300*disc);
   if(!rk){const b=opt('Build a colony rocket',`${gTxt(cg)} · <span class="ckn">${ck} knowledge</span>`,'Takes about a minute. When it launches, 4 followers leave to found a colony.','up');b.disabled=H0.gold<cg||H0.know<ck;
    b.onclick=()=>{H0.gold-=cg;H0.know-=ck;H0.rocket={t:60};sfx('rocketbuild');toast('Rocket construction started!');openInfo(i)};sh.append(b)}
@@ -2245,7 +2331,7 @@ function paintRoad(a,add){const i=segOf(a),q=H0.seg[i];if(!q||ptr&&ptr.last===i)
   H0.gold-=cost;q.road=1;q.c=0;if(q.tree){q.tree=false;earnGold(4)}H0.flags.roads=(H0.flags.roads||0)+1;sfx('road',90);burstAt(segA(i),2,6,['#c9b48a','#a8916a'],{sp:40,up:40});addXP(.5)}
  else if(q.road){q.road=0;sfx('unroad',120)}}
 function place(a){const i=segOf(a),s=H0.seg[i];
- if(s.riv&&pend.kind==='b'){toast('A river runs here. Fill it in with Terraform → River first.');return}
+ if(s.riv&&pend.kind==='b'){toast('A river runs here. Tap it with Terraform (or with your finger) to fill it in first.');return}
  if(hOf(s)<0||hOf(s)>=3){toast(hOf(s)<0?'You can\'t build on water. Pick dry land.':'Too steep: you can\'t build on a mountain. Hills and big hills are fine.');return}
  if(pend.kind==='d'){const v=D[pend.key];if(s.rock||s.b||s.d){toast('Pick an open plot.');return}
   if(pend.gift){if(!(H0.inv[pend.key]>0))return;H0.inv[pend.key]--}else{if(H0.gold<v.cost){toast('Not enough gold.');return}H0.gold-=v.cost}sfx('deco');burstAt(segA(i),6,14,['#ffffff','#ffd75e','#9be06a'],{sp:70,up:80});s.d=pend.key;H0.flags.deco=1;addXP(2);float(segA(i),v.name+'!','#ffffff');setTool('hand');return}
@@ -2278,7 +2364,7 @@ function startVisit(nb){setTool('hand');space=false;$('zoomc').hidden=false;$('s
  setS(worldFor(nb));zoom=.55;floats.length=fx.length=drops.length=0;
  $('bar').hidden=true;$('vbar').hidden=false;$('vname').textContent=COMPACT?nb.name:`${nb.name} · ${nb.owner}'s planet`;setVbar();
  H0.flags.visit=1;if(r){addFaith(10);addXP(5);toast(`Welcome to ${nb.name}! +10 faith for visiting.`)}hudT=0}
-function cheer(p){if(visiting)addRel(visiting.nb.id,2);if(!visiting)return;if(visiting.cheers<=0){toast(visitReady(visiting.nb)?'You have cheered everyone you can here.':`Come back in ${minsLeft(visiting.nb)} min.`);return}
+function cheer(p){if(visiting){addRel(visiting.nb.id,2);if(isConq(visiting.nb.id))H0.conq[visiting.nb.id].loy=Math.min(100,H0.conq[visiting.nb.id].loy+6)}if(!visiting)return;if(visiting.cheers<=0){toast(visitReady(visiting.nb)?'You have cheered everyone you can here.':`Come back in ${minsLeft(visiting.nb)} min.`);return}
  if(p.wor>0)return;visiting.cheers--;p.wor=2;sfx('cheer');burstAt(p.a,16,12,['#ff9eb5','#f2c14e','#ffffff'],{sp:60,up:80,g:60});earnGold(3);addFaith(2);addXP(3);float(p.a,'♥ +3 gold','#ff9eb5');
  if(visiting.cheers===0){H0.visits[visiting.nb.id]=Date.now();toast(`${visiting.nb.owner}'s followers loved your visit!`)}hudT=0}
 function endVisit(){if(!visiting)return;nbSave();if(P[tool])setTool('hand');const sec=Math.min(900,(Date.now()-visiting.start)/1000);if(visiting.cheers<5)H0.visits[visiting.nb.id]=H0.visits[visiting.nb.id]||Date.now();visiting=null;
@@ -2297,7 +2383,10 @@ function coach(){const c=$('coach');let txt=null,ok=false,el=null,lab='';
  if(ok){const b=document.createElement('button');b.textContent=H0.tut===TUT.length-1&&lab.startsWith('Tutorial')?'Start playing':lab.startsWith('Tutorial')?'Next':'Got it';
   b.onclick=()=>{if(lab.startsWith('Tutorial')){H0.tut++;if(H0.tut>=TUT.length)H0.tutManual=false}else tipQ.shift();lastCoach='';coach()};row.append(b)}}
 function openRealm(){if(space||visiting)return;sfx('ui');const sh=sheetStart('Your realm',isCiv()?`${ERAS[H0.era]} · level ${H0.level}`:`Level ${H0.level}`);const h3=t=>{const h=document.createElement('h3');h.textContent=t;sh.append(h)},para=t=>{const p=document.createElement('p');p.textContent=t;sh.append(p)};
+ {const g=curGoal();const gb=opt(g?`Goal: ${g[1]}`:'All goals done',g?`<span class="ck">+${g[3]} XP</span>`:'',g?'Your current goal.':'Your world is thriving.');gb.disabled=true;sh.append(gb)}
  const r=opt('Followers roster',`<span class="ck">${H0.pips.length}</span>`,'See everyone: jobs, traits, moods and families.','up');r.onclick=openRoster;sh.append(r);
+ if(has('barracks')||H0.conq||H0.invasion){h3('Army');const T=H0.troops||[];const ab=opt(`${T.length} of ${troopCap()} troopers`,`<span class="ck">Strength ${Math.round(armyPow(T.length))}</span>`,H0.invasion?`Fleet arriving at ${H0.invasion.name} in ${Math.ceil(H0.invasion.t)} s.`:'Tap your Barracks to train troops.');ab.disabled=true;sh.append(ab);
+  for(const id in H0.conq||{}){const pl=ALLP().find(q=>q.id===id);if(!pl)continue;const b=opt(`${pl.name} (conquered)`,`<span class="ck">Loyalty ${Math.round(H0.conq[id].loy)}%</span>`,`Tribute ${H0.conq[id].loy>20?'flowing':'stopped'}. Tap to manage.`);b.onclick=()=>openPlanet(pl);sh.append(b)}}
  h3('Path');if(!pathOpen())para(isCiv()?'Reach the Medieval era to choose a path for your people.':'Reach level 12 to choose a path for your people.');
  else for(const[k,v]of Object.entries(PATHS)){const cur=H0.path===k,b=opt(v[0],cur?'<span class="ck">Chosen</span>':H0.path?'<span class="cf">1000 gold</span>':'<span class="ck">Free</span>',isCiv()||k!=='tech'?v[1]:'+20% gold',cur?'up':'');b.disabled=cur||(H0.path&&H0.gold<1000);b.onclick=()=>{if(H0.path)H0.gold-=1000;H0.path=k;H0.flags.path=1;sfx('path');calcMul();toast(`Your people follow the ${v[0]}.`,3500);openRealm()};sh.append(b)}
  h3('Great people');const gp=H0.pips.filter(p=>p.great);if(!gp.length)para('Now and then a follower rises to greatness at dawn. Great people give a bonus while they live (more of them as you level up).');
@@ -2328,12 +2417,17 @@ function openPlanet(pl){const kn=known(pl),d=H0.disc&&H0.disc[pl.id],probing=d&&
  if(!kn){const cg=100*sysI,ck=isCiv()?50*sysI:0,p=document.createElement('p');p.textContent=probing?`Your probe arrives in about ${Math.ceil(d.t/(relic('chart')?2:1))} seconds.`:'Send a probe to find out what this world holds: alien people, ancient ruins, or treasure.';sh.append(p);
   if(!probing){const b=opt('Send a probe',`<span class="cf">${cg} gold${ck?`, ${ck} knowledge`:''}</span>`,`Arrives in about ${60*sysI} seconds.`,'up');b.disabled=H0.gold<cg||(H0.know||0)<ck;b.onclick=()=>{H0.gold-=cg;if(ck)H0.know-=ck;H0.disc=H0.disc||{};H0.disc[pl.id]={t:60*sysI};sfx('probelaunch');toast(`Probe launched toward the unknown world.`,3000);setTool('hand')};sh.append(b)}
   closeRow(sh);return}
- if(pl.kind==='alien'){const r=rel(pl.id),p=document.createElement('p');p.textContent=`${pl.owner} is ${relName(r).toLowerCase()} toward you. ${r>=70?'As allies they help when disasters strike.':r>=30?'You can trade with them every day.':r<-30?'Rivals sometimes meddle with your world. Gifts and help mend things.':'Gifts and helping them make them friendlier.'}`;sh.append(p);
+ if(pl.kind==='alien'){const r=rel(pl.id),p=document.createElement('p');p.textContent=isConq(pl.id)?`${pl.owner}'s world is under your rule.`:`${pl.owner} is ${relName(r).toLowerCase()} toward you. ${r>=70?'As allies they help when disasters strike.':r>=30?'You can trade with them every day.':r<-30?'Rivals sometimes meddle with your world. Gifts and help mend things.':'Gifts and helping them make them friendlier.'}`;sh.append(p);
   const m=document.createElement('div');m.innerHTML=`<div class="meter"><span>Relations</span><i><i style="width:${Math.round((r+100)/2)}%;background:${r>=30?'#9be06a':r>=0?'#ffd75e':'#ff9e7a'}"></i></i></div>`;sh.append(m);
   const ok=visitReady(pl),v=opt('Visit',ok?'<span class="ck">+10 faith</span>':`<span class="lock">${minsLeft(pl)} min</span>`,'Fly there, cheer their followers or use your powers.','up');v.onclick=()=>{$('sheet').hidden=true;space=false;$('sbar').hidden=true;startVisit(pl);zoom=.3};sh.append(v);
   const gc=40+H0.level*5,g=opt('Send a gift',`<span class="cf">${gc} gold</span>`,'Improves relations.');g.disabled=H0.gold<gc;g.onclick=()=>{H0.gold-=gc;addRel(pl.id,12);sfx('gift');toast(`${pl.owner} loved your gift.`,2500);openPlanet(pl)};sh.append(g);
   if(r>=30){const on=H0.trade&&H0.trade[pl.id],t=opt(on?'Trade deal active':'Sign a trade deal','',on?`Every dawn you receive ${8+Math.floor(H0.level/2)} gold${isCiv()?' and 5 knowledge':''}.`:'Daily gold from trade with them.');t.disabled=!!on;t.onclick=()=>{H0.trade=H0.trade||{};H0.trade[pl.id]=1;sfx('treaty');H0.flags.trade=1;openPlanet(pl)};sh.append(t)}
-  if(r>=70){const on=H0.ally&&H0.ally[pl.id],a=opt(on?'Alliance active':'Form an alliance','',on?'They help when disasters strike.':'Allies help you during disasters.');a.disabled=!!on;a.onclick=()=>{H0.ally=H0.ally||{};H0.ally[pl.id]=1;sfx('treaty');H0.flags.ally=1;toast(`You are now allies with ${pl.owner} of ${pl.name}!`,3500);openPlanet(pl)};sh.append(a)}}
+  if(r>=70){const on=H0.ally&&H0.ally[pl.id],a=opt(on?'Alliance active':'Form an alliance','',on?'They help when disasters strike.':'Allies help you during disasters.');a.disabled=!!on;a.onclick=()=>{H0.ally=H0.ally||{};H0.ally[pl.id]=1;sfx('treaty');H0.flags.ally=1;toast(`You are now allies with ${pl.owner} of ${pl.name}!`,3500);openPlanet(pl)};sh.append(a)}
+  if(isConq(pl.id)){const c=H0.conq[pl.id],q=document.createElement('p');q.textContent=`You conquered this world. Loyalty ${Math.round(c.loy)}%: ${c.loy>20?`it pays you ${15+(pl.lv||10)} gold${isCiv()?' and 10 knowledge':''} every dawn`:'too low to pay tribute'}. Loyalty drops a little each day; visit and cheer, or send aid. At 0% it rebels unless you have 3+ troopers at home.`;sh.append(q);
+   const ac=50+H0.level*5,ad=opt('Send aid',`<span class="cf">${ac} gold</span>`,'+25 loyalty');ad.disabled=H0.gold<ac||c.loy>=100;ad.onclick=()=>{H0.gold-=ac;c.loy=Math.min(100,c.loy+25);sfx('gift');openPlanet(pl)};sh.append(ad);
+   const fr=opt('Set them free','','They become an independent, neutral world.');fr.onclick=()=>{delete H0.conq[pl.id];H0.rel[pl.id]=20;ALLP().forEach(o=>{if(o.kind==='alien'&&o.id!==pl.id)addRel(o.id,5)});toast(`You set ${pl.name} free. Other gods respect that.`,4000);openPlanet(pl)};sh.append(fr)}
+  else{const T=H0.troops||[],iv=opt(H0.invasion?`Fleet on its way to ${H0.invasion.name}`:'Invade',has('barracks')?`<span class="ck">${T.length} troopers</span>`:'<span class="lock">Needs Barracks</span>',has('barracks')?(T.length<3?'Train at least 3 troopers at your Barracks first.':`Chance of victory about ${Math.round(winChance(armyPow(T.length),defPow(pl))*100)}%.`):'Build Barracks to train an army.','bad');
+   iv.disabled=!has('barracks')||T.length<3||!!H0.invasion;iv.onclick=()=>invPlan(pl);sh.append(iv)}}
  else{const done=H0.expl&&H0.expl[pl.id],p=document.createElement('p');p.textContent=done?'You have already explored this world.':pl.kind==='ruins'?'Crumbling ruins of an ancient people. Explore them to find relics.':pl.kind==='gas'?'A swirling giant. Scoop its rich gases for gold.':'Glittering ice. Its crystals hold ancient knowledge.';sh.append(p);
   if(!done){const e=opt('Explore','<span class="ck">Once</span>','Claim what this world holds.','up');e.onclick=()=>exploreFar(pl);sh.append(e)}}
  const exT=[1,2,3,4][sysI],ex=opt(H0.exp?'An expedition is already away':'Send an expedition',`<span class="ck">${exT} h</span>`,H0.exp?`Back in ${fmtDur(H0.exp.end-Date.now())}.`:'3 rested followers travel there in real time and come back with treasure, relics, alien friends... or not at all.');
@@ -2358,7 +2452,7 @@ function enterSpace(){sfx('space');H0.sys=0;setSys(0);camZT=1;$('zoomc').hidden=
 function exitSpace(){if(!space)return;sfx('space');$('zoomc').hidden=false;space=false;zoom=.5;ptr=null;$('bar').hidden=false;$('sbar').hidden=true;setTool('hand')}
 function spaceTap(x,y){for(const b of spaceBodies.slice().reverse()){if(Math.hypot(b.x-x,b.y-y)<b.r){if(b.home){exitSpace();return}if(b.fp){openPlanet(b.fp);return}if(b.un){if(b.col){space=false;$('sbar').hidden=true;startVisit(colonyNb(b.col));zoom=.3}else colonize(b.un);return}space=false;$('sbar').hidden=true;startVisit(b.nb);zoom=.3;return}}}
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
-function openSettings(){initAudio();const p=$('setP');p.innerHTML='<h1>Settings</h1>';paused=true;$('panel').hidden=true;p.hidden=false;
+function openSettings(){initAudio();let p=$('setP');p.innerHTML='<h1>Settings</h1>';paused=true;$('panel').hidden=true;p.hidden=false;
  const sec=t=>{const h=document.createElement('h2');h.textContent=t;p.append(h)};
  const row=(label,get,set,vol,prev)=>{const r=document.createElement('div');r.className='srow';const sp=document.createElement('span');sp.textContent=label;r.append(sp);
   if(prev){const b=document.createElement('button');b.type='button';b.className='prev';b.setAttribute('aria-label','Preview '+label);b.innerHTML=PLAY;b.onclick=()=>{initAudio();try{SFX[prev]()}catch(e){}};r.append(b)}
@@ -2370,7 +2464,19 @@ function openSettings(){initAudio();const p=$('setP');p.innerHTML='<h1>Settings<
  row('Sound effects',()=>SET.sfx,v=>SET.sfx=v,'sfxVol');
  row('Ambience',()=>SET.amb,v=>SET.amb=v,'ambVol');
  const pv={birds:'bird',crickets:'cricket'};
- SOUNDS.forEach(([t,list])=>{sec(t);list.forEach(([k,l])=>row(l,()=>SET.snd[k]!==false,v=>SET.snd[k]=v,null,pv[k]||k))});
+ {const det=document.createElement('details');det.className='sdet';const su=document.createElement('summary');su.textContent='Individual sound effects';det.append(su);p.append(det);const P0=p;
+  SOUNDS.forEach(([t,list])=>{const d2=document.createElement('details');d2.className='sdet sub';const s2=document.createElement('summary');s2.textContent=`${t} (${list.length})`;d2.append(s2);det.append(d2);p=d2;list.forEach(([k,l])=>row(l,()=>SET.snd[k]!==false,v=>SET.snd[k]=v,null,pv[k]||k));p=P0})}
+ sec('Notifications and goals');
+ {const d=document.createElement('p');d.style.cssText='font-size:13px;opacity:.75;margin:0 0 6px';d.textContent='Goal bar at the top of the screen:';p.append(d);
+  const g=document.createElement('div');g.className='pair';[['show','Show'],['small','Small (tap it)'],['hide','Hide']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',(SET.goalBar||'show')===k);b.onclick=()=>{SET.goalBar=k;saveSet();applyGoalBar();openSettings()};g.append(b)});p.append(g);
+  const d2=document.createElement('p');d2.style.cssText='font-size:12px;opacity:.65;margin:4px 0 8px';d2.textContent='Your current goal is always listed in your realm too (tap your level badge).';p.append(d2)}
+ row('Danger alerts (disasters, raids, drowning)',()=>SET.nDanger!==false,v=>SET.nDanger=v);
+ row('Goal completed messages',()=>SET.nGoal!==false,v=>SET.nGoal=v);
+ row('Births, new followers, family news',()=>SET.nFam!==false,v=>SET.nFam=v);
+ row('Rewards (gold, gifts, challenges)',()=>SET.nRew!==false,v=>SET.nRew=v);
+ row('Tips and hints',()=>SET.nTips!==false,v=>SET.nTips=v);
+ {const d=document.createElement('p');d.style.cssText='font-size:13px;opacity:.75;margin:6px 0 6px';d.textContent='How long messages stay on screen:';p.append(d);
+  const g=document.createElement('div');g.className='pair';[[0,'Short'],[1,'Normal'],[2,'Long']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',(SET.nLen==null?1:SET.nLen)===k);b.onclick=()=>{SET.nLen=k;saveSet();openSettings()};g.append(b)});p.append(g)}
  sec('Visuals');
  row('Screen shake',()=>SET.shake,v=>SET.shake=v);
  row('Floating numbers',()=>SET.floats,v=>SET.floats=v);
@@ -2459,7 +2565,7 @@ document.querySelectorAll('#bar button').forEach(b=>b.addEventListener('click',(
  if(t==='visit'){enterSpace();return}
  ({power:openPowers,build:()=>openBuild(),civ:openCiv})[t]();openKind=t;
  document.querySelectorAll('#bar button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tool===t))}));
-$('homeB').onclick=endVisit;$('lvP').onclick=()=>openRealm();$('popP').onclick=()=>{if(!space&&!visiting)openRoster()};$('sysP').onclick=()=>setSys(-1);$('sysN').onclick=()=>setSys(1);$('qB').onclick=questDone;$('vpB').onclick=()=>{if(!$('sheet').hidden&&openKind==='power'){setTool('hand');return}openPowers();openKind='power'};$('xferB').onclick=openXfer;$('tiredB').onclick=nextTired;$('setB').onclick=openSettings;
+$('homeB').onclick=endVisit;$('goal').onclick=()=>{const gl=$('goal');if((SET.goalBar||'show')!=='small')return;gl.classList.add('open');clearTimeout(gl._t);gl._t=setTimeout(()=>gl.classList.remove('open'),6000)};$('lvP').onclick=()=>openRealm();$('popP').onclick=()=>{if(!space&&!visiting)openRoster()};$('sysP').onclick=()=>setSys(-1);$('sysN').onclick=()=>setSys(1);$('qB').onclick=questDone;$('vpB').onclick=()=>{if(!$('sheet').hidden&&openKind==='power'){setTool('hand');return}openPowers();openKind='power'};$('xferB').onclick=openXfer;$('tiredB').onclick=nextTired;$('setB').onclick=openSettings;
 $('muteB').onclick=()=>{initAudio();SET.muted=!SET.muted;saveSet();applyVol();toast(SET.muted?'Sound off':'Sound on',1200)};
 document.addEventListener('pointerdown',initAudio,{passive:true});document.addEventListener('keydown',initAudio);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.classList.contains('prev'))sfx('ui',60)});$('backB').onclick=exitSpace;
@@ -2487,7 +2593,7 @@ function catchUp(away){const sec=Math.min(away/3600*DAY,7*24*DAY);if(!(sec>=2))r
  if(parts.length)toast('While you were away: '+parts.join(', ')+'. Faith is full.',6000);save()}
 document.addEventListener('visibilitychange',()=>{if(AU.C){if(document.hidden)AU.C.suspend();else AU.C.resume()}if(document.hidden)save();else if(H0&&H0.saved&&!visiting){catchUp((Date.now()-H0.saved)/1000);last=performance.now()}});
 
-resize();applyVol();
+resize();applyVol();applyGoalBar();
 function hasSave(m){try{return!!localStorage.getItem(KEYS[m])}catch(e){return false}}
 function resetView(){if(visiting){visiting=null;$('vbar').hidden=true}space=false;$('sbar').hidden=true;$('bar').hidden=false;$('zoomc').hidden=false;tipQ.length=0;lastCoach='';floats.length=fx.length=drops.length=parts.length=0;camZ=camZT=1;power='sun'}
 function markModes(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===H0.mode))}
@@ -2513,7 +2619,7 @@ function loop(now){const raw=(now-last)/1000,dt=Math.min(.1,raw);last=now;autoTu
  if(rocketFx){rocketFx.t+=dt;if(rocketFx.t>=2.2){const u=rocketFx.u;rocketFx=null;foundColony(u)}}
  tickLife(dt);if(!paused)tickWx(dt);audioTick(dt);if(!LOWFX||(frameSkip^=1))draw();hud(dt);if((saveT+=dt)>4){saveT=0;save()}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-window.__th={gal(cv,kind,keys,lv,sc,cols){const old=ctx,g=cv.getContext('2d');ctx=g;g.fillStyle='#8fc8ef';g.fillRect(0,0,cv.width,cv.height);const cw=cv.width/cols;keys.forEach((k,j)=>{const x=(j%cols)*cw+cw/2,y=Math.floor(j/cols)*sc*95+sc*80;g.fillStyle='#6fbf5a';g.fillRect(x-cw/2+4,y,cw-8,sc*4);g.save();g.translate(x,y);g.scale(sc,sc);try{kind==='b'?DRAW[k](lv):DECO[k]()}catch(e){g.fillStyle='red';g.fillRect(-10,-10,20,20)}g.restore();g.fillStyle='#10203a';g.font='bold 14px sans-serif';g.textAlign='center';g.fillText(k+(kind==='b'?' L'+lv:''),x,y+sc*12)});ctx=old},keysB:()=>Object.keys(DRAW),keysD:()=>Object.keys(DECO),terrH,openRealm,openRoster,calcMul,greatDawn,checkChal,openBuild,get DIST(){return DIST},get MUL(){return MUL},get WNC(){return WNC},setSys,openPlanet,exploreFar,startExp,expCheck,ALLP,wish,tapAt,cometPos,get S(){return S},scr:(a,r)=>toScreen(a,R+(r+terrH(a))*K),paintRoad,get DR(){return DR},spawnVolcano,usePower,startEvent,terraShape,openPip,openPowers,openBuild,openPlot,openInfo,dawn,newQuest,questDone,dailyBless,setTool,catchUp,wonderDone,get WNC(){return WNC},draw,SET,openSettings,sfx,enterSpace,exitSpace,get space(){return space},get S(){return S},get H(){return H0},update,addXP,expand,startVisit:i=>startVisit(NEIGH[i]),endVisit};
+window.__th={trainTroop,armyDawn,resolveAttack,resolveInvasion,invPlan,troopCap,openInfo,get WNC(){return WNC},gal(cv,kind,keys,lv,sc,cols){const old=ctx,g=cv.getContext('2d');ctx=g;g.fillStyle='#8fc8ef';g.fillRect(0,0,cv.width,cv.height);const cw=cv.width/cols;keys.forEach((k,j)=>{const x=(j%cols)*cw+cw/2,y=Math.floor(j/cols)*sc*95+sc*80;g.fillStyle='#6fbf5a';g.fillRect(x-cw/2+4,y,cw-8,sc*4);g.save();g.translate(x,y);g.scale(sc,sc);try{kind==='b'?DRAW[k](lv):DECO[k]()}catch(e){g.fillStyle='red';g.fillRect(-10,-10,20,20)}g.restore();g.fillStyle='#10203a';g.font='bold 14px sans-serif';g.textAlign='center';g.fillText(k+(kind==='b'?' L'+lv:''),x,y+sc*12)});ctx=old},keysB:()=>Object.keys(DRAW),keysD:()=>Object.keys(DECO),terrH,openRealm,openRoster,calcMul,greatDawn,checkChal,openBuild,get DIST(){return DIST},get MUL(){return MUL},setSys,openPlanet,exploreFar,startExp,expCheck,ALLP,wish,tapAt,cometPos,get S(){return S},scr:(a,r)=>toScreen(a,R+(r+terrH(a))*K),paintRoad,get DR(){return DR},spawnVolcano,usePower,startEvent,terraShape,openPip,openPowers,openBuild,openPlot,openInfo,dawn,newQuest,questDone,dailyBless,setTool,catchUp,wonderDone,get WNC(){return WNC},draw,SET,openSettings,sfx,enterSpace,exitSpace,get space(){return space},get S(){return S},get H(){return H0},update,addXP,expand,startVisit:i=>startVisit(NEIGH[i]),endVisit};
 }
 </script>
 </body>
