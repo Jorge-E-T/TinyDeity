@@ -226,7 +226,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <div id="pMain" class="row"><button class="btn" id="playB">Play</button><button class="btn alt" id="setB">Settings</button><button class="btn alt" id="xferB">Transfer worlds</button><button class="btn alt" id="tutB">Replay tutorial</button><button class="btn alt" id="newB">New world</button></div>
  <div id="pConf" class="row" hidden><p style="width:100%;margin:0">This erases your current world. Are you sure?</p><button class="btn bad" id="yesB">Erase and restart</button><button class="btn alt" id="noB">Keep playing</button></div>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 3.3 · 4 Dec 2026 (redrawn stadium, theatre, zoo and more)</p>
+ <p class="note" style="margin-top:4px">Version 3.4 · 4 Dec 2026 (rivers easy to remove, Space opens at home)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -409,7 +409,7 @@ const P={
  sun:{name:'Sun',unlock:1,hold:true,cost:[1.5,1.2,.9],desc:t=>`Hold to ripen crops${t>1?', wider beam':''}. Dries soil.`},
  rain:{name:'Rain',unlock:1,hold:true,cost:[1.5,1.2,.9],desc:t=>`Hold to water land${t>1?', wider cloud':''}.`},
  bolt:{name:'Bolt',unlock:1,cost:[6,5,4],desc:()=>'Tap: boulders and trees give gold, locusts scatter.'},
- terra:{name:'Terraform',unlock:3,cost:[10,8,6],desc:t=>H0&&H0.tmode==='river'?'Tap flat land or a hill to carve a river. Tap a river to fill it in. Rivers next to mountains become waterfalls.':H0&&H0.tmode==='raise'?`Tap open land to raise it, one step a tap: a hill${t>1?', a big hill, a mountain':''}${t>2?', a great snowy mountain':''}. Tap a pond to fill it in.`:H0&&H0.tmode==='lower'?`Tap open land to lower it, one step a tap: a pond${t>1?', a lake':''}${t>2?', a deep lake, an abyss':''}. Tap a hill to flatten it.`:`Tap: clears boulders, makes ${t>2?'3 plots':'a plot'} rich and moist.`},
+ terra:{name:'Terraform',unlock:3,cost:[10,8,6],desc:t=>H0&&H0.tmode==='river'?'Tap flat land or a hill to carve a river. Tap a river to fill it in (any Terraform mode fills a river in). Rivers next to mountains become waterfalls.':H0&&H0.tmode==='raise'?`Tap open land to raise it, one step a tap: a hill${t>1?', a big hill, a mountain':''}${t>2?', a great snowy mountain':''}. Tap a pond to fill it in.`:H0&&H0.tmode==='lower'?`Tap open land to lower it, one step a tap: a pond${t>1?', a lake':''}${t>2?', a deep lake, an abyss':''}. Tap a hill to flatten it.`:`Tap: clears boulders, makes ${t>2?'3 plots':'a plot'} rich and moist.`},
  flood:{name:'Flood',unlock:5,cost:[15,12,10],desc:t=>`Tap: soaks ${[7,9,11][t-1]} plots, puts out fire, leaves rich soil. Drowns crops.`},
  fire:{name:'Fire',unlock:7,cost:[8,7,6],desc:()=>'Tap: burns crops and trees (gold), spreads on dry land, leaves fertile ash.'},
  revive:{name:'Revive',unlock:6,cost:[25,20,15],desc:t=>`Tap a tombstone to bring a fallen follower back to life${t>2?' with full energy':''}.`}};
@@ -865,7 +865,7 @@ const TIPS={
  fever:'A fever spreads between followers who stand close together, and sick followers tire fast. Bless them to cure them at once, or send them to rest (a hot spring or hospital cures them fastest).',
  meteor:'Meteors: choose Bolt and tap the falling meteor before it lands to shatter it for gold. If it lands it leaves a crater and a star-metal boulder worth 40 gold, and it damages any building it hits.',
  raise:'You raised the land! Keep tapping to go from hill to big hill (tier 1 and 2), then mountain (tier 2) and great mountain (tier 3). Hills and big hills are fine for farming and building: a windmill on one works 50% better, a shrine 25% better. Mountains can be mined: tap a follower and choose Work (Mine in Classic) to dig for gold and gems. They also catch rain for their neighbours, stop fires and locusts, and attract lightning. Great mountains pay miners more and make faith.',
- river:'You carved a river! Rivers keep the land around them watered, can\'t be built on, and pour down mountains as waterfalls where they meet them. Tap the same plot with River again to fill it in.',
+ river:'You carved a river! Rivers keep the land around them watered, can\'t be built on, and pour down mountains as waterfalls where they meet them. To remove a river, tap it with Terraform (any mode) and it fills in.',
  lower:'You dug a pond! Fish will soon live in it: when they are jumping, farmers walk to the shore and catch them for a little food and gold, just like harvesting. Keep tapping for a lake (tier 2) and a deep lake or even a bottomless abyss (tier 3). Water feeds the land around it, cheers followers and stops fires. Followers wade through ponds and swim across lakes (tired ones and children go around). Deep lakes are dangerous: followers love diving in from the mountains, but deep water tires swimmers fast and tired ones drown unless you quickly raise the land under them. Make them narrower or shallower to keep followers safe. In winter lakes freeze and everyone walks on the ice.',
  mine:'A follower is mining! Mountains take 2 miners and great mountains 3, who dig out a small trickle of gold (great mountains a little more) and now and then a small gem. Mining tires followers like any work.',
  bridge:'You built a bridge! It works like a road. Followers walk across instead of swimming, and fishers can cast from the deck. Wide or deep water gets a big stone bridge with lamps.',
@@ -1018,7 +1018,7 @@ function usePower(k,a,x,y){
   else if(s.tree){s.tree=false;earnGold(4);float(segA(i),'+4 gold','#f2c14e')}
   else if(!s.b){s.c=0;s.w=Math.max(0,s.w-.2)}
   if(visiting)zapNb(a);else{zapCheck(a);scare(a,.2)}}
- if(k==='terra'&&H0.tmode==='river'){if(!riverToggle(i))H0.faith+=c;return}
+ if(k==='terra'&&(H0.tmode==='river'||s.riv)){if(!riverToggle(i))H0.faith+=c;return}
  if(k==='terra'&&(H0.tmode||'enrich')!=='enrich'){if(!terraShape(i,H0.tmode==='raise'?1:-1,t))H0.faith+=c;return}
  if(k==='terra'){const rr=t>2?1:0;for(const j of near(a,rr)){const q=S.seg[j];if(q.b||hOf(q)<0||hOf(q)>=3)continue;if(q.rock){q.rock=false;earnGold(q.star?40:3);q.star=0}q.w=.58;q.fert=Math.max(q.fert,.6);q.hp=1}
   fx.push({ring:true,a,life:.6,col:'#9be06a'});burstAt(a,0,22,['#9be06a','#7a4d33','#c8f5a0'],{sp:110,up:120});H0.flags.terra=1;float(a,'Rich soil','#c8f5a0')}
@@ -2193,6 +2193,8 @@ function setJob(p,job){
  else{p.job='farm';p.place=-1}
  return true}
 function openPlot(i){H0.flags.plotOpened=1;const s=H0.seg[i];if(s.rock){toast(s.star?'Star metal from a meteor! Strike it with Bolt for 40 gold.':'A boulder. Strike it with Bolt or use Terraform to clear it.');return}
+ if(s.riv){const c=pcost('terra'),sh=sheetStart('River','Keeps the land around it watered');const p=document.createElement('p');p.textContent='Nothing can be built on a river. Fill it in to turn this plot back into flat land.';sh.append(p);
+  const b=opt('Fill in the river',`<span class="cf">${c} faith</span>`,'The water drains away and the plot becomes land again.','up',IC.terra);b.disabled=H0.faith<c;b.onclick=()=>{H0.faith-=c;riverToggle(i);$('sheet').hidden=true};sh.append(b);closeRow(sh);return}
  if(s.grave){const g=s.grave,sh=sheetStart(`Here lies ${g.n}`,`Fell on day ${g.d}`);const p=document.createElement('p');p.textContent='Followers nearby are sad while the tombstone stands. You can bring them back, or lay them to rest.';sh.append(p);
   const u=H0.level>=P.revive.unlock,c=pcost('revive'),b=opt(`Revive ${g.n}`,u?`<span class="cf">${c} faith</span>`:`<span class="lock">Level ${P.revive.unlock}</span>`,'They rise again, happy and ready to work.','up',IC.revive);b.disabled=!u||H0.faith<c;
   b.onclick=()=>{if(H0.faith<c)return;H0.faith-=c;revivePip(i);setTool('hand')};sh.append(b);
@@ -2352,7 +2354,7 @@ function expCheck(){const e=H0&&H0.exp;if(!e||Date.now()<e.end||visiting)return;
  else if(r2<.8){const p=mkPip(back[0]?back[0].a:0);p.sp=e.sp||['moss','crystal','orb','blob','shroom'][Math.floor(Math.random()*5)];p.hue=Math.floor(Math.random()*360);p.name=nameGen();H0.pips.push(p);msg+=`An alien friend, ${p.name} the ${SPN[p.sp]}, came home with them and joined your followers!`}
  else{back.forEach(p=>{p.tr=Math.random()<.5?'brave':'curious'});addXP(80);msg+='The journey changed them: they came back braver and wiser. +80 XP.'}
  sfx('expreturn');toast(`Your expedition to ${e.name} is home! ${msg}`,7000)}
-function enterSpace(){sfx('space');H0.sys=H0.sys||0;setSys(0);camZT=1;$('zoomc').hidden=true;if(visiting)endVisit();setTool('hand');space=true;zoom=2.4;ptr=null;$('bar').hidden=true;$('vbar').hidden=true;$('sbar').hidden=false;H0.flags.space=1;hudT=0}
+function enterSpace(){sfx('space');H0.sys=0;setSys(0);camZT=1;$('zoomc').hidden=true;if(visiting)endVisit();setTool('hand');space=true;zoom=2.4;ptr=null;$('bar').hidden=true;$('vbar').hidden=true;$('sbar').hidden=false;H0.flags.space=1;hudT=0}
 function exitSpace(){if(!space)return;sfx('space');$('zoomc').hidden=false;space=false;zoom=.5;ptr=null;$('bar').hidden=false;$('sbar').hidden=true;setTool('hand')}
 function spaceTap(x,y){for(const b of spaceBodies.slice().reverse()){if(Math.hypot(b.x-x,b.y-y)<b.r){if(b.home){exitSpace();return}if(b.fp){openPlanet(b.fp);return}if(b.un){if(b.col){space=false;$('sbar').hidden=true;startVisit(colonyNb(b.col));zoom=.3}else colonize(b.un);return}space=false;$('sbar').hidden=true;startVisit(b.nb);zoom=.3;return}}}
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
