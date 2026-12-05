@@ -65,7 +65,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pair .bad{background:rgba(224,86,74,.25)}
 .meter{display:grid;grid-template-columns:5.5em 1fr;gap:8px;align-items:center;margin:0 4px;font-size:14px}
 .meter i{height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.meter i i{display:block;height:100%;border-radius:9px}
-.r1 #vname{display:none}.tabs.sub{display:flex;flex-wrap:wrap;gap:4px}.tabs.sub button{flex:1 1 auto;font-size:12px;padding:3px 8px;min-height:28px}#lvP,#popP{pointer-events:auto;cursor:pointer}#sysP,#sysN{flex:none;padding:6px 10px}.r1 #sbarT{display:none}.r1 .vbar .btn{flex:1;max-width:none}
+.r1 #vname{display:none}.tabs.sub{display:flex;flex-wrap:wrap;gap:4px}.tabs.sub button{flex:1 1 auto;font-size:12px;padding:3px 8px;min-height:28px}#lvP,#popP,#foodP{pointer-events:auto;cursor:pointer}#sysP,#sysN{flex:none;padding:6px 10px}.r1 #sbarT{display:none}.r1 .vbar .btn{flex:1;max-width:none}
 .want{font-style:italic;background:rgba(255,255,255,.06);border-radius:10px;padding:5px 9px!important}
 #qB{background:#ff9eb5}
 .cf{color:#ffd75e}.cg{color:#f2c14e}.lock{color:#9aa3c7}
@@ -168,7 +168,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <span class="st" title="Followers" id="popP"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="6" fill="#ff9e7a"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5z" fill="#7bd35a"/></svg><b id="vP">0</b></span>
  </div>
  <div class="row2">
-  <span class="st" title="Food"><svg viewBox="0 0 24 24" fill="#f2c14e"><path d="M11.3 22V9h1.4v13z"/><path d="M12 9C9 8 8 5 9 3c3 1 4 4 3 6zm0 0c3-1 4-4 3-6-3 1-4 4-3 6zm0 6c-3-1-4-4-3-6 3 1 4 4 3 6zm0 0c3-1 4-4 3-6-3 1-4 4-3 6z"/></svg><b id="vFood">0</b></span>
+  <span class="st" title="Food" id="foodP"><svg viewBox="0 0 24 24" fill="#f2c14e"><path d="M11.3 22V9h1.4v13z"/><path d="M12 9C9 8 8 5 9 3c3 1 4 4 3 6zm0 0c3-1 4-4 3-6-3 1-4 4-3 6zm0 6c-3-1-4-4-3-6 3 1 4 4 3 6zm0 0c3-1 4-4 3-6-3 1-4 4-3 6z"/></svg><b id="vFood">0</b></span>
   <span class="st" title="Knowledge" id="kP"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z" fill="#8fd3ff"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z" fill="#5fb4e6"/></svg><b id="vK">0</b></span>
   <span class="st"><b id="vD">Day 1</b></span>
   <button id="spdB" class="round" aria-label="Game speed">1x</button>
@@ -231,7 +231,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  </ul>
  </details>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 3.8 · 5 Dec 2026 (fleets arrive while you visit, garrisons on conquered worlds)</p>
+ <p class="note" style="margin-top:4px">Version 3.9 · 5 Dec 2026 (orchards and fish farms feed your world)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -275,13 +275,13 @@ const B={
  shielddome:{names:['Shield dome','Shield array','Aegis dome'],cost:[[600,60],[1000,90],[1600,120]],unlock:18,ctech:'electricity',eff:l=>`Protects ${SHR[l]} plots on each side from raids, meteors and storm lightning`},
  forcefield:{names:['Force field generator'],cost:[[3000,300]],unlock:28,ctech:'aicare',unique:true,eff:()=>'Wraps the whole planet: no raids, meteors or lightning strikes get through'},
  barracks:{names:['Barracks','Fortress','Spaceport'],cost:[[300,30],[600,50],[1000,80]],unlock:16,ctech:'rocketry',eff:l=>`Trains and houses up to ${TCAP[l]} troopers for invading other worlds, and defends against alien invasions. Tap it to train troops.`},
- orchard:{names:['Orchard','Fruit grove','Great orchard'],cost:[[60,10],[120,20],[220,30]],unlock:3,ctech:'pottery',eff:l=>`Fruit trees add ${[0,4,7,10][l]} food a day by themselves and cheer up neighbours`},
+ orchard:{names:['Orchard','Fruit grove','Great orchard'],cost:[[60,10],[120,20],[220,30]],unlock:3,ctech:'pottery',eff:l=>`Fruit trees grow ${[0,12,22,35][l]} food a day, day and night, enough to feed ${[0,12,22,35][l]} followers. Cheers up neighbours too`},
  beefarm:{names:['Bee farm','Apiary','Honey works'],cost:[[70,10],[140,20],[250,30]],unlock:5,ctech:'masonry',eff:l=>`Bees pollinate crops within ${[0,4,5,6][l]} plots (+${[0,30,50,70][l]}% growth) and make a little honey gold`},
  greenhouse:{names:['Greenhouse','Glasshouse','Biodome'],cost:[[90,15],[180,25],[320,35]],unlock:6,ctech:'architecture',eff:l=>`Crops within ${[0,3,4,5][l]} plots grow ${[0,60,100,150][l]}% faster`},
  theatre:{names:['Theatre','Playhouse','Opera house'],cost:[[100,15],[200,25],[360,40]],unlock:7,ctech:'philosophy',eff:l=>`Shows lift the mood within ${[0,3,4,5][l]} plots and sell tickets for gold`},
  lighthouse:{names:['Lighthouse','Beacon','Great lighthouse'],cost:[[110,15],[220,25],[380,40]],unlock:8,ctech:'engineering',eff:l=>`Guides boats home: about ${[0,4,8,12][l]} gold a day, and its beam sweeps the night`},
  telescope:{names:['Star telescope','Big telescope','Deep-sky array'],cost:[[130,20],[250,30],[420,45]],unlock:9,ctech:'astronomy',eff:l=>isCiv()?`About ${[0,7,12,18][l]} knowledge a day, four times more at night`:`Stargazing brings about ${[0,4,7,10][l]} faith a day, more at night`},
- fishfarm:{names:['Fish farm','Fishery','Sea ranch'],cost:[[120,15],[230,25],[400,35]],unlock:10,ctech:'engineering',eff:l=>`Raises fish: ${[0,5,9,13][l]} food a day and a little gold`},
+ fishfarm:{names:['Fish farm','Fishery','Sea ranch'],cost:[[120,15],[230,25],[400,35]],unlock:10,ctech:'engineering',eff:l=>`Raises fish: ${[0,15,25,40][l]} food a day, day and night (feeds ${[0,15,25,40][l]} followers), and a little gold`},
  zoo:{names:['Animal park','Zoo','Safari park'],cost:[[160,20],[300,30],[500,45]],unlock:11,ctech:'banking',eff:l=>`Followers within ${[0,3,4,5][l]} plots love visiting; earns gold${isCiv()?' and a little knowledge':''}`},
  vineyard:{names:['Vineyard','Winery','Grand cru estate'],cost:[[150,15],[280,25],[460,35]],unlock:12,ctech:'trade',eff:l=>`Earns about ${[0,7,12,19][l]} gold a day and cheers up neighbours`},
  stadium:{names:['Sports field','Stadium','Mega stadium'],cost:[[300,25],[550,40],[900,60]],unlock:13,ctech:'massprod',eff:l=>`Big games lift the mood within ${[0,5,6,7][l]} plots and earn about ${[0,10,17,26][l]} gold a day`},
@@ -832,7 +832,7 @@ function insertPlots(cnt){const old=H0.seg,n=old.length,seg=[],map=[],every=n/cn
 /* ---------- feedback ---------- */
 const tq=[];let tBusy=false;
 const NDANGER=/landed|battle|invad|invasion|rebel|defeat|storm|heat|blizzard|fever|locust|meteor|quake|tornado|saucer|beamed|drown|died|mourns|fire|burn|starv|exhaust|collaps|hungry|rival|meddl|erupt|lava|plague|sick|lost|game over|disaster/i,NFAM=/born|baby|grew up|joined|new follower|stranger|welcome|wedding|married|family/i,NREW=/\+\d+|stardust|wished|wish on|challenge done|Today's challenge|gift|relic|blessing|scrap|treasure/i;
-const ncat=m=>/not enough|can't|cannot|need|first|in the way|no room|locked/i.test(m)?null:NDANGER.test(m)?'nDanger':/^Goal complete/.test(m)?'nGoal':NFAM.test(m)?'nFam':NREW.test(m)?'nRew':null;
+const ncat=m=>/^Food \d|not enough|can't|cannot|need|first|in the way|no room|locked/i.test(m)?null:NDANGER.test(m)?'nDanger':/^Goal complete/.test(m)?'nGoal':NFAM.test(m)?'nFam':NREW.test(m)?'nRew':null;
 function toast(m,ms,fn){if(quiet)return;{const c=ncat(m);if(c&&SET[c]===false)return}ms=(ms||2600)*[.7,1,1.6][SET.nLen==null?1:SET.nLen];tq.push([m,ms||2600,fn]);if(tq.length>5)tq.shift();if(!tBusy)nextToast()}
 function nextToast(){const n=tq.shift(),t=$('toast');if(!n){tBusy=false;return}tBusy=true;t.textContent=n[0];t.classList.toggle('act',!!n[2]);t.onclick=n[2]?()=>{n[2]();t.classList.remove('on')}:null;t.classList.add('on');setTimeout(()=>{t.classList.remove('on');setTimeout(nextToast,260)},n[1])}
 function noFaith(){if(time-lastNF>2.5){lastNF=time;toast('Not enough faith. Happy, praying followers make more.')}}
@@ -1180,8 +1180,8 @@ function greatDawn(){if(H0.pips.length<10||Math.random()>.07)return;const have=H
  const kinds=Object.keys(GREAT).filter(k=>(isCiv()||k!=='scholar')&&!H0.pips.some(p=>p.great===k)),cand=H0.pips.filter(p=>!p.kid&&!p.great);if(!kinds.length||!cand.length)return;
  const p=cand[Math.floor(Math.random()*cand.length)],k=kinds[Math.floor(Math.random()*kinds.length)];p.great=k;H0.flags.great=1;
  if(!quiet){sfx('great');toast(`${p.name} has become a ${GREAT[k][0]}! While they live, ${GREAT[k][1]}.`,6000,()=>focusPip(p));burstAt(p.a,20,30,['#ffd75e','#ffffff',GREAT[k][2]],{sp:90,up:120,life:1.3})}tip('great')}
-const NBE={orchard:{r:[0,1,1,2],mood:[0,.04,.05,.06],food:[0,.044,.078,.11]},beefarm:{r:[0,4,5,6],grow:[0,.3,.5,.7],gold:[0,.02,.035,.05]},greenhouse:{r:[0,3,4,5],grow:[0,.6,1,1.5]},
- theatre:{r:[0,3,4,5],mood:[0,.08,.12,.16],gold:[0,.04,.08,.12]},lighthouse:{gold:[0,.045,.09,.13]},telescope:{know:[0,.06,.1,.15]},fishfarm:{food:[0,.055,.1,.145],gold:[0,.02,.03,.04]},
+const NBE={orchard:{r:[0,1,1,2],mood:[0,.04,.05,.06],food:[0,12/DAY,22/DAY,35/DAY]},beefarm:{r:[0,4,5,6],grow:[0,.3,.5,.7],gold:[0,.02,.035,.05]},greenhouse:{r:[0,3,4,5],grow:[0,.6,1,1.5]},
+ theatre:{r:[0,3,4,5],mood:[0,.08,.12,.16],gold:[0,.04,.08,.12]},lighthouse:{gold:[0,.045,.09,.13]},telescope:{know:[0,.06,.1,.15]},fishfarm:{food:[0,15/DAY,25/DAY,40/DAY],gold:[0,.02,.03,.04]},
  zoo:{r:[0,3,4,5],mood:[0,.08,.12,.15],gold:[0,.06,.1,.15],know:[0,.02,.04,.06]},vineyard:{r:[0,2,2,3],mood:[0,.04,.05,.06],gold:[0,.08,.13,.21]},stadium:{r:[0,5,6,7],mood:[0,.1,.14,.18],gold:[0,.11,.19,.29]},
  aquarium:{r:[0,3,4,5],mood:[0,.07,.1,.13],gold:[0,.05,.08,.12],know:[0,.04,.07,.1]},amusement:{r:[0,4,5,6],mood:[0,.14,.18,.22],gold:[0,.15,.25,.39]},
  spaceelev:{gold:[0,2],know:[0,1]},orbitalring:{gold:[0,2],know:[0,2],faith:[0,.5]},stones:{faith:[0,.3]},colossus:{gold:[0,1]},exchange:{gold:[0,2]},neonspire:{gold:[0,2]},cosmiceye:{gold:[0,3],faith:[0,3]}};
@@ -1276,7 +1276,7 @@ function battleTap(k,a){const b=visiting.battle,near=(lst,r)=>lst.filter(f=>f.hp
  H0.faith+=pcost(k);toast('Hold Sun or Rain over the battle to rally your troops. Bolt, Fire, Flood and Revive also help.')}
 const shielded=a=>WNC.ff||H0.seg.some((q,i)=>q.b==='shielddome'&&Math.abs(adiff(segA(i),a))<=SHR[q.lv]*TAU/N+.01);
 const towerF=()=>1+Math.min(1,sumB('watchtower',[0,.5,.75,1]));
-function updSpace(dt){
+function updSpace(dt){if(H0.capWarn>0)H0.capWarn-=dt;
  if(S===H0&&!catching)tickFleet(dt);
  if(S===H0&&S.invFx){S.invFx.t+=dt;if(S.invFx.t>3)S.invFx=null}
  if(S===H0&&S.attack){S.attack.t-=dt;if(S.attack.t<=0)resolveAttack()}
@@ -1397,7 +1397,7 @@ function update0(dt){
   if(s.riv){s.c=0;s.fire=0;s.w=Math.max(s.w,.8);for(const j of[-1,1]){const q=S.seg[(i+j+N)%N];if(q.w<.55)q.w=Math.min(.55,q.w+.05*dt)}dh[i]+=.03}
   if(s.bt>0)return;
   {const e=NBE[s.b];if(e){const l=s.lv||1;if(e.r){const r=e.r[l];for(let j=-r;j<=r;j++){const k=(i+j+N)%N;if(e.mood)dh[k]+=e.mood[l];if(e.grow)gm[k]+=e.grow[l]}}
-   if(e.gold)earnGold(e.gold[l]*dt*(s.b==='neonspire'?(L<.25?1:0):1));if(e.food)S.food=Math.min(foodCap(),S.food+e.food[l]*dt);if(e.faith)addFaith(e.faith[l]*dt);
+   if(e.gold)earnGold(e.gold[l]*dt*(s.b==='neonspire'?(L<.25?1:0):1));if(e.food){s.fa=(s.fa||0)+e.food[l]*dt;if(s.fa>=1){s.fa-=1;if(S.food<foodCap()-.5){S.food=Math.min(foodCap(),S.food+1);if(!quiet&&S===H0)float(segA(i),'+1 food','#9be06a')}else if(!quiet&&S===H0&&!(H0.capWarn>0)){H0.capWarn=40;float(segA(i),'Food store full!','#ffd75e')}}}if(e.faith)addFaith(e.faith[l]*dt);
    if(e.know){const kn=e.know[l]*dt*(s.b==='telescope'?(L<.25?2:.5):1);if(isCiv())S.know+=kn;else addFaith(kn*1.5)}}}
   if(s.b==='windmill')for(let j=-3;j<=3;j++)gm[(i+j+N)%N]+=[0,.6,1.2,2][s.lv]*(hasImp(s,'gearbox')?1.5:1)*(ht===1||ht===2?1.5:1);
   if(s.b==='well'){const r=[0,2,3,5][s.lv]+(hasImp(s,'pump')?1:0);for(let j=-r;j<=r;j++){const q=S.seg[(i+j+N)%N];if(q.w<.5&&!q.fire)q.w=Math.min(.5,q.w+.06*dt);if(hasImp(s,'irrigation'))gm[(i+j+N)%N]+=.4}}
@@ -2631,7 +2631,8 @@ document.querySelectorAll('#bar button').forEach(b=>b.addEventListener('click',(
  if(t==='visit'){enterSpace();return}
  ({power:openPowers,build:()=>openBuild(),civ:openCiv})[t]();openKind=t;
  document.querySelectorAll('#bar button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tool===t))}));
-$('homeB').onclick=endVisit;$('goal').onclick=()=>{const gl=$('goal');if((SET.goalBar||'show')!=='small')return;gl.classList.add('open');clearTimeout(gl._t);gl._t=setTimeout(()=>gl.classList.remove('open'),6000)};$('lvP').onclick=()=>openRealm();$('popP').onclick=()=>{if(!space&&!visiting)openRoster()};$('sysP').onclick=()=>setSys(-1);$('sysN').onclick=()=>setSys(1);$('qB').onclick=questDone;$('vpB').onclick=()=>{if(!$('sheet').hidden&&openKind==='power'){setTool('hand');return}openPowers();openKind='power'};$('xferB').onclick=openXfer;$('tiredB').onclick=nextTired;$('setB').onclick=openSettings;
+$('homeB').onclick=endVisit;$('foodP').onclick=()=>{if(space||visiting||!H0)return;const passive=H0.seg.reduce((t,q)=>{const e=!(q.bt>0)&&NBE[q.b];return t+(e&&e.food?e.food[q.lv||1]*DAY:0)},0),eat=Math.round(pop()*(seasonNow()===3?1.3:1)),T=(H0.troops||[]).length*2,net=Math.round(passive)-eat-T,cap=foodCap();
+ toast(`Food ${Math.floor(H0.food)} of ${cap}. Each game day your followers eat ${eat}${T?` and your army ${T}`:''}. Orchards and fish farms make ${Math.round(passive)} (day and night): ${net>=0?`+${net}`:net} a day before farming. Farmers harvest more by day, but sleep at night.${H0.food>=cap-1?' Your store is full: build or upgrade Granaries to hold more.':''}`,9000)};$('goal').onclick=()=>{const gl=$('goal');if((SET.goalBar||'show')!=='small')return;gl.classList.add('open');clearTimeout(gl._t);gl._t=setTimeout(()=>gl.classList.remove('open'),6000)};$('lvP').onclick=()=>openRealm();$('popP').onclick=()=>{if(!space&&!visiting)openRoster()};$('sysP').onclick=()=>setSys(-1);$('sysN').onclick=()=>setSys(1);$('qB').onclick=questDone;$('vpB').onclick=()=>{if(!$('sheet').hidden&&openKind==='power'){setTool('hand');return}openPowers();openKind='power'};$('xferB').onclick=openXfer;$('tiredB').onclick=nextTired;$('setB').onclick=openSettings;
 $('muteB').onclick=()=>{initAudio();SET.muted=!SET.muted;saveSet();applyVol();toast(SET.muted?'Sound off':'Sound on',1200)};
 document.addEventListener('pointerdown',initAudio,{passive:true});document.addEventListener('keydown',initAudio);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.classList.contains('prev'))sfx('ui',60)});$('backB').onclick=exitSpace;
