@@ -165,7 +165,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <span class="st lv" title="Level" id="lvP"><b id="vL">Lv 1</b><i class="bar1" id="xpB"></i></span>
   <span class="st" title="Faith"><svg viewBox="0 0 24 24" fill="#ffd75e"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><b id="vF">0</b><i class="bar1" id="fB"></i></span>
   <span class="st" title="Gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#f2c14e"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#c9952a" stroke-width="1.6"/></svg><b id="vG">0</b></span>
-  <span class="st" title="Followers" id="popP"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="6" fill="#ff9e7a"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5z" fill="#7bd35a"/></svg><b id="vP">0</b></span>
+  <span class="st" title="Followers" id="popP"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.2" fill="#f2c9a0"/><path d="M4.5 21c0-4.6 3.4-7.8 7.5-7.8s7.5 3.2 7.5 7.8z" fill="#ff9e7a"/></svg><b id="vP">0</b></span>
  </div>
  <div class="row2">
   <span class="st" title="Food" id="foodP"><svg viewBox="0 0 24 24" fill="#f2c14e"><path d="M11.3 22V9h1.4v13z"/><path d="M12 9C9 8 8 5 9 3c3 1 4 4 3 6zm0 0c3-1 4-4 3-6-3 1-4 4-3 6zm0 6c-3-1-4-4-3-6 3 1 4 4 3 6zm0 0c3-1 4-4 3-6-3 1-4 4-3 6z"/></svg><b id="vFood">0</b></span>
@@ -198,7 +198,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <h2 style="font-size:17px;margin:6px 0 4px;color:#ffd75e">Game mode</h2>
  <div class="modes" id="modes"><button data-m="classic"><b>Classic</b><span>A cosy god game: powers, followers, buildings and decorations.</span></button><button data-m="civ"><b>Civilisation</b><span>A bigger world with research, 11 eras and space colonies.</span></button></div>
  <p class="note" style="margin:0 0 8px">Each mode has its own saved world, so you can switch any time.</p>
- <div id="pMain" class="row"><button class="btn" id="playB">Play</button><button class="btn alt" id="setB">Settings</button><button class="btn alt" id="xferB">Transfer worlds</button><button class="btn alt" id="tutB">Replay tutorial</button><button class="btn alt" id="newB">New world</button></div>
+ <div id="pMain" class="row"><button class="btn" id="playB">Play</button><button class="btn alt" id="rosB">Followers</button><button class="btn alt" id="setB">Settings</button><button class="btn alt" id="xferB">Transfer worlds</button><button class="btn alt" id="tutB">Replay tutorial</button><button class="btn alt" id="newB">New world</button></div>
  <div id="pConf" class="row" hidden><p style="width:100%;margin:0">This erases your current world. Are you sure?</p><button class="btn bad" id="yesB">Erase and restart</button><button class="btn alt" id="noB">Keep playing</button></div>
  <details class="howto" id="howto"><summary>How to play</summary>
  <ul>
@@ -231,7 +231,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  </ul>
  </details>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 5.6 · 6 Dec 2026 (builders hold one hammer, in sync with their hand)</p>
+ <p class="note" style="margin-top:4px">Version 5.7 · 6 Dec 2026 (Followers list in the menu)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -2727,7 +2727,7 @@ let selPip=null;
 function focusPip(p){if(visiting||space||!H0.pips.includes(p))return;setTool('hand');H0.rotTarget=-Math.PI/2-p.a;rotV=0;openPip(p)}
 function nextTired(){const list=H0.pips.filter(q=>q.tired&&q.job!=='rest');if(!list.length)return;const i=(list.indexOf(selPip)+1)%list.length;focusPip(list[i])}
 function openPip(p){selPip=p;const mood=p.h>.65?'Happy':p.h>.35?'Okay':'Unhappy',state=p.st==='collapse'?'Collapsed!':p.tired?'Exhausted':p.e<.35?'Tired':'Full of energy';
- const jobName=p.st==='fish'?'Fishing':p.job==='work'&&isMine(H0.seg[p.place])?'Mining':{farm:'Farming',pray:'Praying',rest:'Resting',study:'Studying',work:'Working'}[p.job]||'Farming';const sh=sheetStart(p.name,p.kid?`${mood} · Child`:`${mood} · ${state} · ${jobName}`);H0.flags.pipOpened=1;
+ const jobName=p.st==='fish'?'Fishing':p.job==='work'&&isMine(H0.seg[p.place])?'Mining':{farm:'Farming',pray:'Praying',rest:'Resting',study:'Studying',work:'Working',build:'Building'}[p.job]||'Farming';const sh=sheetStart(p.name,p.kid?`${mood} · Child`:`${mood} · ${state} · ${jobName}`);H0.flags.pipOpened=1;
  const t=TRAITS[p.tr]||TRAITS.hardy,stage=p.kid?'Child':elder(p)?'Elder':'Adult',by={};H0.pips.forEach(q=>by[q.id]=q);
  {const cv2=document.createElement('canvas'),dp=Math.min(2,dpr||1);cv2.width=110*dp;cv2.height=110*dp;cv2.style.cssText='position:static;width:110px;height:110px;flex:none;display:block;border-radius:16px;background:#bfe3ff;inset:auto';const pw=document.createElement('div');pw.style.cssText='display:flex;gap:10px;align-items:center';pw.append(cv2);sh.append(pw);
   const g2=cv2.getContext('2d'),loop2=()=>{if($('sheet').hidden||selPip!==p||!cv2.isConnected)return;const o=ctx,oK=K,oL=LOWFX;ctx=g2;K=4;LOWFX=false;g2.setTransform(1,0,0,1,0,0);g2.clearRect(0,0,cv2.width,cv2.height);const gr=g2.createLinearGradient(0,0,0,cv2.height);gr.addColorStop(0,curL<.35?'#2a3366':'#bfe3ff');gr.addColorStop(1,curL<.35?'#4a4a8a':'#e9f6ff');g2.fillStyle=gr;g2.fillRect(0,0,cv2.width,cv2.height);g2.fillStyle='#7bc85a';g2.fillRect(0,cv2.height*.84,cv2.width,cv2.height*.16);
@@ -2851,7 +2851,7 @@ function confirmRebirth(gain){const sh=sheetStart('Rebirth?','This cannot be und
  const n=opt('Not yet','','Keep playing this world.');n.onclick=openRealm;sh.append(n)}
 let PRE=(()=>{try{return JSON.parse(localStorage.getItem('td_prestige'))||{stars:0,n:0,relics:[]}}catch(e){return{stars:0,n:0,relics:[]}}})();
 function savePre(){try{localStorage.setItem('td_prestige',JSON.stringify(PRE))}catch(e){}}
-const PJOB=p=>p.st==='fish'?'Fishing':p.job==='work'&&isMine(H0.seg[p.place])?'Mining':{farm:'Farming',pray:'Praying',rest:'Resting',study:'Studying',work:'Working'}[p.job]||'Farming';
+const PJOB=p=>p.st==='fish'?'Fishing':p.job==='work'&&isMine(H0.seg[p.place])?'Mining':{farm:'Farming',pray:'Praying',rest:'Resting',study:'Studying',work:'Working',build:'Building'}[p.job]||'Farming';
 function openRoster(){sfx('ui');const ps=H0.pips.slice().sort((a,b)=>((b.tired?2:0)+(b.great?1:0))-((a.tired?2:0)+(a.great?1:0))||a.name.localeCompare(b.name));
  const sh=sheetStart('Followers',`${ps.length} followers · ${ps.filter(p=>p.great).length} great · ${ps.filter(p=>p.kid).length} children`);
  ps.forEach(p=>{const t=TRAITS[p.tr]||TRAITS.hardy,mood=p.h>.65?'Happy':p.h>.35?'Okay':'Unhappy',stage=p.kid?'Child':elder(p)?'Elder':'Adult';
@@ -3019,6 +3019,7 @@ $('homeB').onclick=endVisit;$('foodP').onclick=()=>{if(space||visiting||!H0)retu
 $('muteB').onclick=()=>{initAudio();SET.muted=!SET.muted;saveSet();applyVol();toast(SET.muted?'Sound off':'Sound on',1200)};
 document.addEventListener('pointerdown',initAudio,{passive:true});document.addEventListener('keydown',initAudio);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.classList.contains('prev'))sfx('ui',60)});$('backB').onclick=exitSpace;
+$('rosB').onclick=()=>{showPanel(false);if(!space&&!visiting)openRoster();else toast('Go back to your planet to see your followers.')};
 $('tutB').onclick=()=>{H0.tut=0;H0.tutManual=true;lastCoach='';showPanel(false)};
 function showPanel(v){$('panel').hidden=!v;paused=v;$('pMain').hidden=false;$('pConf').hidden=true}
 $('menuB').onclick=()=>showPanel(true);$('playB').onclick=()=>showPanel(false);
