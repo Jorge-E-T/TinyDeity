@@ -231,7 +231,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  </ul>
  </details>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 4.9 · 5 Dec 2026 (followers only hop when celebrating)</p>
+ <p class="note" style="margin-top:4px">Version 5.0 · 6 Dec 2026 (leaving a planet puts you in that planet's solar system)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -2664,7 +2664,7 @@ const minsLeft=nb=>Math.max(1,Math.ceil((COOL-(Date.now()-H0.visits[nb.id]))/600
 function openVisit(){const sh=sheetStart('Neighbour planets','Cheer their followers for gold, faith and XP');
  for(const nb of NEIGH){const r=visitReady(nb),b=opt(nb.name,r?'<span class="cg">Ready</span>':`<span class="lock">${minsLeft(nb)} min</span>`,`${nb.owner}'s planet · level ${nb.lv}`,'',`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="${PAL[nb.pal].mid}"/><circle cx="12" cy="12" r="5" fill="${PAL[nb.pal].lay[0]}"/></svg>`);
   b.onclick=()=>startVisit(nb);sh.append(b)}closeRow(sh)}
-function startVisit(nb,bt){setTool('hand');space=false;$('zoomc').hidden=false;$('sbar').hidden=true;const r=!bt&&visitReady(nb);visiting={nb,start:Date.now(),cheers:r?5:0};
+function startVisit(nb,bt){setTool('hand');space=false;$('zoomc').hidden=false;$('sbar').hidden=true;const r=!bt&&visitReady(nb);visiting={nb,start:Date.now(),cheers:r?5:0,sys:nb.sys!=null?nb.sys:((ALLP().find(q=>q.id===nb.id)||{}).sys||0)};
  setS(worldFor(nb));zoom=.55;if(isConq(nb.id)&&!bt){S.rot=-Math.PI/2-(H0.conq[nb.id].a||0);S.rotTarget=null}floats.length=fx.length=drops.length=0;
  $('bar').hidden=true;$('vbar').hidden=false;$('vname').textContent=COMPACT?nb.name:`${nb.name} · ${nb.owner}'s planet`;setVbar();
  H0.flags.visit=1;if(r){addFaith(10);addXP(5);toast(`Welcome to ${nb.name}! +10 faith for visiting.`)}hudT=0}
@@ -2753,7 +2753,7 @@ function expCheck(){const e=H0&&H0.exp;if(!e||Date.now()<e.end||visiting)return;
  else if(r2<.8){const p=mkPip(back[0]?back[0].a:0);p.sp=e.sp||['moss','crystal','orb','blob','shroom'][Math.floor(Math.random()*5)];p.hue=Math.floor(Math.random()*360);p.name=nameGen();H0.pips.push(p);msg+=`An alien friend, ${p.name} the ${SPN[p.sp]}, came home with them and joined your followers!`}
  else{back.forEach(p=>{p.tr=Math.random()<.5?'brave':'curious'});addXP(80);msg+='The journey changed them: they came back braver and wiser. +80 XP.'}
  sfx('expreturn');toast(`Your expedition to ${e.name} is home! ${msg}`,7000)}
-function enterSpace(){sfx('space');H0.sys=0;setSys(0);camZT=1;$('zoomc').hidden=true;if(visiting)endVisit();setTool('hand');space=true;zoom=2.4;ptr=null;$('bar').hidden=true;$('vbar').hidden=true;$('sbar').hidden=false;H0.flags.space=1;hudT=0}
+function enterSpace(){const vs=visiting&&!visiting.nb.colony?(visiting.sys||0):0;sfx('space');H0.sys=vs;setSys(0);camZT=1;$('zoomc').hidden=true;if(visiting)endVisit();setTool('hand');space=true;zoom=2.4;ptr=null;$('bar').hidden=true;$('vbar').hidden=true;$('sbar').hidden=false;H0.flags.space=1;hudT=0}
 function exitSpace(){if(!space)return;sfx('space');$('zoomc').hidden=false;space=false;zoom=.5;ptr=null;$('bar').hidden=false;$('sbar').hidden=true;setTool('hand')}
 function spaceTap(x,y){for(const b of spaceBodies.slice().reverse()){if(Math.hypot(b.x-x,b.y-y)<b.r){if(b.home){exitSpace();return}if(b.fp){openPlanet(b.fp);return}if(b.un){if(b.col){space=false;$('sbar').hidden=true;startVisit(colonyNb(b.col));zoom=.3}else colonize(b.un);return}space=false;$('sbar').hidden=true;startVisit(b.nb);zoom=.3;return}}}
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
