@@ -231,7 +231,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  </ul>
  </details>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 6.1 · 6 Dec 2026 (no message when picking up a follower)</p>
+ <p class="note" style="margin-top:4px">Version 6.2 · 6 Dec 2026 (volcano pass at ground level)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -1892,7 +1892,7 @@ const bRect=(x0,y0,x1,y1)=>dens([[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]],6);
 function drawVolcano(s,i){BRl=(R-1)/K;const v=s.hv,h=htPx(v),w=terrW(v)*1.05,act=s.vol.er>0,pal=PAL[S.pal||0];
  const out=dens([[-w,0],[-w*.55,-h*.42],[-w*.22,-h*.92],[-w*.14,-h],[-w*.06,-h*.9],[w*.06,-h*.9],[w*.14,-h],[w*.22,-h*.92],[w*.55,-h*.42],[w,0]],5).concat(bSeg(w,5,-w,5,16));
  bFill(out,mix('#4a3f3d',pal.lay[0],.15));ctx.save();bPoly(out);ctx.clip();bFill(bRect(0,-h-4,w+4,8),'rgba(0,0,0,.2)');
- {const py=-VCAP-.6,px=w-w*.45*Math.min(1,(VCAP+.6)/(h*.42));bFill(bRect(-px,py-.2,px,py+2.2),'rgba(150,118,84,.9)');bLine(bSeg(-px,py-.2,px,py-.2,8),'rgba(90,70,50,.6)',.6);for(let x=-px+3;x<px-2;x+=6)bLine(bSeg(x,py+2.2,x+1.5,py+3.4,1),'rgba(0,0,0,.18)',.6)}
+ {const py=-2.4,px=w-w*.45*Math.min(1,2.4/(h*.42));bFill(bRect(-px,py-.2,px,py+2.2),'rgba(150,118,84,.9)');bLine(bSeg(-px,py-.2,px,py-.2,8),'rgba(90,70,50,.6)',.6);for(let x=-px+3;x<px-2;x+=6)bLine(bSeg(x,py+2.2,x+1.5,py+3.4,1),'rgba(0,0,0,.18)',.6)}
  for(const[y,x0,x1]of[[.7,-.3,-.12],[.5,-.45,-.2],[.35,.15,.4]])bLine(bSeg(x0*w,-h*y,x1*w,-h*(y-.08),4),'rgba(0,0,0,.25)',1.1);
  const gl=act?1:.45+.25*Math.sin(time*2);for(const[x0,x1]of[[-.1,-.32],[.08,.3],[0,-.05]]){const ye=act?-h*.08:-h*.55,pts=[];for(let k=0;k<=10;k++){const t=k/10,mx=(x0+x1)/2*w,my=-h*.55,ax=(1-t)*(1-t)*x0*w+2*(1-t)*t*mx+t*t*x1*w,ay=(1-t)*(1-t)*(-h*.92)+2*(1-t)*t*my+t*t*ye;pts.push([ax,ay])}bLine(pts,`rgba(255,${act?120:90},40,${gl})`,act?2.2:1.2)}
  ctx.restore();ell(0,-h*.92,w*.11,2.2,`rgba(255,${act?150:110},50,${.6+.4*gl})`);
@@ -2457,7 +2457,7 @@ function drawPlanet(L,sa){
  ctx.strokeStyle=`rgba(255,244,210,${.55*L})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,R+1,sa-1.1,sa+1.1);ctx.stroke();
 }
 function surfAt(i){const q=S.seg[(i+N)%N],v=q.hv!=null?q.hv:hOf(q);return v<0?Math.max(-2.5,v*2.5):htPx(v)}
-const VCAP=13;function pipH(a){const t=terrH(a);if(!S.seg.some(q=>q.vol))return t;const b=terrH(a,false,true);return t>b+VCAP?b+VCAP:t}
+const VCAP=0;function pipH(a){const t=terrH(a);if(!S.seg.some(q=>q.vol))return t;const b=terrH(a,false,true);return t>b+VCAP?b+VCAP:t}
 function waterDepth(a){const q=S.seg[segOf(a)],v=q.hv!=null?q.hv:hOf(q);if(v>=-.3||iceNow()||q.bridge||!isWet(q))return 0;return Math.min(WD[Math.max(-4,Math.round(v))]||0,-htPx(v)*wlOf(q))}
 function terrH(a,noB,noVol){const i0=segOf(a),u=R/K;let best=0;{const q=S.seg[i0],v=q.hv!=null?q.hv:hOf(q);if(v<-.3&&q.bridge)return q.bridge===2?5:3;if(v<-.3&&!noB){const d=-htPx(v),w=wlOf(q),x=adiff(segA(i0),a)*u,ax=Math.abs(x),sw=R*Math.PI/N/K+.6,nq=S.seg[(i0+(x<0?-1:1)+N)%N],nv=nq.hv!=null?nq.hv:hOf(nq),de=nv<-.3?Math.min(d,-htPx(nv)):0,t=Math.min(1,ax/sw);let fl;if(q.b)fl=ax<sw*.97?d:de+(d-de)*Math.max(0,(sw-ax)/(sw*.03));else if(de>0)fl=de+(d-de)*(1-t);else fl=ax>sw*.55?d*.85*Math.max(0,(sw-ax)/(sw*.45)):d*(.85+.15*(1-ax/(sw*.55)));if(w<=.12)return -fl;if(iceNow())return -d*(1-w);return -Math.min(fl,d*(1-w)+WD[Math.max(-4,Math.round(v))])}if(!noB&&q.b&&v>=-.3){const ax=Math.abs(adiff(a,segA(i0)))*u;if(v<2.5&&ax<=16)return v>0?htPx(Math.min(2,v)):0;if(v>=2.5&&Math.abs(adiff(a,segA(i0)))<TAU/N*.28)return bldH(q,i0)}}if(S._rz===0)return 0;
  const RO=S._runOf&&S._runOf.length===N?S._runOf:null;if(RO)for(const r of S._runs){const x=adiff(a,segA(r.ia))*(R-1)/K;if(x>r.xmin&&x<r.xmax){const y=runY(r,x);if(y>best)best=y}}
