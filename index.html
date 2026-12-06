@@ -231,7 +231,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  </ul>
  </details>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 6.2 · 6 Dec 2026 (volcano pass at ground level)</p>
+ <p class="note" style="margin-top:4px">Version 6.3 · 6 Dec 2026 (volcano pass at ground level)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -1319,8 +1319,7 @@ function land(p){const q=S.seg[segOf(p.a)],h=p.dropH||0;p.dropH=0;
  if(h>=DROP_DEAD){sfx('fallen');shake=Math.max(shake,.25);burstAt(p.a,0,16,['#8a7a66','#d9c7a5','#ffffff'],{sp:90,up:60});killPip(p,'from a fall. Dropping a follower from too high is deadly');return true}
  if(h>=DROP_HURT){sfx('thud');p.e=Math.max(0,p.e-.35);p.h=Math.max(0,p.h-.2);p.cry=4;burstAt(p.a,0,8,['#8a7a66','#d9c7a5'],{sp:60,up:40});float(p.a,`Ouch! ${p.name} is hurt`,'#ffb3b3');return false}
  if(h>4){sfx('thud',300);burstAt(p.a,0,4,['#d9c7a5'],{sp:30,up:20})}return false}
-function heldFx(p){const hh=p.hh||0,c=hh>=DROP_DEAD?'#ff5a5a':hh>=DROP_HURT?'#ffb347':'#9be06a',lab=hh>=DROP_DEAD?'Deadly!':hh>=DROP_HURT?'Ouch':'Safe';
- if(hh>2){ctx.save();ctx.setLineDash([2,2.5]);ctx.strokeStyle=c;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,hh);ctx.stroke();ctx.restore();ell(0,hh,6,1.6,c+'88');ctx.font='800 7px sans-serif';ctx.textAlign='left';ctx.lineWidth=2;ctx.strokeStyle='rgba(11,16,48,.8)';ctx.strokeText(lab,8,hh*.5+2);ctx.fillStyle=c;ctx.fillText(lab,8,hh*.5+2)}
+function heldFx(p){
  {const g=ctx.createRadialGradient(0,-24,0,0,-24,9);g.addColorStop(0,'rgba(255,236,160,.7)');g.addColorStop(1,'rgba(255,236,160,0)');ctx.fillStyle=g;ctx.fillRect(-9,-33,18,18)}
  ctx.save();ctx.translate(0,-24);ctx.rotate(Math.sin(time*6)*.18);ctx.translate(0,24);const fl=p.flee;p.flee=.3;drawPip(p);p.flee=fl;ctx.restore()}
 function pipFire(p){if(p.onFire>0){const k=p.kid?.62:1,t=time*9+(p.hue||0);ctx.save();ctx.scale(k,k);{const g=ctx.createRadialGradient(0,-10,1,0,-10,14);g.addColorStop(0,'rgba(255,150,60,.28)');g.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=g;ctx.fillRect(-14,-24,28,28)}
