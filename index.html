@@ -231,7 +231,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  </ul>
  </details>
  <p class="note" style="margin-top:10px">Your worlds are saved on this device, and it keeps living while you're away: one day passes for every real hour, for up to a week.</p>
- <p class="note" style="margin-top:4px">Version 6.5 · 6 Dec 2026 (follower card stays open and updates live)</p>
+ <p class="note" style="margin-top:4px">Version 6.6 · 7 Dec 2026 (Original follower look is the default)</p>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <div id="setP" class="panel set" hidden></div>
@@ -515,10 +515,10 @@ const SOUNDS=[
  ['Interface',[['ui','Buttons and menus'],['space','Space travel']]],
  ['Ambience',[['birds','Birdsong'],['crickets','Crickets'],['cicada','Summer cicadas'],['water','Lapping water'],['machine','Machines'],['wind','Wind'],['showers','Passing rain']]]];
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SET_DEF={faceStyle:'detailed',goalBar:'peek',gbMig:1,nGoal:true,nFam:true,nRew:true,nTips:true,nDanger:true,nLen:1,gfx:'auto',muted:false,music:true,musicVol:.5,sfx:true,sfxVol:.8,amb:true,ambVol:.6,shake:!RM,floats:true,parts:true,life:true,haptics:true,snd:{}};
+const SET_DEF={faceStyle:'legacy',fsMig:1,goalBar:'peek',gbMig:1,nGoal:true,nFam:true,nRew:true,nTips:true,nDanger:true,nLen:1,gfx:'auto',muted:false,music:true,musicVol:.5,sfx:true,sfxVol:.8,amb:true,ambVol:.6,shake:!RM,floats:true,parts:true,life:true,haptics:true,snd:{}};
 SOUNDS.forEach(([,l])=>l.forEach(([k])=>SET_DEF.snd[k]=true));
 const SET=JSON.parse(JSON.stringify(SET_DEF));
-try{const sv=JSON.parse(localStorage.getItem(SKEY));if(sv){Object.assign(SET,sv);SET.snd=Object.assign({},SET_DEF.snd,sv.snd||{});if(!sv.gbMig){SET.goalBar='peek';SET.gbMig=1}}}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem(SKEY));if(sv){Object.assign(SET,sv);SET.snd=Object.assign({},SET_DEF.snd,sv.snd||{});if(!sv.gbMig){SET.goalBar='peek';SET.gbMig=1}if(!sv.fsMig){SET.faceStyle='legacy';SET.fsMig=1}}}catch(e){}
 function applyGoalBar(){const g=$('goal'),m=SET.goalBar||'peek';g.classList.toggle('small',m==='small');g.classList.toggle('hid',m==='hide'||m==='peek');g.classList.remove('peek');g.classList.remove('open')}
 const saveSet=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SET))}catch(e){}};
 const AU={},lastS={};
@@ -2233,7 +2233,7 @@ function tickExpr(dt){for(const p of S.pips){if(p.carry>0)p.carry-=dt;if(p.zap>0
 function surprise(a,r){for(const p of S.pips)if(Math.abs(adiff(p.a,a))<r&&!(p.zap>0))p.sur=1.6}
 function heartAt(x,y,r,c){ell(x-r*.5,y-r*.2,r*.6,r*.6,c);ell(x+r*.5,y-r*.2,r*.6,r*.6,c);tri(x-r*1.05,y,x+r*1.05,y,x,y+r*1.2,c)}
 const IRIS=['#6b4426','#4a2f1c','#3f6fa8','#4f7f3f','#8a6a2a','#5b4a3a','#5a7a8a','#3b2a20'],SPIRIS={blob:'#2f8a7a',crystal:'#5a4ad0',orb:'#d07a2a',moss:'#4a8a2a',shroom:'#7a4a2a'};let FC=null;
-const faceHD=()=>SET.faceStyle!=='classic'&&SET.faceStyle!=='legacy';
+const faceHD=()=>SET.faceStyle==='detailed';
 function eyeBall(x,y,rx,ry,iris,lx,ly,lid,lc,o){o=o||{};const big=o.big?.55:.8,ir=Math.min(rx,ry)*big,ix=x+lx*rx*.3,iy=y+ly*ry*.18+(o.big?0:ry*.06);
  ell(x,y,rx,ry,'#fbfaf5');ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.clip();
  ell(ix,iy,ir,ir,mix(iris,'#000000',.35));ell(ix,iy,ir*.82,ir*.82,iris);ell(ix-ir*.15,iy+ir*.25,ir*.55,ir*.45,mix(iris,'#ffffff',.22));ell(ix,iy,ir*.46,ir*.46,'#0c0c12');
@@ -3025,7 +3025,7 @@ function openSettings(){initAudio();let p=$('setP');p.innerHTML='<h1>Settings</h
  sec('Graphics');
  {const d=document.createElement('p');d.style.cssText='font-size:13px;opacity:.75;margin:0 0 6px';d.textContent=`Auto picks the best setting for this device (now: ${({high:'Beautiful',balanced:'Balanced',fast:'Fast'})[gfxMode()]}). Fast keeps the same game and look, with softer glows and 30 frames a second, for slower devices like the rabbit r1.`;p.append(d);
   const g=document.createElement('div');g.className='pair';[['auto','Auto'],['high','Beautiful'],['balanced','Balanced'],['fast','Fast']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',(SET.gfx||'auto')===k);b.onclick=()=>{SET.gfx=k;saveSet();autoG='high';fEma=16;fT=0;resize();openSettings()};g.append(b)});p.append(g)}
- {const d=document.createElement('p');d.style.cssText='font-size:13px;opacity:.75;margin:10px 0 6px';d.textContent='Look of followers and aliens: Detailed (new faces), Classic (simple faces) or Original (how they first looked in the game).';p.append(d);const g=document.createElement('div');g.className='pair';[['detailed','Detailed'],['classic','Classic'],['legacy','Original']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',(SET.faceStyle||'detailed')===k);b.onclick=()=>{SET.faceStyle=k;saveSet();HSPR.clear();openSettings()};g.append(b)});p.append(g)}
+ {const d=document.createElement('p');d.style.cssText='font-size:13px;opacity:.75;margin:10px 0 6px';d.textContent='Look of followers and aliens: Original (how they first looked in the game), Classic (simple faces) or Detailed (new faces).';p.append(d);const g=document.createElement('div');g.className='pair';[['legacy','Original'],['classic','Classic'],['detailed','Detailed']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',(SET.faceStyle||'legacy')===k);b.onclick=()=>{SET.faceStyle=k;saveSet();HSPR.clear();openSettings()};g.append(b)});p.append(g)}
  sec('Device');
  row('Vibration (Android phones)',()=>SET.haptics,v=>SET.haptics=v);
  const r=document.createElement('div');r.className='row';r.style.marginTop='14px';r.innerHTML='<button class="btn alt" id="setReset">Reset to defaults</button><button class="btn" id="setDone">Done</button>';p.append(r);
